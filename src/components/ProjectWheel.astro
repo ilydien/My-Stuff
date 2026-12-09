@@ -1,0 +1,139 @@
+---
+import WheelCard from "./WheelCard.astro";
+import { projects } from "../data/site";
+
+const total = String(projects.length).padStart(2, "0");
+---
+
+<div class="wheel-wrap" data-wheel>
+  <div
+    class="wheel-stage no-anim"
+    data-stage
+    role="listbox"
+    aria-label="Daftar proyek"
+    tabindex="0"
+  >
+    {
+      projects.map((p, i) => (
+        <button
+          class="wheel-card"
+          type="button"
+          role="option"
+          data-card
+          data-index={i}
+          aria-selected={i === 0 ? "true" : "false"}
+          aria-label={p.title}
+        >
+          <WheelCard project={p} />
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="wheel-meta">
+    <span class="wheel-counter"><span data-current>01</span> / {total}</span>
+    <span class="wheel-hint">← → untuk berpindah</span>
+  </div>
+
+  <div class="wheel-details">
+    {
+      projects.map((p, i) => (
+        <article class="wheel-detail" data-panel hidden={i !== 0}>
+          <h2 class="wheel-title">{p.title}</h2>
+          <p class="wheel-sub">{p.summary}</p>
+          <p class="wheel-stack">{p.stack.join(" · ").toLowerCase()}</p>
+          <ul class="wheel-highlights">
+            {p.metrics.map((m) => (
+              <li>
+                <span class="term-ok">{m.value}</span> {m.label}
+              </li>
+            ))}
+          </ul>
+          <a class="wheel-link" href={`/work/${p.slug}`}>buka studi kasus →</a>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-wheel]");
+  if (root) {
+    const stage = root.querySelector<HTMLElement>("[data-stage]")!;
+    const cards = [...root.querySelectorAll<HTMLButtonElement>("[data-card]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
+    const current = root.querySelector<HTMLElement>("[data-current]")!;
+    const n = cards.length;
+
+    let active = 0;
+    let stageW = stage.clientWidth;
+
+    const layout = () => {
+      const center = stageW / 2;
+      const arc = Math.min(560, stageW * 0.44);
+
+      for (let i = 0; i < n; i++) {
+        const card = cards[i];
+        let f = i - active;
+        if (f > n / 2) f -= n;
+        if (f < -n / 2) f += n;
+
+        const dist = Math.abs(f);
+        const focus = Math.max(0, 1 - dist);
+        const scale = 0.5 + 0.5 * focus;
+        const rot = f * 0.15;
+        const x = arc * Math.sin(f * 0.6);
+        const y = arc * (1 - Math.cos(f * 0.6)) * 0.8;
+
+        card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(
+          2
+        )}px, 0) rotate(${rot.toFixed(4)}rad) scale(${scale.toFixed(4)})`;
+        card.style.zIndex = String(100 - Math.round(dist * 8));
+        card.style.visibility = dist > 1.7 ? "hidden" : "visible";
+        card.style.willChange = dist > 1.7 ? "auto" : "transform";
+      }
+    };
+
+    const setActive = (i: number) => {
+      active = i;
+      current.textContent = String(i + 1).padStart(2, "0");
+      cards.forEach((c, idx) => c.setAttribute("aria-selected", String(idx === i)));
+      panels.forEach((p, idx) => {
+        p.hidden = idx !== i;
+      });
+      layout();
+    };
+
+    cards.forEach((card, i) => card.addEventListener("click", () => setActive(i)));
+
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setActive(Math.min(n - 1, active + 1));
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setActive(Math.max(0, active - 1));
+      }
+    });
+
+    // posisi awal tanpa animasi
+    layout();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => stage.classList.remove("no-anim"));
+    });
+
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        stageW = stage.clientWidth;
+        stage.classList.add("no-anim");
+        layout();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => stage.classList.remove("no-anim"));
+        });
+      }, 100);
+    });
+  }
+</script>

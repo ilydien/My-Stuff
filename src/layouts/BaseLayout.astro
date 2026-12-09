@@ -7,14 +7,9 @@ import { site } from "../data/site";
 interface Props {
   title: string;
   description?: string;
-  art?: { a: string; b: string };
 }
 
-const {
-  title,
-  description = site.tagline,
-  art,
-} = Astro.props;
+const { title, description = site.tagline } = Astro.props;
 const path = Astro.url.pathname;
 const fullTitle = `${title} — ${site.name}`;
 ---
@@ -25,11 +20,11 @@ const fullTitle = `${title} — ${site.name}`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f4ef" />
+    <meta name="theme-color" content="#0d0e0f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
-      href="/fonts/Inter-var.woff2"
+      href="/fonts/JetBrainsMono-var.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -37,17 +32,11 @@ const fullTitle = `${title} — ${site.name}`;
     <title>{fullTitle}</title>
     <noscript>
       <style>
-        [data-reveal] {
-          opacity: 1;
-          transform: none;
-        }
+        .fade-in { animation: none !important; opacity: 1; }
       </style>
     </noscript>
-    {art && (
-      <style define:vars={{ "art-a": art.a, "art-b": art.b }}></style>
-    )}
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Lompat ke konten</a>
     <Header path={path} />
     <main id="main">
@@ -56,71 +45,49 @@ const fullTitle = `${title} — ${site.name}`;
     <Footer />
 
     <script>
-      import { inView } from "motion";
-
-      const header = document.querySelector<HTMLElement>(".site-header");
-      const hero = document.querySelector<HTMLElement>("[data-dark-hero]");
-      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-      const menu = document.querySelector<HTMLElement>(".mobile-menu");
-
-      const menuOpen = () => menu?.dataset.open === "true";
-
-      const syncHeader = () => {
-        if (!header) return;
-        header.dataset.scrolled = window.scrollY > 8 ? "true" : "false";
-        const offset = header.offsetHeight || 76;
-        const overHero =
-          !!hero && !menuOpen() && window.scrollY < hero.offsetHeight - offset;
-        header.dataset.overHero = overHero ? "true" : "false";
+      // jam WIB
+      const clock = document.querySelector<HTMLElement>("[data-clock]");
+      const tick = () => {
+        if (!clock) return;
+        clock.textContent = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(new Date());
       };
-      syncHeader();
-      window.addEventListener("scroll", syncHeader, { passive: true });
-      window.addEventListener("resize", syncHeader);
-      window.addEventListener("load", syncHeader);
-      requestAnimationFrame(syncHeader);
-      document.fonts?.ready.then(syncHeader);
+      tick();
+      window.setInterval(tick, 30_000);
 
-      const setMenu = (open: boolean) => {
-        if (!menu || !toggle) return;
-        menu.dataset.open = String(open);
-        toggle.setAttribute("aria-expanded", String(open));
-        document.documentElement.style.overflow = open ? "hidden" : "";
-        syncHeader();
-      };
-      toggle?.addEventListener("click", () => {
-        setMenu(menu?.dataset.open !== "true");
-      });
-      menu?.querySelectorAll("a").forEach((a) =>
-        a.addEventListener("click", () => setMenu(false))
-      );
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") setMenu(false);
-      });
-
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      if (!reduced) {
-        inView(
-          "[data-reveal]",
-          (el) => {
-            (el as HTMLElement).classList.add("is-in");
-          },
-          { margin: "0px 0px -10% 0px" }
+      // filter tab proyek
+      const tabRoot = document.querySelector<HTMLElement>("[data-tabs]");
+      if (tabRoot) {
+        const buttons = [...tabRoot.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+        const rows = [...document.querySelectorAll<HTMLElement>("[data-status]")];
+        const apply = (filter: string) => {
+          buttons.forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.tab === filter))
+          );
+          rows.forEach((r) => {
+            r.hidden = filter !== "all" && r.dataset.status !== filter;
+          });
+        };
+        buttons.forEach((b) =>
+          b.addEventListener("click", () => apply(b.dataset.tab || "all"))
         );
-      } else {
-        document
-          .querySelectorAll("[data-reveal]")
-          .forEach((el) => el.classList.add("is-in"));
+        apply("all");
       }
 
-      // Jaring pengaman: bila observer gagal/terlambat, konten tetap tampil.
-      window.setTimeout(() => {
-        document.querySelectorAll("[data-reveal]").forEach((el) => {
-          if (!el.classList.contains("is-in")) el.classList.add("is-in");
+      // tombol "more"
+      document.querySelectorAll<HTMLButtonElement>("[data-more]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.querySelectorAll<HTMLElement>("[data-extra]");
+          const open = btn.dataset.open === "true";
+          target.forEach((el) => (el.hidden = open));
+          btn.dataset.open = String(!open);
+          btn.textContent = open ? "⌄ more" : "⌃ less";
         });
-      }, 2500);
+      });
     </script>
   </body>
 </html>

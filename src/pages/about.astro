@@ -1,41 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ModuleLabel from "../components/ModuleLabel.astro";
-import { site, capabilities, experience } from "../data/site";
+import { site, experience, capabilities } from "../data/site";
 ---
 
-<BaseLayout title="About" description={site.tagline}>
+<BaseLayout title="about" description={site.tagline}>
   <section class="page-head">
-    <div class="container">
-      <div class="hero-eyebrow">
-        <ModuleLabel index="003" label="Profile" strong="About" />
-        <span class="mono muted">{site.location}</span>
-      </div>
-
-      <div class="hero-grid">
-        <div>
-          <h1 class="display page-title">
-            Saya suka bagian<br />yang <em>tidak rapi.</em>
-          </h1>
-        </div>
-        <aside class="hero-side">
-          <p class="lede" style="font-size:16px">
-            Enam tahun terakhir saya bekerja di antara model dan infrastruktur:
-            memastikan angka yang keluar dari sistem benar-benar dipakai untuk
-            mengambil keputusan.
-          </p>
-        </aside>
-      </div>
+    <div class="wrap">
+      <p class="prompt">
+        <span class="dollar">$</span><span class="cmd">cat</span>
+        <span class="file">about.md</span>
+      </p>
+      <h1 class="page-title">about</h1>
+      <p class="page-lede">
+        {site.role} · {site.location} · {site.timezoneLabel}
+      </p>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="grid-12 split">
-        <div class="col-side">
-          <div class="mono muted">01 — Pendekatan</div>
-        </div>
-        <div class="col-main prose" data-reveal>
+    <div class="wrap">
+      <div class="card">
+        <div class="prose">
           <p>
             Saya mulai dari pertanyaan, bukan dari model. Sebelum menulis satu
             baris kode, saya ingin tahu keputusan apa yang akan berubah, siapa
@@ -57,20 +42,22 @@ import { site, capabilities, experience } from "../data/site";
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="section-head-top">
-        <ModuleLabel index="004" label="Capabilities" strong="Kapabilitas" />
-        <span class="mono muted">04 area</span>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="prompt">
+          <span class="dollar">$</span><span class="cmd">cat</span>
+          <span class="file">stack.log</span>
+        </p>
       </div>
-      <div class="cap-grid">
+      <div class="log">
         {
           capabilities.map((c) => (
-            <article class="cap" data-reveal>
-              <span class="cap-index">{c.index} / 04</span>
-              <h3 class="cap-title">{c.title}</h3>
-              <ul class="cap-list">
-                {c.items.map((i) => <li>{i}</li>)}
-              </ul>
+            <article class="log-entry">
+              <span class="log-dot" aria-hidden="true" />
+              <div>
+                <div class="log-title">{c.title}</div>
+                <div class="log-meta">{c.items.join(" · ")}</div>
+              </div>
             </article>
           ))
         }
@@ -79,43 +66,26 @@ import { site, capabilities, experience } from "../data/site";
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="section-head-top">
-        <ModuleLabel index="005" label="Experience" strong="Pengalaman" />
-        <span class="mono muted">2019 — sekarang</span>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="prompt">
+          <span class="dollar">$</span><span class="cmd">cat</span>
+          <span class="file">experience.log</span>
+        </p>
       </div>
-      <div class="timeline">
+      <div class="log">
         {
           experience.map((e) => (
-            <article class="tl-row" data-reveal>
-              <span class="tl-period">{e.period}</span>
+            <article class="log-entry">
+              <span class="log-dot" aria-hidden="true" />
               <div>
-                <div class="tl-role">{e.role}</div>
-                <div class="tl-org">{e.org}</div>
+                <div class="log-title">{e.role}</div>
+                <div class="log-meta">{e.org} · {e.period} · {e.place}</div>
+                <p class="log-body">{e.body}</p>
               </div>
-              <span class="tl-place">{e.place}</span>
             </article>
           ))
         }
-      </div>
-    </div>
-  </section>
-
-  <div class="blade" style="--blade-fill:var(--console)" aria-hidden="true"></div>
-  <section class="console section">
-    <div class="container">
-      <div class="contact-grid">
-        <h2 class="display contact-title">
-          Mari bicara soal<br /><em>masalah Anda.</em>
-        </h2>
-        <div class="contact-links">
-          <a class="contact-link" href={`mailto:${site.email}`}>
-            <span>Email</span><span>{site.email}</span>
-          </a>
-          <a class="contact-link" href="/contact">
-            <span>Halaman kontak</span><span>Detail &amp; ketersediaan →</span>
-          </a>
-        </div>
       </div>
     </div>
   </section>

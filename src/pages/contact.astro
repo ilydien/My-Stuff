@@ -1,81 +1,32 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ModuleLabel from "../components/ModuleLabel.astro";
+import EmailForm from "../components/EmailForm.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout title="Contact" description="Cara menghubungi dan apa yang perlu disiapkan.">
+<BaseLayout title="contact" description="Cara menghubungi dan apa yang perlu disiapkan.">
   <section class="page-head">
-    <div class="container">
-      <div class="hero-eyebrow">
-        <ModuleLabel index="005" label="Contact" strong="Contact" />
-        <span class="mono muted">{site.availability}</span>
-      </div>
-      <h1 class="display page-title">
-        Kirim konteks,<br />bukan sekadar <em>sapaan.</em>
-      </h1>
+    <div class="wrap">
+      <p class="prompt">
+        <span class="dollar">$</span><span class="cmd">cat</span>
+        <span class="file">hire.me</span>
+      </p>
+      <h1 class="page-title">contact</h1>
+      <p class="page-lede">
+        Kirim konteks, bukan sekadar sapaan. {site.availability}.
+      </p>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="grid-12">
-        <div class="col-5">
-          <a
-            class="display"
-            href={`mailto:${site.email}`}
-            style="font-size:var(--fs-2xl);line-height:1.05;letter-spacing:-0.03em;border-bottom:1px solid var(--line-2);display:inline-block;padding-bottom:8px"
-          >
-            {site.email}
-          </a>
-          <dl class="hero-facts" style="margin-top:40px">
-            <div class="hero-fact"><dt>Basis</dt><dd>{site.location}</dd></div>
-            <div class="hero-fact"><dt>Zona</dt><dd>{site.timezone}</dd></div>
-            <div class="hero-fact"><dt>Respons</dt><dd>2—3 hari kerja</dd></div>
-            <div class="hero-fact"><dt>Status</dt><dd>{site.availability}</dd></div>
-          </dl>
-        </div>
+    <div class="wrap">
+      <EmailForm />
 
-        <div class="prose col-half" data-reveal>
-          <h2>Agar percakapan langsung berguna</h2>
-          <ul>
-            <li>Keputusan apa yang sedang ingin Anda perbaiki.</li>
-            <li>Data seperti apa yang tersedia dan siapa pemiliknya.</li>
-            <li>Batas waktu dan batasan organisasi yang nyata.</li>
-            <li>Definisi “berhasil” versi Anda — walau masih kasar.</li>
-          </ul>
-          <h3>Yang bisa saya bantu</h3>
-          <p>
-            Desain sistem prediksi, audit model yang sudah berjalan, perapian
-            pipeline data, atau pendampingan tim yang baru membangun fungsi data.
-          </p>
-          <div class="hero-actions">
-            <a class="btn" href={`mailto:${site.email}?subject=Proyek%20baru`}>
-              Tulis email
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="btn btn--ghost" href="/work">Lihat studi kasus</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="blade" style="--blade-fill:var(--console)" aria-hidden="true"></div>
-  <section class="console section">
-    <div class="container">
-      <div class="section-head-top">
-        <ModuleLabel index="—" label="Elsewhere" strong="Jejak lain" />
-      </div>
-      <div class="contact-links">
-        {
-          site.socials.map((s) => (
-            <a class="contact-link" href={s.href} target="_blank" rel="noopener">
-              <span>{s.label}</span>
-              <span>{s.href.replace(/^mailto:|^https?:\/\/(www\.)?/, "")}</span>
-            </a>
-          ))
-        }
+      <div class="meta" style="margin-top:32px">
+        <div class="meta-row"><span class="meta-key">based</span><span class="meta-val">{site.location}</span></div>
+        <div class="meta-row"><span class="meta-key">zone</span><span class="meta-val">{site.timezoneLabel} · {site.timezone}</span></div>
+        <div class="meta-row"><span class="meta-key">response</span><span class="meta-val">2—3 hari kerja</span></div>
+        <div class="meta-row"><span class="meta-key">status</span><span class="meta-val">{site.availability}</span></div>
       </div>
     </div>
   </section>

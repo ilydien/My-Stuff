@@ -1,0 +1,25 @@
+---
+import type { Project } from "../data/site";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const [m0] = project.metrics;
+---
+
+<div class="term">
+  <div class="term-bar">
+    <span></span><span></span><span></span>
+    <em>{project.slug}</em>
+  </div>
+  <div class="term-body">
+    <p><span class="term-dollar">$</span> run {project.slug}</p>
+    <p class="term-dim">&gt; loading pipeline…</p>
+    <p class="term-dim">&gt; {project.stack.slice(0, 2).join(" · ").toLowerCase()}</p>
+    <p class="term-ok">&gt; {m0.value} {m0.label.split(" ")[0].toLowerCase()} ✓</p>
+    <div class="term-metric">{project.metric}</div>
+  </div>
+  <span class="term-index" aria-hidden="true">{project.index}</span>
+</div>

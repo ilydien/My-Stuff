@@ -7,24 +7,51 @@ export const site = {
   name: "Raka Pratama",
   initials: "RP",
   role: "Data Scientist & ML Engineer",
+  stackLine: "data scientist ~ ml & data engineering",
   tagline:
-    "Membangun sistem data yang tidak hanya akurat, tetapi juga bisa dijelaskan, dipantau, dan dirawat.",
+    "I build data systems that are explainable, monitored, and actually used — not just accurate on a notebook.",
   location: "Jakarta, Indonesia",
-  timezone: "GMT+7",
+  timezone: "Asia/Jakarta",
+  timezoneLabel: "WIB",
   email: "hello@example.com",
-  availability: "Terbuka untuk kolaborasi Q1 2027",
+  availability: "open to work",
   socials: [
-    { label: "GitHub", href: "https://github.com/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" },
-    { label: "Kaggle", href: "https://kaggle.com/" },
-    { label: "Email", href: "mailto:hello@example.com" },
+    { label: "GitHub", href: "https://github.com/", icon: "github" },
+    { label: "LinkedIn", href: "https://linkedin.com/", icon: "linkedin" },
+    { label: "Kaggle", href: "https://kaggle.com/", icon: "kaggle" },
+    { label: "Email", href: "mailto:hello@example.com", icon: "mail" },
+    { label: "X", href: "https://x.com/", icon: "x" },
+    { label: "RSS", href: "/rss.xml", icon: "rss" },
   ],
-  focus: [
-    "Forecasting & time-series",
-    "Recommendation systems",
-    "ML platform & MLOps",
-    "Data modelling",
+  chips: [
+    { label: "python", tone: "blue" },
+    { label: "dbt", tone: "orange" },
+    { label: "airflow", tone: "aqua" },
+    { label: "pytorch", tone: "red" },
+    { label: "bigquery", tone: "blue" },
+    { label: "kubernetes", tone: "blue" },
+    { label: "spark", tone: "orange" },
+    { label: "mlflow", tone: "purple" },
+    { label: "terraform", tone: "purple" },
+    { label: "looker", tone: "yellow" },
+    { label: "docker", tone: "blue" },
+    { label: "postgres", tone: "blue" },
   ],
+  stats: {
+    today: "3h 42m",
+    week: "21h 08m",
+    note: "based on rolling 7-day activity",
+  },
+  heatmap: {
+    total: "1.284 contributions in the last year",
+    // 53 minggu × 7 hari, level 0–4
+    levels:
+      "00101001010011001310302000010110100011011021011110400201012120111123110114200101000100020113220002300001100001211110311200010000000000021000002411000020021010131100021100242112010000013133200000122112012221020140032000320231010041131220000100020113131110100101210111010021123111111113112013200100012201103302014201100020110011031400020013200211001102120201101300100000001",
+    months: [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ],
+  },
 };
 
 export type Project = {
@@ -34,9 +61,10 @@ export type Project = {
   year: string;
   role: string;
   client: string;
+  status: "deployed" | "archived";
+  metric: string;
   stack: string[];
   summary: string;
-  art: { a: string; b: string };
   metrics: { value: string; label: string }[];
   problem: string;
   approach: string[];
@@ -51,10 +79,11 @@ export const projects: Project[] = [
     year: "2026",
     role: "Lead Data Scientist",
     client: "Retail & distribusi",
+    status: "deployed",
+    metric: "-31% MAPE",
     stack: ["Python", "PyTorch", "Airflow", "BigQuery"],
     summary:
       "Mengganti forecast berbasis spreadsheet dengan model hierarkis yang memperhitungkan promosi, hari libur, dan kanibalisasi antar-SKU.",
-    art: { a: "#c0492b", b: "#1d4a42" },
     metrics: [
       { value: "-31%", label: "Mean absolute percentage error" },
       { value: "1.400", label: "SKU tercakup" },
@@ -78,10 +107,11 @@ export const projects: Project[] = [
     year: "2025",
     role: "ML Engineer",
     client: "Fintech",
+    status: "deployed",
+    metric: "38 ms p99",
     stack: ["Go", "Kafka", "Redis", "XGBoost"],
     summary:
       "Sistem scoring di bawah 40 ms dengan feature store streaming, aturan berlapis, dan jalur audit untuk setiap keputusan yang ditolak.",
-    art: { a: "#2f5bff", b: "#c0492b" },
     metrics: [
       { value: "38 ms", label: "Latensi p99" },
       { value: "+18%", label: "Fraud tertangkap" },
@@ -105,10 +135,11 @@ export const projects: Project[] = [
     year: "2024",
     role: "Data Engineer",
     client: "Marketplace",
+    status: "deployed",
+    metric: "-42% cost",
     stack: ["dbt", "Snowflake", "Terraform", "Dagster"],
     summary:
       "Menyatukan tujuh sumber data terpisah menjadi satu lapisan semantik dengan kontrak data, pengujian otomatis, dan biaya yang bisa diprediksi.",
-    art: { a: "#1d4a42", b: "#d9a441" },
     metrics: [
       { value: "7 → 1", label: "Sumber kebenaran" },
       { value: "-42%", label: "Biaya query warehouse" },
@@ -132,10 +163,11 @@ export const projects: Project[] = [
     year: "2024",
     role: "Applied Scientist",
     client: "Asuransi",
+    status: "archived",
+    metric: "94% accuracy",
     stack: ["Python", "LayoutLM", "FastAPI", "Postgres"],
     summary:
       "Pipeline ekstraksi klaim yang menggabungkan model vision-language dengan antrean verifikasi, sehingga akurasi naik tanpa menambah kepala.",
-    art: { a: "#6b4fa8", b: "#c0492b" },
     metrics: [
       { value: "94%", label: "Field accuracy" },
       { value: "-58%", label: "Waktu proses klaim" },
@@ -203,24 +235,27 @@ export const experience = [
     role: "Lead Data Scientist",
     org: "Perusahaan retail nasional",
     place: "Jakarta",
+    body: "Memimpin tiga orang, membangun forecast hierarkis untuk 1.400 SKU dan pipeline data yang dipakai tim finance setiap bulan.",
   },
   {
     period: "2022 — 2024",
     role: "Senior ML Engineer",
     org: "Platform pembayaran",
     place: "Singapura",
+    body: "Feature store streaming, scoring sub-40 ms, dan jalur audit keputusan untuk tim risiko.",
   },
   {
     period: "2020 — 2022",
     role: "Data Engineer",
     org: "Marketplace regional",
     place: "Jakarta",
+    body: "Menyatukan tujuh sumber data ke satu lapisan semantik, 400+ pengujian data, dan kontrak antar-domain.",
   },
   {
     period: "2019 — 2020",
     role: "Research Assistant",
     org: "Laboratorium pembelajaran mesin",
     place: "Bandung",
+    body: "Riset evaluasi model dan penulisan makalah; membangun alat eksperimen yang dipakai lab.",
   },
 ];
-

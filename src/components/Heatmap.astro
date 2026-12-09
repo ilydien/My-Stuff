@@ -1,0 +1,45 @@
+---
+interface Props {
+  levels: string;
+  months: string[];
+  total: string;
+}
+
+const { levels, months, total } = Astro.props;
+
+const weeks: string[] = [];
+for (let i = 0; i < levels.length; i += 7) {
+  weeks.push(levels.slice(i, i + 7));
+}
+---
+
+<div class="heatmap fade-in">
+  <div class="heatmap-months" aria-hidden="true">
+    {months.map((m) => <span>{m}</span>)}
+  </div>
+
+  <div class="heatmap-grid" role="img" aria-label={total}>
+    {
+      weeks.map((week) =>
+        week
+          .split("")
+          .map((lvl) => (
+            <span class="cell" data-level={lvl} aria-hidden="true" />
+          ))
+      )
+    }
+  </div>
+
+  <div class="heatmap-foot">
+    <span>{total}</span>
+    <span class="legend">
+      Less
+      <span class="cell" data-level="0"></span>
+      <span class="cell" data-level="1"></span>
+      <span class="cell" data-level="2"></span>
+      <span class="cell" data-level="3"></span>
+      <span class="cell" data-level="4"></span>
+      More
+    </span>
+  </div>
+</div>

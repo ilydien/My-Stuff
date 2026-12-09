@@ -1,127 +1,86 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ModuleLabel from "../components/ModuleLabel.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import { site, projects, capabilities } from "../data/site";
-
-const featured = projects.slice(0, 3);
-const [first, second, third] = featured;
+import AsciiArt from "../components/AsciiArt.astro";
+import Heatmap from "../components/Heatmap.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import StatsModal from "../components/StatsModal.astro";
+import EmailForm from "../components/EmailForm.astro";
+import SocialIcon from "../components/SocialIcon.astro";
+import { site, projects, experience } from "../data/site";
 ---
 
-<BaseLayout title="Data Scientist & ML Engineer">
+<BaseLayout title="data scientist & ml engineer">
   <!-- ============ HERO ============ -->
-  <section class="hero" data-dark-hero>
-    <div class="container">
-      <div class="hero-eyebrow">
-        <ModuleLabel index="001" label="Profile" strong="Profile" />
-        <span class="mono muted">2026 — {site.location}</span>
-      </div>
+  <section class="hero">
+    <span class="stamp">{site.availability}</span>
 
-      <div class="hero-grid">
-        <div>
-          <h1 class="display hero-title">
-            <span class="hero-line"><span>Membaca data,</span></span>
-            <span class="hero-line"><span>merancang</span></span>
-            <span class="hero-line"><span><em>keputusan.</em></span></span>
-          </h1>
-          <div class="hero-actions">
-            <a class="btn" href="/work">
-              Lihat karya
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="btn btn--ghost" href={`mailto:${site.email}`}>
-              Mulai percakapan
-            </a>
-          </div>
-        </div>
+    <div class="hero-grid">
+      <AsciiArt />
 
-        <aside class="hero-side">
-          <p class="lede">{site.tagline}</p>
-          <dl class="hero-facts">
-            <div class="hero-fact">
-              <dt>Peran</dt>
-              <dd>{site.role}</dd>
-            </div>
-            <div class="hero-fact">
-              <dt>Basis</dt>
-              <dd>{site.location} · {site.timezone}</dd>
-            </div>
-            <div class="hero-fact">
-              <dt>Status</dt>
-              <dd>{site.availability}</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </div>
-  </section>
+      <div class="fade-in delay-1">
+        <p class="hero-eyebrow"><span class="tilde">~</span> whoami</p>
+        <h1 class="hero-title">raka<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="hero-lede">{site.tagline}</p>
 
-  <!-- ============ SELECTED WORK ============ -->
-  <section class="section section--rule" id="work">
-    <div class="container">
-      <div class="section-head-top">
-        <ModuleLabel index="002" label="Selected work" strong="Selected work" />
-        <span class="mono muted">{projects.length} proyek · 2024—2026</span>
-      </div>
-      <div class="section-head">
-        <h2 class="display section-title">
-          Kerja yang bisa<br />dipertanggungjawabkan.
-        </h2>
-        <p class="section-desc">
-          Setiap proyek dimulai dari pertanyaan yang jelas: keputusan apa yang
-          ingin diubah, dan bagaimana kita tahu perubahannya berhasil.
-        </p>
-      </div>
+        <ul class="chips">
+          {
+            site.chips.map((c) => (
+              <li class={`chip chip--${c.tone}`}>{c.label}</li>
+            ))
+          }
+        </ul>
 
-      <div class="work-grid">
-        <ProjectCard project={first} variant="wide" />
-        <ProjectCard project={second} variant="narrow" delay={60} />
-        <ProjectCard project={third} variant="half" delay={0} />
-        <div class="work-card work-card--half" data-reveal delay={60}>
-          <div class="work-media" style="background:var(--paper-2);border:1px solid var(--line)">
-            <div
-              style="position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:32px"
-            >
-              <span class="mono muted">Arsip lengkap</span>
-              <span class="display" style="font-size:clamp(28px,3vw,40px);line-height:1.1"
-                >Semua proyek,<br />catatan, dan eksperimen.</span
+        <div class="socials">
+          {
+            site.socials.map((s) => (
+              <a
+                class="social"
+                href={s.href}
+                target={s.href.startsWith("http") ? "_blank" : undefined}
+                rel="me noopener"
+                aria-label={s.label}
               >
-              <a class="link-underline" href="/work" style="margin:12px auto 0"
-                >Buka arsip <span aria-hidden="true">→</span></a
-              >
-            </div>
-          </div>
+                <SocialIcon name={s.icon} />
+              </a>
+            ))
+          }
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ CAPABILITIES ============ -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="section-head-top">
-        <ModuleLabel index="003" label="Capabilities" strong="Capabilities" />
-        <span class="mono muted">End-to-end</span>
-      </div>
+  <!-- ============ CONTRIBUTIONS ============ -->
+  <section class="section">
+    <div class="wrap">
+      <Heatmap
+        levels={site.heatmap.levels}
+        months={site.heatmap.months}
+        total={site.heatmap.total}
+      />
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section">
+    <div class="wrap">
       <div class="section-head">
-        <h2 class="display section-title">Dari eksperimen<br />ke produksi.</h2>
-        <p class="section-desc">
-          Empat lapisan kerja yang biasanya terpisah di banyak tim — saya
-          menyatukannya supaya model tidak berhenti di notebook.
+        <p class="prompt">
+          <span class="dollar">$</span><span class="cmd">cat</span>
+          <span class="file">experience.log</span>
         </p>
+        <StatsModal />
       </div>
 
-      <div class="cap-grid" style="margin-top:24px">
+      <div class="log">
         {
-          capabilities.map((c) => (
-            <article class="cap" data-reveal>
-              <span class="cap-index">{c.index} / 04</span>
-              <h3 class="cap-title">{c.title}</h3>
-              <ul class="cap-list">
-                {c.items.map((i) => (
-                  <li>{i}</li>
-                ))}
-              </ul>
+          experience.map((e) => (
+            <article class="log-entry">
+              <span class="log-dot" aria-hidden="true" />
+              <div>
+                <div class="log-title">{e.role}</div>
+                <div class="log-meta">{e.org} · {e.period} · {e.place}</div>
+                <p class="log-body">{e.body}</p>
+              </div>
             </article>
           ))
         }
@@ -129,37 +88,70 @@ const [first, second, third] = featured;
     </div>
   </section>
 
+  <!-- ============ PROJECTS ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="prompt">
+          <span class="dollar">$</span><span class="cmd">cat</span>
+          <span class="file">projects.md</span>
+        </p>
+        <div class="head-actions" data-tabs>
+          <button class="tab" data-tab="all" aria-pressed="true">all</button>
+          <span class="tab-sep">/</span>
+          <button class="tab" data-tab="deployed" aria-pressed="false">deployed</button>
+          <span class="tab-sep">/</span>
+          <button class="tab" data-tab="archived" aria-pressed="false">archived</button>
+        </div>
+      </div>
+
+      <div class="rows">
+        {projects.map((p) => <ProjectRow project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="prompt">
+          <span class="dollar">$</span><span class="cmd">cat</span>
+          <span class="file">why-hire-me.md</span>
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="prose">
+          <p>
+            I'm a self-taught developer. I just enjoy writing code and building
+            things. I'm naturally curious about new tech, so I spend a lot of
+            time learning and keeping myself updated.
+          </p>
+          <p>
+            I definitely don't know everything, but I catch on fast. If I'm
+            stuck, I ask for help. Honestly, I just want to show up, do good
+            work, and keep getting better.
+          </p>
+          <p>
+            Saya lebih suka pertanyaan yang jelas daripada jawaban yang cepat —
+            dan saya menulis semuanya, supaya keputusan bisa diperiksa ulang.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
-  <div class="blade" style="--blade-fill:var(--console)" aria-hidden="true"></div>
-  <section class="console section" id="contact">
-    <div class="container">
-      <div class="section-head-top">
-        <ModuleLabel index="004" label="Contact" strong="Contact" />
-        <span class="mono" style="color:#7f8a83">{site.timezone}</span>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="prompt">
+          <span class="dollar">$</span><span class="cmd">cat</span>
+          <span class="file">hire.me</span>
+        </p>
       </div>
-      <div class="contact-grid">
-        <div>
-          <h2 class="display contact-title">
-            Ada masalah yang<br />layak <em>diselesaikan?</em>
-          </h2>
-          <div class="hero-actions">
-            <a class="btn btn--accent" href={`mailto:${site.email}`}>
-              {site.email}
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-        <div class="contact-links">
-          {
-            site.socials.map((s) => (
-              <a class="contact-link" href={s.href} target="_blank" rel="noopener">
-                <span>{s.label}</span>
-                <span>{s.href.replace(/^mailto:|^https?:\/\/(www\.)?/, "")}</span>
-              </a>
-            ))
-          }
-        </div>
-      </div>
+      <EmailForm />
     </div>
   </section>
 </BaseLayout>

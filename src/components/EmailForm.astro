@@ -1,0 +1,30 @@
+---
+import { site } from "../data/site";
+
+const subject = encodeURIComponent("Halo Raka — dari portfolio");
+const body = encodeURIComponent(
+  "Halo Raka,\n\nSaya menemukan portfolio Anda dan ingin membahas:\n\n- Konteks:\n- Data yang tersedia:\n- Batas waktu:\n\nTerima kasih."
+);
+const href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+---
+
+<div class="mail fade-in">
+  <div class="mail-row">
+    <span class="mail-key">to:</span>
+    <a class="mail-val mail-val--link" href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+  <div class="mail-row">
+    <span class="mail-key">from:</span>
+    <span class="mail-val">you@example.com</span>
+  </div>
+  <div class="mail-row">
+    <span class="mail-key">subject:</span>
+    <span class="mail-val">what's this about?</span>
+  </div>
+  <div class="mail-body" contenteditable="true" role="textbox" aria-label="Isi pesan">
+    We found your profile and have an opportunity that matches your stack…
+  </div>
+  <div class="mail-foot">
+    <a class="send" href={href}>send →</a>
+  </div>
+</div>

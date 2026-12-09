@@ -1,23 +1,20 @@
 ---
-import { site } from "../data/site";
-
-interface Props {
-  path: string;
-}
-
-const { path } = Astro.props;
+const { path } = Astro.props as { path: string };
 const links = [
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/work", label: "work" },
+  { href: "/about", label: "about" },
+  { href: "/contact", label: "contact" },
 ];
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path.startsWith(href);
-const isHome = path === "/";
 ---
 
-<header class="site-header" data-scrolled="false" data-over-hero={isHome ? "true" : "false"}>
+<header class="site-header">
   <div class="header-inner">
+    <a class="brand" href="/" aria-label="Beranda">
+      raka<span class="brand-icon" aria-hidden="true">◆</span>
+      <span class="brand-meta">data scientist ~ ml &amp; data engineering</span>
+    </a>
     <nav class="header-nav" aria-label="Navigasi utama">
       {
         links.map((l) => (
@@ -31,40 +28,5 @@ const isHome = path === "/";
         ))
       }
     </nav>
-
-    <a class="wordmark" href="/" aria-label={`${site.name} — beranda`}>
-      <span class="wordmark-mark">{site.initials}<span>.</span></span>
-      <span class="wordmark-text">
-        {site.name.split(" ")[0]}<br />Portfolio
-      </span>
-    </a>
-
-    <div class="header-right">
-      <span class="availability">{site.availability}</span>
-      <a class="header-cta" href={`mailto:${site.email}`}>Email</a>
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Buka menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-      >
-        <span></span>
-      </button>
-    </div>
   </div>
 </header>
-
-<div class="mobile-menu" id="mobile-menu" data-open="false">
-  <nav aria-label="Navigasi seluler">
-    <a class="mobile-link" href="/">Home</a>
-    <a class="mobile-link" href="/work">Work</a>
-    <a class="mobile-link" href="/about">About</a>
-    <a class="mobile-link" href="/contact">Contact</a>
-  </nav>
-  <div class="mobile-meta">
-    <span class="mono muted">{site.role}</span>
-    <a class="mono" href={`mailto:${site.email}`}>{site.email}</a>
-    <span class="mono muted">{site.location}</span>
-  </div>
-</div>

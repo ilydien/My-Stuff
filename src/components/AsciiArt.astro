@@ -1,0 +1,88 @@
+---
+/**
+ * ASCII art generatif — deterministik.
+ * Huruf didefinisikan sebagai segmen garis, lalu di-sampling per sel dan
+ * dipetakan ke ramp karakter (efek halftone seperti ASCII converter).
+ */
+type Pt = [number, number];
+type Seg = [Pt, Pt];
+
+const R: Seg[] = [
+  [[0.06, 0.04], [0.06, 0.96]],
+  [[0.06, 0.04], [0.44, 0.04]],
+  [[0.44, 0.04], [0.44, 0.46]],
+  [[0.06, 0.46], [0.44, 0.46]],
+  [[0.28, 0.5], [0.5, 0.96]],
+];
+
+const P: Seg[] = [
+  [[0.06, 0.04], [0.06, 0.96]],
+  [[0.06, 0.04], [0.46, 0.04]],
+  [[0.46, 0.04], [0.46, 0.44]],
+  [[0.06, 0.44], [0.46, 0.44]],
+];
+
+const letters = [R, P];
+const cols = 68;
+const rows = 30;
+const gap = 0.16;
+
+const distToSeg = (x: number, y: number, s: Seg) => {
+  const [[x1, y1], [x2, y2]] = s;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = dx * dx + dy * dy || 1;
+  let t = ((x - x1) * dx + (y - y1) * dy) / len;
+  t = Math.max(0, Math.min(1, t));
+  const px = x1 + t * dx;
+  const py = y1 + t * dy;
+  return Math.hypot(x - px, y - py);
+};
+
+const hash = (x: number, y: number) => {
+  const n = (x * 73856093) ^ (y * 19349663) ^ 0x9e3779b9;
+  return Math.abs(n % 1000) / 1000;
+};
+
+const ramp = " .·:-=+*#%@";
+const radius = 0.03;
+
+const lines: string[] = [];
+for (let cy = 0; cy < rows; cy++) {
+  let line = "";
+  for (let cx = 0; cx < cols; cx++) {
+    // koordinat kanvas: dua huruf + jarak
+    const u = (cx / cols) * (1 + gap + 1);
+    const v = cy / rows;
+
+    let d = Infinity;
+    let idx = -1;
+    letters.forEach((segs, i) => {
+      const ox = i * (1 + gap);
+      if (u < ox - 0.1 || u > ox + 1.1) return;
+      for (const s of segs) {
+        const dd = distToSeg(u - ox, v, s);
+        if (dd < d) {
+          d = dd;
+          idx = i;
+        }
+      }
+    });
+
+    if (idx >= 0 && d < radius) {
+      const t = 1 - d / radius;
+      const pos = 4 + Math.round(t * 6);
+      line += ramp[Math.min(pos, ramp.length - 1)];
+    } else if (idx >= 0 && d < radius * 2.4 && hash(cx, cy) > 0.55) {
+      line += "·";
+    } else {
+      line += " ";
+    }
+  }
+  lines.push(line.replace(/\s+$/, ""));
+}
+
+const art = lines.join("\n");
+---
+
+<pre class="ascii fade-in" aria-hidden="true">{art}</pre>
