@@ -32,7 +32,7 @@
 Hero gelap penuh, tipografi grotesk besar, label mono, garis rambut, dan satu warna sinyal. Terasa seperti jurnal teknis yang dicetak rapi: cocok untuk orang yang menjual **cara berpikir**, bukan sekadar daftar skill.
 
 - Palet: paper `#FFFFFF`, ink `#121212`, rust `#B4442A`, pine `#1D4A42`, console `#101312`
-- Display: Inter 600, tracking −0,042em · Teks: Inter 400 · Label: JetBrains Mono (semua self-hosted)
+- Display: Manrope 600, 80/96, ls −2,4 px · Teks: Inter 400/500 · Label: JetBrains Mono (semua self-hosted)
 - Hero: latar `--console`, teks putih, header transparan lalu menjadi putih setelah melewati hero
 - Motion: reveal 600 ms, hover 700–900 ms, easing `cubic-bezier(.5,0,0,1)`
 
@@ -73,12 +73,14 @@ Fotografi besar, warna netral hangat, tipografi sans besar, hampir tanpa garis.
 
 ### 3.2 Typography scale
 
-`--fs-2xs` 10 → `--fs-4xl` clamp(56px, 11vw, 150px). Display memakai Inter 600 dengan `letter-spacing: -0.042em`; kata aksen italic memakai varian italic Inter. Label selalu mono uppercase `letter-spacing: .16em`.
+`--fs-2xs` 10 → `--fs-4xl` clamp(56px, 11vw, 150px). Display memakai Manrope 600 (80/96, `letter-spacing: -2.4px`) mengikuti skala tipografi referensi; kata aksen italic memakai varian italic Inter. Label selalu mono uppercase `letter-spacing: .16em`.
 
 ### 3.3 Spacing & layout
 
 Skala 4-based: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 200 px.
 `--gutter: clamp(20px, 4vw, 60px)` · `--section-y: clamp(64px, 8vw, 128px)` · `--max-w: 1560px`.
+
+**Section band** (`.section-band`) adalah header modul yang full-bleed: `padding-inline: var(--gutter)` agar konten sejajar container, sementara garis horizontalnya menyentuh tepi viewport. Kolom deskripsi memakai lebar **25%** — persis selebar satu kolom grid 4-kolom di bawahnya, sehingga garis vertikal band menyambung dengan garis kolom/kartu (Projects → border kartu ke-4, Capabilities → border kolom ke-4).
 
 ### 3.4 Shape
 
@@ -100,6 +102,8 @@ border-top: 1px solid var(--line-2);
 
 Garis vertikal di 75% digambar sebagai `background-image` pada `.console` dengan tinggi `clamp(160px, 15vw, 210px)` agar berhenti sebelum konten. Di bawah 860 px takik dan garis vertikal dimatikan (satu kolom).
 
+Dasar hero memakai motif yang sama, dicerminkan: band kertas 46 px dengan `clip-path: polygon(75% 100%, calc(75% + var(--blade-h)) 0, 100% 0, 100% 100%)`, sehingga sudut kanan-bawah hero terpotong 45° dan menyambung langsung ke section berikutnya.
+
 ### 3.5 Motion
 
 | Token | Nilai | Pemakaian |
@@ -120,7 +124,7 @@ Semua dimatikan otomatis lewat `@media (prefers-reduced-motion: reduce)`.
 ## 4. Struktur halaman & sitemap
 
 ```
-/                     Home — hero, 3 proyek, kapabilitas, kontak
+/                     Home — hero, rail proyek (4 kartu, geser horizontal), kapabilitas, kontak
 /work                 Arsip proyek (4 kartu)
 /work/[slug]          Studi kasus: konteks → pendekatan → hasil → proyek berikutnya
 /about                Profil, pendekatan, kapabilitas, pengalaman
@@ -141,15 +145,16 @@ BaseLayout
 │   ├── Hero (eyebrow + title lines + facts)
 │   ├── Stats
 │   ├── Marquee
-│   ├── SectionHead (label + title + description)
-│   ├── WorkGrid → ProjectCard
+│   ├── SectionBand (label + judul + kolom deskripsi ber-divider)
+│   ├── ProjectRail → RailCard (home, scroll-snap)
+│   ├── WorkGrid → ProjectCard (/work)
 │   ├── CapabilityGrid → Capability
 │   ├── Timeline → TimelineRow
 │   └── ConsoleSection (contact CTA)
 └── Footer (meta bar)
 ```
 
-Komponen yang bisa dipakai ulang di proyek lain: `ModuleLabel`, `SectionHead`, `ProjectCard`, `Blade`, `Button` (3 varian), `MetaTable`, `MetricGrid`.
+Komponen yang bisa dipakai ulang di proyek lain: `ModuleLabel`, `SectionBand`, `ProjectCard`, `ProjectRail`, `Blade`, `Button` (3 varian), `MetaTable`, `MetricGrid`.
 
 ---
 
