@@ -113,6 +113,13 @@ button {
 .section {
   padding-block: var(--s-8);
 }
+/* jarak antar-section dirapatkan tanpa mengubah ritme halaman lain */
+.section--snug {
+  padding-top: var(--s-4);
+}
+.section--tight {
+  padding-bottom: var(--s-6);
+}
 
 .rule {
   border-top: var(--line);
@@ -490,12 +497,13 @@ button {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.row-caret {
+  color: var(--term);
+}
 .row-sub {
   color: var(--dim);
   font-size: var(--fs-xs);
   white-space: nowrap;
-}
-.row-sub--clip {
   min-width: 0;
   max-width: 100%;
   overflow: hidden;

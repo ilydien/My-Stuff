@@ -119,7 +119,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Langkah jauh | klik berjarak > 1 dipecah per langkah (110 ms, tampak satu sapuan) agar tiap kartu melewati busur tengah, bukan interpolasi lurus antar slot. Judul/deskripsi panel **langsung** berganti ke proyek yang diklik, sekali per klik |
 | Feather | hanya overlay bawah 10%; tepi kiri/kanan mengandalkan clipping viewport (sama seperti referensi) |
 | Halo | `box-shadow: 0 0 40px 22px var(--bg)` pada kartu aktif, **hanya saat kartu diam** (`:not(.is-moving)`) agar tidak ikut melompat saat animasi |
-| Navigasi | klik kartu, `←` `→`; counter `01 / 05` di kanan atas |
+| Navigasi | klik kartu, `←` `→`, dan **scroll roda mouse/trackpad** (akumulasi delta ≥36 px, satu langkah per 260 ms; halaman tidak ikut ter-scroll saat kursor di atas wheel); counter `01 / 05` di kanan atas |
 | Detail | di bawah wheel: judul, stack, kotak deskripsi + metrik |
 | Jumlah kartu | 5 proyek (1 tengah + 2 kiri + 2 kanan, kartu terluar terpotong tepi viewport) |
 | Mode tampilan | toggle wheel/grid di kanan atas, tersimpan di `localStorage` (`work-view`) |

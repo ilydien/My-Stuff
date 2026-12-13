@@ -29,11 +29,10 @@ const entries = [
         {
           entries.map((e) => (
             <a class="row" href={`/diary/${e.slug}`}>
-                          <span class="row-main">
-                <span class="row-title">{e.title}</span>
+              <span class="row-main">
+                <span class="row-title"><span class="row-caret" aria-hidden="true">&gt;</span> {e.title}</span>
                 <span class="row-sub">{e.date} · {e.excerpt}</span>
               </span>
-              <span class="row-value">read</span>
             </a>
           ))
         }

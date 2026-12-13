@@ -295,6 +295,35 @@ import { projects } from "../data/site";
       }
     });
 
+    // Scroll (mouse wheel maupun trackpad) memutar wheel.
+    // deltaMode dinormalkan: roda mouse di Firefox mengirim satuan baris.
+    let wheelAccum = 0;
+    let lastWheelStep = 0;
+    stage.addEventListener(
+      "wheel",
+      (e) => {
+        const axis =
+          Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+        const delta = axis * unit;
+        if (!delta) return;
+
+        // jangan biarkan halaman ikut ter-scroll saat kursor di atas wheel
+        e.preventDefault();
+        wheelAccum += delta;
+
+        const now = performance.now();
+        if (now - lastWheelStep < 260) return;
+        if (Math.abs(wheelAccum) < 36) return;
+
+        lastWheelStep = now;
+        const dir = Math.sign(wheelAccum);
+        wheelAccum = 0;
+        goTo((active + dir + n) % n);
+      },
+      { passive: false }
+    );
+
     let resizeTimer = 0;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
