@@ -469,7 +469,7 @@ button {
 }
 .row {
   display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s-3);
   padding: 6px 0;
@@ -478,15 +478,6 @@ button {
 }
 .row:hover {
   color: var(--term);
-}
-.row-chevron {
-  color: var(--dim);
-  font-size: var(--fs-sm);
-  transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
-}
-.row:hover .row-chevron {
-  color: var(--term);
-  transform: translateX(2px);
 }
 .row-main {
   display: flex;
@@ -503,6 +494,12 @@ button {
   color: var(--dim);
   font-size: var(--fs-xs);
   white-space: nowrap;
+}
+.row-sub--clip {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .row-value {
   color: var(--dim);
@@ -868,6 +865,10 @@ button {
   gap: var(--s-4);
   color: var(--dim);
   max-width: 62ch;
+}
+/* kartu lebar penuh: teks mengisi kanvas, bukan menyisakan ruang kosong di kanan */
+.card--wide .prose {
+  max-width: none;
 }
 .prose strong {
   color: var(--fg);

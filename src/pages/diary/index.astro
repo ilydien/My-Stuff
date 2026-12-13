@@ -20,10 +20,6 @@ const entries = [
         <span class="file">diary/</span>
       </p>
       <h1 class="page-title">diary</h1>
-      <p class="page-lede">
-        Catatan sementara. Tulisan pertama masih placeholder — akan diisi
-        seiring waktu.
-      </p>
     </div>
   </section>
 
@@ -33,12 +29,11 @@ const entries = [
         {
           entries.map((e) => (
             <a class="row" href={`/diary/${e.slug}`}>
-              <span class="row-chevron" aria-hidden="true">›</span>
-              <span class="row-main">
+                          <span class="row-main">
                 <span class="row-title">{e.title}</span>
                 <span class="row-sub">{e.date} · {e.excerpt}</span>
               </span>
-              <span class="row-value">read →</span>
+              <span class="row-value">read</span>
             </a>
           ))
         }

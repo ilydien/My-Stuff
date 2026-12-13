@@ -1,4 +1,5 @@
 import contributionsJson from "./contributions.json";
+import activityJson from "./activity.json";
 
 /**
  * Kalender kontribusi GitHub — hasil scripts/fetch-contributions.mjs.
@@ -10,6 +11,24 @@ export const contributions = contributionsJson as unknown as {
   updatedAt: string;
   total: number;
   weeks: { date: string | null; count: number; level: number }[][];
+};
+
+/**
+ * Aktivitas push terbaru dari GitHub — hasil scripts/fetch-activity.mjs.
+ */
+export const activity = activityJson as unknown as {
+  source: "github" | "placeholder";
+  login: string;
+  updatedAt: string;
+  items: {
+    repo: string;
+    url: string;
+    branch: string;
+    pushedAt: string;
+    language: string | null;
+    message: string;
+    sha: string;
+  }[];
 };
 
 /**
@@ -96,7 +115,7 @@ export const projects: Project[] = [
     problem:
       "Tim perencanaan menghabiskan tiga hari setiap bulan untuk menyusun forecast manual. Akurasinya rendah pada SKU bermusim, dan tidak ada mekanisme untuk menjelaskan angka ke tim finance.",
     approach: [
-      "Membangun hierarki forecast regional → kategori → SKU dengan rekonsiliasi bottom-up.",
+      "Membangun hierarki forecast regional, kategori, lalu SKU dengan rekonsiliasi bottom-up.",
       "Menambahkan fitur promosi, kalender libur, dan lag kompetitor sebagai kovariat eksogen.",
       "Menulis lapisan penjelasan per-SKU: faktor mana yang menggeser prediksi dan seberapa besar.",
       "Menyediakan pipeline backfill dan monitoring drift harian di Airflow.",
@@ -145,7 +164,7 @@ export const projects: Project[] = [
     summary:
       "Menyatukan tujuh sumber data terpisah menjadi satu lapisan semantik dengan kontrak data, pengujian otomatis, dan biaya yang bisa diprediksi.",
     metrics: [
-      { value: "7 → 1", label: "Sumber kebenaran" },
+      { value: "7 jadi 1", label: "Sumber kebenaran" },
       { value: "-42%", label: "Biaya query warehouse" },
       { value: "99.2%", label: "Uptime pipeline" },
     ],

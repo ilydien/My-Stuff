@@ -2,11 +2,30 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AsciiArt from "../components/AsciiArt.astro";
 import Heatmap from "../components/Heatmap.astro";
-import ProjectRow from "../components/ProjectRow.astro";
 import StatsModal from "../components/StatsModal.astro";
-import EmailForm from "../components/EmailForm.astro";
 import SocialIcon from "../components/SocialIcon.astro";
-import { site, projects, experience, contributions } from "../data/site";
+import {
+  site,
+  experience,
+  contributions,
+  activity,
+} from "../data/site";
+const relTime = (iso: string) => {
+  const diff = (Date.now() - new Date(iso).getTime()) / 1000;
+  const units: [Intl.RelativeTimeFormatUnit, number][] = [
+    ["year", 31536000],
+    ["month", 2592000],
+    ["week", 604800],
+    ["day", 86400],
+    ["hour", 3600],
+    ["minute", 60],
+  ];
+  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  for (const [unit, sec] of units) {
+    if (diff >= sec) return rtf.format(-Math.round(diff / sec), unit);
+  }
+  return "just now";
+};
 ---
 
 <BaseLayout title="data scientist & ml engineer">
@@ -90,70 +109,68 @@ import { site, projects, experience, contributions } from "../data/site";
     </div>
   </section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="prompt">
-          <span class="dollar">$</span><span class="cmd">cat</span>
-          <span class="file">projects.md</span>
-        </p>
-        <div class="head-actions" data-tabs>
-          <button class="tab" data-tab="all" aria-pressed="true">all</button>
-          <span class="tab-sep">/</span>
-          <button class="tab" data-tab="deployed" aria-pressed="false">deployed</button>
-          <span class="tab-sep">/</span>
-          <button class="tab" data-tab="archived" aria-pressed="false">archived</button>
+  <!-- ============ CONTRIBUTION ============ -->
+  {
+    activity.items.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="prompt">
+              <span class="dollar">$</span><span class="cmd">cat</span>
+              <span class="file">contribution.md</span>
+            </p>
+          </div>
+
+          <div class="rows">
+            {activity.items.map((item) => (
+              <a
+                class="row"
+                href={item.url}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                <span class="row-main">
+                  <span class="row-title">{item.repo}</span>
+                  <span class="row-sub row-sub--clip">
+                    {item.branch}
+                    {item.message ? ` · ${item.message}` : ""}
+                  </span>
+                </span>
+                <span class="row-value">
+                  <time datetime={item.pushedAt} data-rel={item.pushedAt}>
+                    {relTime(item.pushedAt)}
+                  </time>
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
+    )
+  }
 
-      <div class="rows">
-        {projects.map((p) => <ProjectRow project={p} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="prompt">
-          <span class="dollar">$</span><span class="cmd">cat</span>
-          <span class="file">why-hire-me.md</span>
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="prose">
-          <p>
-            I'm a self-taught developer. I just enjoy writing code and building
-            things. I'm naturally curious about new tech, so I spend a lot of
-            time learning and keeping myself updated.
-          </p>
-          <p>
-            I definitely don't know everything, but I catch on fast. If I'm
-            stuck, I ask for help. Honestly, I just want to show up, do good
-            work, and keep getting better.
-          </p>
-          <p>
-            Saya lebih suka pertanyaan yang jelas daripada jawaban yang cepat —
-            dan saya menulis semuanya, supaya keputusan bisa diperiksa ulang.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="prompt">
-          <span class="dollar">$</span><span class="cmd">cat</span>
-          <span class="file">hire.me</span>
-        </p>
-      </div>
-      <EmailForm />
-    </div>
-  </section>
 </BaseLayout>
+
+<script>
+  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  const units: [Intl.RelativeTimeFormatUnit, number][] = [
+    ["year", 31536000],
+    ["month", 2592000],
+    ["week", 604800],
+    ["day", 86400],
+    ["hour", 3600],
+    ["minute", 60],
+  ];
+  document.querySelectorAll<HTMLTimeElement>("time[data-rel]").forEach((el) => {
+    const iso = el.dataset.rel;
+    if (!iso) return;
+    const diff = (Date.now() - new Date(iso).getTime()) / 1000;
+    for (const [unit, sec] of units) {
+      if (diff >= sec) {
+        el.textContent = rtf.format(-Math.round(diff / sec), unit);
+        return;
+      }
+    }
+    el.textContent = "just now";
+  });
+</script>

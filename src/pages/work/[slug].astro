@@ -81,12 +81,10 @@ const next = projects[(i + 1) % projects.length];
         </p>
       </div>
       <a class="row" href={`/work/${next.slug}`}>
-        <span class="row-chevron" aria-hidden="true">›</span>
-        <span class="row-main">
+              <span class="row-main">
           <span class="row-title">{next.title}</span>
           <span class="row-sub">{next.year} · {next.role}</span>
         </span>
-        <span class="row-value">→</span>
       </a>
     </div>
   </section>

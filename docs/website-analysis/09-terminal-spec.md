@@ -78,16 +78,24 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 |---|---|
 | Hero editorial + foto | Hero `~ whoami` + ASCII generatif |
 | Section band 256 px | `$ cat <file>` |
-| Rail kartu 320 px | Baris proyek ala `git log` + tab filter |
+| Rail kartu 320 px | Dihapus dari homepage; daftar proyek hanya di `/work` |
 | Grid kapabilitas | `$ cat stack.log` |
 | Console contact | `$ cat hire.me` |
 | Footer | dihapus — halaman berakhir di section terakhir |
+
+Homepage kini berakhir di `$ cat contribution.md`; `why-hire-me.md` dan `hire.me`
+dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
+`$ cat hire.me`).
 
 ## 6. Data placeholder
 
 - Heatmap: diambil dari GitHub GraphQL saat build (`scripts/fetch-contributions.mjs`),
   disimpan di `src/data/contributions.json`, cache 12 jam. Tanpa token → data
   terakhir/placeholder dengan penanda `· demo`.
+- Aktivitas GitHub: `$ cat contribution.md` di homepage menampilkan 5 push terbaru
+  repo publik (non-fork) dari `scripts/fetch-activity.mjs` →
+  `src/data/activity.json`, cache 12 jam. Isi baris: repo, branch, pesan commit
+  terakhir, waktu relatif (dihitung di browser). Tanpa data → blok disembunyikan.
 - Stats: `3h 42m` / `21h 08m` — angka contoh.
 - ASCII: dihitung saat build dari definisi segmen, deterministik.
 

@@ -1,0 +1,52 @@
+{
+  "source": "github",
+  "login": "ilydien",
+  "updatedAt": "2026-12-13T09:25:53.410Z",
+  "items": [
+    {
+      "repo": "ilydien/My-Stuff",
+      "url": "https://github.com/ilydien/My-Stuff",
+      "branch": "master",
+      "pushedAt": "2026-12-13T09:06:01Z",
+      "language": "Astro",
+      "message": "perf(work): percepat animasi wheel dan panel langsung ke proyek terpilih",
+      "sha": "37ac68e"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "url": "https://github.com/ilydien/runeterrag",
+      "branch": "master",
+      "pushedAt": "2026-12-11T06:31:34Z",
+      "language": "Jupyter Notebook",
+      "message": "Merge pull request #6 from ilydien/feat/v05-ragas-v2",
+      "sha": "d616fc9"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "url": "https://github.com/ilydien/neovim",
+      "branch": "main",
+      "pushedAt": "2026-12-09T05:54:28Z",
+      "language": "Lua",
+      "message": "feat: change baground lualine to transparent",
+      "sha": "976c736"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "url": "https://github.com/ilydien/fastfetch",
+      "branch": "master",
+      "pushedAt": "2026-12-09T04:31:08Z",
+      "language": "Python",
+      "message": "feat: add typing and fade animation",
+      "sha": "ddc55ae"
+    },
+    {
+      "repo": "ilydien/CloudTech",
+      "url": "https://github.com/ilydien/CloudTech",
+      "branch": "master",
+      "pushedAt": "2026-12-08T05:18:40Z",
+      "language": "Jupyter Notebook",
+      "message": "ci: trigger cd after federated credential",
+      "sha": "ea655a2"
+    }
+  ]
+}

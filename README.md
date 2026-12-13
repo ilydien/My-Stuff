@@ -25,12 +25,11 @@ src/
 │   ├── fonts.css           ← JetBrains Mono (self-hosted)
 │   ├── tokens.css          ← warna, tipe, spacing, motion
 │   └── global.css          ← komponen terminal
-├── layouts/BaseLayout.astro ← shell + script (tab filter, more)
+├── layouts/BaseLayout.astro ← shell + script (typewriter, more)
 ├── components/
 │   ├── Header.astro        ← 51 px fixed, brand + nav
 │   ├── AsciiArt.astro      ← ASCII generatif (deterministik)
 │   ├── Heatmap.astro       ← 53×7 sel dari data placeholder
-│   ├── ProjectRow.astro    ← baris proyek
 │   ├── ProjectWheel.astro  ← coverflow /work (spring + busur + blur)
 │   ├── WheelCard.astro     ← mock terminal di kartu wheel
 │   ├── StatsModal.astro    ← modal + equalizer
@@ -72,6 +71,22 @@ Heatmap di homepage memakai data asli dari GitHub GraphQL saat build.
 Tanpa token, skrip dilewati dan `src/data/contributions.json` yang ada tetap
 dipakai (default: data placeholder, ditandai `· demo` di UI).
 
+## Aktivitas GitHub (`contribution.md`)
+
+Blok `$ cat contribution.md` di homepage menampilkan 5 push terbaru dari repo
+publik (fork dikecualikan): nama repo, branch, pesan commit terakhir, dan waktu
+relatif (dihitung ulang di browser).
+
+1. Pakai kredensial `.env` yang sama dengan heatmap.
+2. Jalankan:
+   ```bash
+   npm run sync:activity   # ambil data, cache 12 jam
+   npm run build           # prebuild memanggil skrip ini juga
+   ```
+
+Output: `src/data/activity.json`. Kalau token kosong atau request gagal, file lama
+tetap dipakai; kalau isinya kosong, blok di homepage disembunyikan.
+
 ## Design tokens
 
 | Kelompok | Lokasi | Contoh |
@@ -84,7 +99,7 @@ dipakai (default: data placeholder, ditandai `· demo` di UI).
 
 ## Aksesibilitas & motion
 
-- Skip link, `aria-current` pada nav, `aria-pressed` pada tab filter.
+- Skip link dan `aria-current` pada nav.
 - Fokus keyboard terlihat (`:focus-visible`).
 - `prefers-reduced-motion` mematikan seluruh animasi.
 - Kontras: fg 11:1, dim 5,4:1.

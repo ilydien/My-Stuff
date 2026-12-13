@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "sync:contributions": "node scripts/fetch-contributions.mjs",
-    "prebuild": "node scripts/fetch-contributions.mjs"
+    "prebuild": "node scripts/fetch-contributions.mjs && node scripts/fetch-activity.mjs",
+    "sync:activity": "node scripts/fetch-activity.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13",
