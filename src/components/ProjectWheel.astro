@@ -202,11 +202,11 @@ import { projects } from "../data/site";
                       card.classList.remove("is-wrap");
                       wrapPhase.delete(i);
                       wrapTimers.delete(i);
-                    }, 360)
+                    }, 210)
                   );
                 }, 30)
               );
-            }, 310)
+            }, 170)
           );
           wrapTimers.set(i, timers);
           continue;
@@ -236,25 +236,30 @@ import { projects } from "../data/site";
       clearTimeout(blurTimer);
       blurTimer = window.setTimeout(() => {
         cards.forEach((c) => c.classList.remove("is-moving"));
-      }, 650);
+      }, 420);
     };
 
-    const stepTo = (index: number) => {
-      let d = ((index - active + n / 2 + n) % n) - n / 2;
-      if (d === -n / 2) d = n / 2;
-      target += d;
-      active = index;
+    // Panel detail, counter, dan status terpilih hanya diperbarui sekali per klik.
+    const setUI = (index: number) => {
       if (current) current.textContent = String(index + 1).padStart(2, "0");
       cards.forEach((c, i) => c.setAttribute("aria-selected", String(i === index)));
       panels.forEach((p, i) => {
         p.hidden = i !== index;
       });
+    };
+
+    const stepTo = (index: number, silent = false) => {
+      let d = ((index - active + n / 2 + n) % n) - n / 2;
+      if (d === -n / 2) d = n / 2;
+      target += d;
+      active = index;
+      if (!silent) setUI(index);
       layout();
       clearBlurSoon();
     };
 
-    // Lompatan > 1 slot dipecah per langkah agar setiap kartu melewati busur yang
-    // benar (tumbuh ke tengah lalu mengecil), bukan interpolasi lurus antar slot.
+    // Lompatan > 1 slot tetap dipecah per langkah (agar busurnya benar), tapi panel
+    // langsung menampilkan proyek yang diklik dan gerak dirapatkan jadi satu sapuan.
     let stepping = false;
     const goTo = (index: number) => {
       let d = ((index - active + n / 2 + n) % n) - n / 2;
@@ -263,13 +268,14 @@ import { projects } from "../data/site";
       if (Math.abs(d) > 1) {
         if (stepping) return;
         stepping = true;
+        setUI(index); // judul + deskripsi langsung ke proyek yang diklik
         const dir = Math.sign(d);
         const steps = Math.abs(d);
         let done = 0;
         const tick = () => {
-          stepTo((active + dir + n) % n);
           done += 1;
-          if (done < steps) window.setTimeout(tick, 380);
+          stepTo((active + dir + n) % n, done < steps);
+          if (done < steps) window.setTimeout(tick, 110);
           else stepping = false;
         };
         tick();

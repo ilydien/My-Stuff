@@ -101,14 +101,14 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | Rotasi | `0,15 rad` per langkah → 0° · 8,6° · 17,2° |
 | Posisi x | `unit = min(1, stageW/1440)`; `x = sign·(340,5·\|f\| − 5,5·\|f\|³)·unit` → 0 · ±335 · ±637 (tidak melar di layar lebar) |
 | Posisi y | `y = (37·\|f\| + 9·f²)·unit` → 0 · 46 · 110 |
-| Kedalaman | `.wheel-dimmer` (solid `--bg`) → opacity 0 · 0,24 · 0,48, transisi 640 ms mengikuti gerak; kartu tetap `opacity: 1` (tidak transparan); border ikut diredupkan karena overlay tidak menutup border |
-| Blur | pada isi `.term`, statis per posisi: 0 · 0,30 · 1,20 px; **tidak ada motion blur** saat bergerak |
+| Kedalaman | `.wheel-dimmer` (solid `--bg`) → opacity 0 · 0,24 · 0,48, transisi 360 ms mengikuti gerak; kartu tetap `opacity: 1` (tidak transparan); border ikut diredupkan karena overlay tidak menutup border |
+| Blur | kedalaman statis pada isi `.term`: 0 · 0,30 · 1,20 px, ditambah **motion blur 0,6 px** selama kartu bergerak (transisi `filter` 90 ms) |
 | z-index | `100 − 10·\|f\|` |
-| Animasi | CSS transition `transform 640 ms` dengan `--wheel-ease: linear(0, 0.33 10%, 0.69 28%, 0.89 42%, 0.955 55%, 0.983 67%, 0.995 82%, 1)` — direkam langsung dari referensi per frame (rAF) |
+| Animasi | CSS transition `transform 360 ms` dengan `--wheel-ease: linear(0, 0.24 14%, 0.55 28%, 0.74 42%, 0.88 56%, 0.95 69%, 0.98 83%, 1)` — bentuk kurva pegas referensi (`ω = 2π/0,34 ≈ 18,5 rad/s`), dipadatkan ke 360 ms |
 | Inisialisasi | `no-anim` dipasang di **stage** dan berlaku ke kartu (`.wheel-stage.no-anim .wheel-card`), dilepas 20 ms setelah layout pertama — tanpa animasi "meledak dari tengah" saat halaman dibuka |
-| Wrap | tiga fase: **tenggelam** (310 ms) → pindah saat di luar pandangan → **naik** (310 ms). Kartu yang masih tenggelam tidak boleh dipotong langkah berikutnya; setelah mulai naik ia boleh diarahkan ke slot barunya |
-| Wrap (detail) | dua fase 310 ms: kartu **tenggelam ke bawah stage** melewati tepi lamanya, dipindah saat seluruh badannya sudah di bawah stage (y +420 px, tidak terlihat), lalu naik ke posisi barunya. Tanpa fade, tanpa melintas layar |
-| Langkah jauh | klik berjarak > 1 dipecah per langkah (380 ms) agar tiap kartu melewati busur tengah (tumbuh lalu mengecil), bukan interpolasi lurus antar slot |
+| Wrap | tiga fase: **tenggelam** (170 ms) → pindah saat di luar pandangan → **naik** (170 ms). Kartu yang masih tenggelam tidak boleh dipotong langkah berikutnya; setelah mulai naik ia boleh diarahkan ke slot barunya |
+| Wrap (detail) | dua fase 170 ms: kartu **tenggelam ke bawah stage** melewati tepi lamanya, dipindah saat seluruh badannya sudah di bawah stage (y +420 px, tidak terlihat), lalu naik ke posisi barunya. Tanpa fade, tanpa melintas layar |
+| Langkah jauh | klik berjarak > 1 dipecah per langkah (110 ms, tampak satu sapuan) agar tiap kartu melewati busur tengah, bukan interpolasi lurus antar slot. Judul/deskripsi panel **langsung** berganti ke proyek yang diklik, sekali per klik |
 | Feather | hanya overlay bawah 10%; tepi kiri/kanan mengandalkan clipping viewport (sama seperti referensi) |
 | Halo | `box-shadow: 0 0 40px 22px var(--bg)` pada kartu aktif, **hanya saat kartu diam** (`:not(.is-moving)`) agar tidak ikut melompat saat animasi |
 | Navigasi | klik kartu, `←` `→`; counter `01 / 05` di kanan atas |

@@ -539,12 +539,12 @@ button {
   /* kurva hasil rekaman animasi referensi (33% @10%, 69% @28%, 89% @42%, 95% @55%) */
   --wheel-ease: linear(
     0,
-    0.33 10%,
-    0.69 28%,
-    0.89 42%,
-    0.955 55%,
-    0.983 67%,
-    0.995 82%,
+    0.24 14%,
+    0.55 28%,
+    0.74 42%,
+    0.88 56%,
+    0.95 69%,
+    0.98 83%,
     1
   );
 
@@ -564,7 +564,7 @@ button {
   background: var(--bg);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 640ms var(--wheel-ease);
+  transition: opacity 360ms var(--wheel-ease);
 }
 .wheel-fade {
   position: absolute;
@@ -592,12 +592,12 @@ button {
   transform-origin: center;
   backface-visibility: hidden;
   will-change: transform;
-  transition: transform 640ms var(--wheel-ease),
-    border-color 150ms var(--ease), box-shadow 220ms var(--ease);
+  transition: transform 360ms var(--wheel-ease),
+    border-color 150ms var(--ease), box-shadow 140ms var(--ease);
 }
 .wheel-card.is-wrap {
-  transition: transform 310ms var(--wheel-ease), border-color 150ms var(--ease),
-    box-shadow 220ms var(--ease);
+  transition: transform 170ms var(--wheel-ease), border-color 150ms var(--ease),
+    box-shadow 140ms var(--ease);
 }
 /* harus setelah .is-wrap: saat lompat, transisi benar-benar dimatikan (tidak melintas layar) */
 .wheel-card.no-anim,
@@ -613,6 +613,9 @@ button {
   border-color: color-mix(in srgb, var(--fg) 45%, transparent);
 }
 /* halo hanya setelah kartu berhenti, agar tidak ikut melompat saat animasi */
+.wheel-card.is-moving .term {
+  --motion: 0.6px;
+}
 .wheel-card[aria-selected="true"]:not(.is-moving) {
   box-shadow: 0 0 40px 22px var(--bg);
 }
@@ -620,7 +623,8 @@ button {
 
 .term {
   position: relative;
-  filter: blur(var(--blur, 0px));
+  filter: blur(calc(var(--blur, 0px) + var(--motion, 0px)));
+  transition: filter 90ms linear;
   height: 100%;
   display: flex;
   flex-direction: column;
