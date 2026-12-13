@@ -74,13 +74,12 @@ import { projects } from "../data/site";
       const s = Math.sign(f);
       const x = s * (340.5 * ad - 5.5 * ad * ad * ad) * unit;
       const y = (37 * ad + 9 * ad * ad) * unit;
-      const rot = s * ad * 0.15;
       const scale = 1.12 - 0.685 * ad + 0.205 * ad * ad;
       const dim = Math.min(0.52, 0.24 * ad);
       return {
         transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(
           2
-        )}px, 0) rotate(${rot.toFixed(4)}rad) scale(${scale.toFixed(4)})`,
+        )}px, 0) scale(${scale.toFixed(4)})`,
         z: String(100 - Math.round(ad * 10)),
         dim: dim.toFixed(2),
         blur: `${(0.35 * ad * ad).toFixed(2)}px`,
@@ -92,9 +91,7 @@ import { projects } from "../data/site";
     const wrapPoint = (side: number, unit: number) => {
       const x = side * (340.5 * 3 - 5.5 * 27) * unit;
       return {
-        transform: `translate3d(${x.toFixed(2)}px, 420px, 0) rotate(${(
-          side * 0.45
-        ).toFixed(4)}rad) scale(0.56)`,
+        transform: `translate3d(${x.toFixed(2)}px, 420px, 0) scale(0.56)`,
         z: "70",
         dim: "0.52",
         blur: "1.40px",

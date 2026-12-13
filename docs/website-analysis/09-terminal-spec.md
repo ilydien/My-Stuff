@@ -98,7 +98,7 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | Stage | full-bleed selebar viewport, tinggi 430 px (detail panel di bawah) |
 | Kartu dasar | 520 × 293 px (tanpa `border-radius`) |
 | Skala | `1,12 − 0,685·\|f\| + 0,205·f²` → 1,12 tengah · 0,64 mid · 0,56 jauh (kartu tengah sengaja lebih besar agar menumpuk seperti referensi) |
-| Rotasi | `0,15 rad` per langkah → 0° · 8,6° · 17,2° |
+| Rotasi | **0°** — kartu selalu horizontal (kemiringan ala coverflow dihapus) |
 | Posisi x | `unit = min(1, stageW/1440)`; `x = sign·(340,5·\|f\| − 5,5·\|f\|³)·unit` → 0 · ±335 · ±637 (tidak melar di layar lebar) |
 | Posisi y | `y = (37·\|f\| + 9·f²)·unit` → 0 · 46 · 110 |
 | Kedalaman | `.wheel-dimmer` (solid `--bg`) → opacity 0 · 0,24 · 0,48, transisi 360 ms mengikuti gerak; kartu tetap `opacity: 1` (tidak transparan); border ikut diredupkan karena overlay tidak menutup border |
@@ -122,7 +122,8 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 Geometri diambil dari pengukuran langsung `heyamit.dev/projects` pada 1440×900
 (kartu referensi 460 px: skala 1,20 / 0,63 / 0,61 / 0,58, rotasi 0° / 9° / 17° / 26°,
 offset x 0 / 296 / 564 / 783, offset y 0 / 45 / 174 / 378). Nilai kita diskalakan
-terhadap lebar kartu 520 px dan tinggi stage 400 px.
+terhadap lebar kartu 520 px dan tinggi stage 400 px, **kecuali rotasi: sengaja 0°**
+sesuai permintaan agar kartu horizontal.
 
 Perbedaan penting dari versi sebelumnya:
 
