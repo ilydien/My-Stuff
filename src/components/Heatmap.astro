@@ -1,37 +1,77 @@
 ---
+interface Day {
+  date: string | null;
+  count: number;
+  level: number;
+}
+
 interface Props {
-  levels: string;
-  months: string[];
-  total: string;
+  weeks: Day[][];
+  total: number;
+  source?: "github" | "placeholder";
 }
 
-const { levels, months, total } = Astro.props;
+const { weeks, total, source = "placeholder" } = Astro.props;
 
-const weeks: string[] = [];
-for (let i = 0; i < levels.length; i += 7) {
-  weeks.push(levels.slice(i, i + 7));
-}
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// label bulan dihitung dari tanggal asli tiap awal minggu
+const labels: { label: string; col: number; span: number }[] = [];
+let prevMonth = -1;
+weeks.forEach((week, i) => {
+  const first = week.find((d) => d.date);
+  if (!first?.date) return;
+  const m = new Date(`${first.date}T00:00:00Z`).getUTCMonth();
+  if (m !== prevMonth) {
+    labels.push({ label: MONTHS[m], col: i + 1, span: 1 });
+    prevMonth = m;
+  }
+});
+labels.forEach((l, i) => {
+  l.span = (labels[i + 1]?.col ?? weeks.length + 1) - l.col;
+});
+// label yang terlalu sempit (mis. minggu pertama) dilewati agar tidak terpotong
+const visibleLabels = labels.filter((l) => l.span >= 2);
+
+const fmt = new Intl.NumberFormat("id-ID");
 ---
 
 <div class="heatmap fade-in">
-  <div class="heatmap-months" aria-hidden="true">
-    {months.map((m) => <span>{m}</span>)}
-  </div>
-
-  <div class="heatmap-grid" role="img" aria-label={total}>
+  <div class="heatmap-scroll">
+  <div class="heatmap-months" style={`--weeks:${weeks.length}`} aria-hidden="true">
     {
-      weeks.map((week) =>
-        week
-          .split("")
-          .map((lvl) => (
-            <span class="cell" data-level={lvl} aria-hidden="true" />
-          ))
-      )
+      visibleLabels.map((l) => (
+        <span style={`grid-column:${l.col} / span ${l.span}`}>{l.label}</span>
+      ))
     }
   </div>
 
+  <div
+    class="heatmap-grid"
+    role="img"
+    aria-label={`${fmt.format(total)} contributions in the last year`}
+  >
+    {
+      weeks.map((week) =>
+        week.map((d) => (
+          <span
+            class="cell"
+            data-level={d.level}
+            title={d.date ? `${d.date} · ${d.count} contributions` : undefined}
+            aria-hidden="true"
+          />
+        ))
+      )
+    }
+  </div>
+  </div>
+
   <div class="heatmap-foot">
-    <span>{total}</span>
+    <span>
+      {fmt.format(total)} contributions in the last year{source === "placeholder" && (
+        <span class="heatmap-demo"> · demo</span>
+      )}
+    </span>
     <span class="legend">
       Less
       <span class="cell" data-level="0"></span>

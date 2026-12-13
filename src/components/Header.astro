@@ -1,8 +1,8 @@
 ---
 const { path } = Astro.props as { path: string };
 const links = [
-  { href: "/work", label: "work" },
-  { href: "/about", label: "about" },
+  { href: "/work", label: "project" },
+  { href: "/diary", label: "diary" },
   { href: "/contact", label: "contact" },
 ];
 const isActive = (href: string) =>
@@ -12,8 +12,7 @@ const isActive = (href: string) =>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Beranda">
-      raka<span class="brand-icon" aria-hidden="true">◆</span>
-      <span class="brand-meta">data scientist ~ ml &amp; data engineering</span>
+      dien<span class="brand-icon" aria-hidden="true">◆</span>
     </a>
     <nav class="header-nav" aria-label="Navigasi utama">
       {

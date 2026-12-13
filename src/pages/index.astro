@@ -6,21 +6,23 @@ import ProjectRow from "../components/ProjectRow.astro";
 import StatsModal from "../components/StatsModal.astro";
 import EmailForm from "../components/EmailForm.astro";
 import SocialIcon from "../components/SocialIcon.astro";
-import { site, projects, experience } from "../data/site";
+import { site, projects, experience, contributions } from "../data/site";
 ---
 
 <BaseLayout title="data scientist & ml engineer">
   <!-- ============ HERO ============ -->
   <section class="hero">
-    <span class="stamp">{site.availability}</span>
-
     <div class="hero-grid">
       <AsciiArt />
 
       <div class="fade-in delay-1">
         <p class="hero-eyebrow"><span class="tilde">~</span> whoami</p>
-        <h1 class="hero-title">raka<span class="cursor" aria-hidden="true"></span></h1>
-        <p class="hero-lede">{site.tagline}</p>
+        <h1 class="hero-title">
+          <span data-typewriter data-words="dien|ilydien" data-speed="90" data-hold="2600" aria-label="dien">dien</span><span class="cursor" aria-hidden="true"></span>
+        </h1>
+        <p class="hero-lede">
+          <span data-typewriter data-words={site.tagline} data-speed="12" data-loop="false">{site.tagline}</span>
+        </p>
 
         <ul class="chips">
           {
@@ -53,9 +55,9 @@ import { site, projects, experience } from "../data/site";
   <section class="section">
     <div class="wrap">
       <Heatmap
-        levels={site.heatmap.levels}
-        months={site.heatmap.months}
-        total={site.heatmap.total}
+        weeks={contributions.weeks}
+        total={contributions.total}
+        source={contributions.source}
       />
     </div>
   </section>

@@ -1,19 +1,17 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { site, experience, capabilities } from "../data/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { experience, capabilities } from "../../data/site";
 ---
 
-<BaseLayout title="about" description={site.tagline}>
+<BaseLayout title="about me" description="Catatan tentang siapa saya dan bagaimana saya bekerja.">
   <section class="page-head">
     <div class="wrap">
       <p class="prompt">
         <span class="dollar">$</span><span class="cmd">cat</span>
-        <span class="file">about.md</span>
+        <span class="file">diary/about-me.md</span>
       </p>
-      <h1 class="page-title">about</h1>
-      <p class="page-lede">
-        {site.role} · {site.location} · {site.timezoneLabel}
-      </p>
+      <h1 class="page-title">about me</h1>
+      <p class="page-lede">2026-12-10 · placeholder</p>
     </div>
   </section>
 
@@ -33,8 +31,9 @@ import { site, experience, capabilities } from "../data/site";
             grafik yang tidak dipercaya siapa pun.
           </p>
           <p>
-            Saya juga menulis dan mengajar — terutama tentang cara menjelaskan
-            model tanpa menyederhanakan terlalu jauh.
+            Di luar pekerjaan, saya menulis catatan pendek tentang data,
+            perkakas, dan cara menjelaskan model tanpa menyederhanakan terlalu
+            jauh.
           </p>
         </div>
       </div>
@@ -87,6 +86,23 @@ import { site, experience, capabilities } from "../data/site";
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <p class="prompt">
+        <span class="dollar">$</span><span class="cmd">cd</span>
+        <span class="file">../</span>
+      </p>
+      <a class="row" href="/diary">
+        <span class="row-chevron" aria-hidden="true">‹</span>
+        <span class="row-main">
+          <span class="row-title">kembali ke diary</span>
+          <span class="row-sub">semua catatan</span>
+        </span>
+        <span class="row-value">←</span>
+      </a>
     </div>
   </section>
 </BaseLayout>

@@ -57,7 +57,6 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | Row | chevron ›, judul, metrik kanan; hover seluruh baris jadi hijau |
 | Card | border 1 px, radius 4, padding 24 |
 | Email form | baris `to/from/subject` + body + `send →` |
-| Footer | jam WIB live + `top ↑` |
 | Modal stats | backdrop blur, kartu 380 px, equalizer 3 batang |
 
 ## 4. Motion
@@ -67,6 +66,8 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | fade-in | 0,4 s ease-out, `translateY(8px)`, delay 0 & 0,12 s |
 | eq-1/2/3 | 1,1 / 1,35 / 0,95 s infinite, scaleY |
 | blink | kursor 1,1 s steps(1) |
+| typewriter judul | `dien` ⇄ `ilydien`, 90 ms/char, hapus 72 ms, tahan 2,6 s, loop |
+| typewriter deskripsi | tagline, 12 ms/char, sekali (tidak loop) |
 | Hover | 150 ms; stamp 300 ms |
 | Scroll reveal | tidak ada |
 | Reduced motion | semua animasi dimatikan |
@@ -80,11 +81,13 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | Rail kartu 320 px | Baris proyek ala `git log` + tab filter |
 | Grid kapabilitas | `$ cat stack.log` |
 | Console contact | `$ cat hire.me` |
-| Meta footer | Jam WIB + top |
+| Footer | dihapus — halaman berakhir di section terakhir |
 
 ## 6. Data placeholder
 
-- Heatmap: 371 nilai (53 minggu × 7 hari) di `site.ts`, bukan API.
+- Heatmap: diambil dari GitHub GraphQL saat build (`scripts/fetch-contributions.mjs`),
+  disimpan di `src/data/contributions.json`, cache 12 jam. Tanpa token → data
+  terakhir/placeholder dengan penanda `· demo`.
 - Stats: `3h 42m` / `21h 08m` — angka contoh.
 - ASCII: dihitung saat build dari definisi segmen, deterministik.
 
@@ -92,25 +95,63 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 
 | Parameter | Nilai |
 |---|---|
-| Stage | 1280 × 500 px |
-| Kartu dasar | 624 × 352 (ukuran kartu fokus) |
-| Skala | `0.5 + 0.5 × focus` → 0,5 samping, 1,0 tengah |
-| Posisi | `x = 560·sin(0.6f)`, `y = 560·(1−cos 0.6f)·0.8` |
-| Rotasi | `0.15 rad` per langkah (≈8,6°) |
-| z-index | `100 − 8·|f|` |
-| Animasi | **CSS transition** `transform 320ms cubic-bezier(0.22, 1, 0.36, 1)` |
-| JS | hanya menghitung posisi akhir per seleksi — tidak ada loop rAF |
-| Sudut kartu | kotak (tanpa `border-radius`) agar tidak ada mask per layer |
-| Navigasi | klik kartu, `←` `→`, counter `01 / 04` |
-| Mobile | < 860 px → daftar baris |
+| Stage | full-bleed selebar viewport, tinggi 430 px (detail panel di bawah) |
+| Kartu dasar | 520 × 293 px (tanpa `border-radius`) |
+| Skala | `1,12 − 0,685·\|f\| + 0,205·f²` → 1,12 tengah · 0,64 mid · 0,56 jauh (kartu tengah sengaja lebih besar agar menumpuk seperti referensi) |
+| Rotasi | `0,15 rad` per langkah → 0° · 8,6° · 17,2° |
+| Posisi x | `unit = min(1, stageW/1440)`; `x = sign·(340,5·\|f\| − 5,5·\|f\|³)·unit` → 0 · ±335 · ±637 (tidak melar di layar lebar) |
+| Posisi y | `y = (37·\|f\| + 9·f²)·unit` → 0 · 46 · 110 |
+| Kedalaman | `.wheel-dimmer` (solid `--bg`) → opacity 0 · 0,24 · 0,48, transisi 640 ms mengikuti gerak; kartu tetap `opacity: 1` (tidak transparan); border ikut diredupkan karena overlay tidak menutup border |
+| Blur | pada isi `.term`, statis per posisi: 0 · 0,30 · 1,20 px; **tidak ada motion blur** saat bergerak |
+| z-index | `100 − 10·\|f\|` |
+| Animasi | CSS transition `transform 640 ms` dengan `--wheel-ease: linear(0, 0.33 10%, 0.69 28%, 0.89 42%, 0.955 55%, 0.983 67%, 0.995 82%, 1)` — direkam langsung dari referensi per frame (rAF) |
+| Inisialisasi | `no-anim` dipasang di **stage** dan berlaku ke kartu (`.wheel-stage.no-anim .wheel-card`), dilepas 20 ms setelah layout pertama — tanpa animasi "meledak dari tengah" saat halaman dibuka |
+| Wrap | tiga fase: **tenggelam** (310 ms) → pindah saat di luar pandangan → **naik** (310 ms). Kartu yang masih tenggelam tidak boleh dipotong langkah berikutnya; setelah mulai naik ia boleh diarahkan ke slot barunya |
+| Wrap (detail) | dua fase 310 ms: kartu **tenggelam ke bawah stage** melewati tepi lamanya, dipindah saat seluruh badannya sudah di bawah stage (y +420 px, tidak terlihat), lalu naik ke posisi barunya. Tanpa fade, tanpa melintas layar |
+| Langkah jauh | klik berjarak > 1 dipecah per langkah (380 ms) agar tiap kartu melewati busur tengah (tumbuh lalu mengecil), bukan interpolasi lurus antar slot |
+| Feather | hanya overlay bawah 10%; tepi kiri/kanan mengandalkan clipping viewport (sama seperti referensi) |
+| Halo | `box-shadow: 0 0 40px 22px var(--bg)` pada kartu aktif, **hanya saat kartu diam** (`:not(.is-moving)`) agar tidak ikut melompat saat animasi |
+| Navigasi | klik kartu, `←` `→`; counter `01 / 05` di kanan atas |
+| Detail | di bawah wheel: judul, stack, kotak deskripsi + metrik |
+| Jumlah kartu | 5 proyek (1 tengah + 2 kiri + 2 kanan, kartu terluar terpotong tepi viewport) |
+| Mode tampilan | toggle wheel/grid di kanan atas, tersimpan di `localStorage` (`work-view`) |
+| Mobile | < 860 px → grid satu kolom, toggle & counter disembunyikan |
+
+### Catatan penyelarasan dengan referensi
+
+Geometri diambil dari pengukuran langsung `heyamit.dev/projects` pada 1440×900
+(kartu referensi 460 px: skala 1,20 / 0,63 / 0,61 / 0,58, rotasi 0° / 9° / 17° / 26°,
+offset x 0 / 296 / 564 / 783, offset y 0 / 45 / 174 / 378). Nilai kita diskalakan
+terhadap lebar kartu 520 px dan tinggi stage 400 px.
+
+Perbedaan penting dari versi sebelumnya:
+
+1. **Kartu tidak lagi transparan** — `opacity` kartu selalu 1, kedalaman lewat overlay gelap.
+2. **Tidak ada kartu yang meluncur menyeberangi layar** — perpindahan sisi (wrap) diskontinu
+   di tepi. Inilah sumber kesan "sliding" pada versi lama.
+3. **Kedalaman memakai blur bertingkat** seperti referensi, bukan hanya skala.
+4. **Kurva animasi direkam dari referensi** per frame: 33% jarak di 10% waktu, 69% di 28%,
+   89% di 42%, 95% di 55%, selesai ~640 ms — tanpa overshoot.
+5. **Kartu yang menyeberang sisi tidak memudar**; ia tenggelam di bawah stage lalu naik lagi
+   dari sisi seberang, sehingga tidak ada kedipan/hilang di tengah animasi.
 
 ### Performa
 
-- Animasi berjalan di compositor (CSS transition), bukan main thread.
-- Tidak ada `filter`, tidak ada shade animasi, tidak ada tulis style per frame.
-- `will-change: transform` hanya pada kartu yang terlihat.
+- Animasi transform berjalan di compositor (CSS transition), bukan main thread.
+- `filter: blur()` statis per kartu (tidak berubah saat animasi) — biaya raster sekali per posisi.
+- Kedalaman memakai satu elemen overlay per kartu, bukan animasi `backdrop-filter`.
+- `will-change: transform` hanya pada kartu; tidak ada tulis style per frame
+  (hanya satu kali per navigasi).
 - Lebar stage di-cache; saat resize transisi dimatikan sementara (`.no-anim`).
 - Dev toolbar Astro dimatikan (`devToolbar.enabled: false`) — hanya berpengaruh di dev.
+
+### Halaman /work
+
+- Page head bergaya diary: `$ ls projects/` + judul `project` (tanpa deskripsi).
+- Toggle wheel/grid dan counter `01 / 05` diletakkan sejajar judul di sisi kanan.
+- Tombol ganti tampilan: ikon grid (mode wheel) / ikon wheel (mode grid), persist di `localStorage`.
+- Mode grid: 2 kolom (desktop), kartu berisi mock terminal, judul, deskripsi, stack, metrik.
+- Tautan "buka studi kasus" dihapus dari panel detail.
 
 ### Dev server
 
@@ -120,4 +161,5 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 
 - 1440 / 768 / 390 tanpa overflow.
 - Build 8 halaman.
-- `prefers-reduced-motion` mematikan seluruh animasi.
+- `prefers-reduced-motion` mematikan seluruh animasi; typewriter langsung menampilkan teks penuh.
+- Teks typewriter ada di HTML (SSR) dan disembunyikan lewat kelas `.js` sampai script siap, jadi tidak ada flash teks penuh; tinggi deskripsi dikunci (`min-height`) agar konten di bawah tidak melompat.

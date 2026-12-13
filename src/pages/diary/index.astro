@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const entries = [
+  {
+    slug: "about-me",
+    title: "about me",
+    date: "2026-12-10",
+    excerpt:
+      "Siapa saya, kenapa saya menulis, dan bagaimana saya bekerja dengan data.",
+  },
+];
+---
+
+<BaseLayout title="diary" description="Catatan dan tulisan pendek.">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="prompt">
+        <span class="dollar">$</span><span class="cmd">ls</span>
+        <span class="file">diary/</span>
+      </p>
+      <h1 class="page-title">diary</h1>
+      <p class="page-lede">
+        Catatan sementara. Tulisan pertama masih placeholder — akan diisi
+        seiring waktu.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="rows">
+        {
+          entries.map((e) => (
+            <a class="row" href={`/diary/${e.slug}`}>
+              <span class="row-chevron" aria-hidden="true">›</span>
+              <span class="row-main">
+                <span class="row-title">{e.title}</span>
+                <span class="row-sub">{e.date} · {e.excerpt}</span>
+              </span>
+              <span class="row-value">read →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

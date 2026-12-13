@@ -25,10 +25,9 @@ src/
 │   ├── fonts.css           ← JetBrains Mono (self-hosted)
 │   ├── tokens.css          ← warna, tipe, spacing, motion
 │   └── global.css          ← komponen terminal
-├── layouts/BaseLayout.astro ← shell + script (jam WIB, tab filter, more)
+├── layouts/BaseLayout.astro ← shell + script (tab filter, more)
 ├── components/
 │   ├── Header.astro        ← 51 px fixed, brand + nav
-│   ├── Footer.astro        ← jam WIB + top
 │   ├── AsciiArt.astro      ← ASCII generatif (deterministik)
 │   ├── Heatmap.astro       ← 53×7 sel dari data placeholder
 │   ├── ProjectRow.astro    ← baris proyek
@@ -38,10 +37,11 @@ src/
 │   ├── EmailForm.astro     ← form email palsu (mailto)
 │   └── SocialIcon.astro
 └── pages/
-    ├── index.astro         ← hero, heatmap, experience, projects, about, contact
-    ├── work/index.astro
-    ├── work/[slug].astro   ← studi kasus
-    ├── about.astro
+    ├── index.astro          ← hero, heatmap, experience, projects, about, contact
+    ├── work/index.astro     ← wheel / grid
+    ├── work/[slug].astro    ← studi kasus
+    ├── diary/index.astro    ← daftar catatan
+    ├── diary/about-me.astro ← post "about me" (placeholder)
     └── contact.astro
 ```
 
@@ -52,6 +52,25 @@ src/
 3. `projects` — 4 studi kasus (`status` dipakai untuk filter tab).
 4. `capabilities`, `experience`.
 5. Ganti `site` di `astro.config.mjs` dan `public/favicon.svg`.
+
+## Heatmap kontribusi GitHub
+
+Heatmap di homepage memakai data asli dari GitHub GraphQL saat build.
+
+1. Salin `.env.example` menjadi `.env`, isi:
+   ```
+   GITHUB_LOGIN=username-kamu
+   GITHUB_TOKEN=ghp_xxxxxxxx
+   ```
+   Token classic **tanpa scope** sudah cukup untuk kontribusi publik.
+2. Jalankan:
+   ```bash
+   npm run sync:contributions   # ambil data, cache 12 jam
+   npm run build                # prebuild juga memanggil skrip ini
+   ```
+
+Tanpa token, skrip dilewati dan `src/data/contributions.json` yang ada tetap
+dipakai (default: data placeholder, ditandai `· demo` di UI).
 
 ## Design tokens
 

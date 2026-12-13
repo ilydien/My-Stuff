@@ -1,32 +1,97 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectWheel from "../../components/ProjectWheel.astro";
-import ProjectRow from "../../components/ProjectRow.astro";
+import WheelCard from "../../components/WheelCard.astro";
 import { projects } from "../../data/site";
+
+const total = String(projects.length).padStart(2, "0");
 ---
 
 <BaseLayout title="work" description="Arsip proyek data science, machine learning, dan data engineering.">
-  <section class="page-head">
-    <div class="wrap">
-      <p class="prompt">
-        <span class="dollar">$</span><span class="cmd">ls</span>
-        <span class="file">projects/</span>
-      </p>
-      <h1 class="page-title">work</h1>
-      <p class="page-lede">
-        {projects.length} proyek yang sudah melewati produksi — dengan angka
-        yang bisa dipertanggungjawabkan dan keputusan yang terdokumentasi.
-      </p>
-    </div>
-  </section>
+  <div class="work-page" data-work-view="wheel">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="prompt">
+          <span class="dollar">$</span><span class="cmd">ls</span>
+          <span class="file">projects/</span>
+        </p>
 
-  <section class="section" style="padding-top:0">
-    <ProjectWheel />
+        <div class="page-head-row">
+          <h1 class="page-title">project</h1>
 
-    <div class="wrap wheel-fallback">
-      <div class="rows">
-        {projects.map((p) => <ProjectRow project={p} />)}
+          <div class="work-controls">
+            <button class="view-toggle" type="button" data-view-toggle aria-label="Ganti tampilan">
+              <svg class="icon-wheel" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                <rect x="1.5" y="4" width="8" height="8" rx="1" />
+                <rect x="6.5" y="2" width="8" height="8" rx="1" />
+              </svg>
+              <svg class="icon-grid" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" />
+                <rect x="9" y="1.5" width="5.5" height="5.5" rx="1" />
+                <rect x="1.5" y="9" width="5.5" height="5.5" rx="1" />
+                <rect x="9" y="9" width="5.5" height="5.5" rx="1" />
+              </svg>
+            </button>
+
+            <span class="wheel-counter"><span data-current>01</span> / {total}</span>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="work-view">
+      <ProjectWheel />
+
+    <div class="work-grid">
+      {
+        projects.map((p) => (
+          <article class="work-tile">
+            <div class="work-tile-media">
+              <WheelCard project={p} />
+            </div>
+            <div class="work-tile-body">
+              <h2 class="work-tile-title">{p.title}</h2>
+              <p class="work-tile-desc">{p.summary}</p>
+              <p class="work-tile-meta">{p.stack.join(" · ").toLowerCase()}</p>
+              <p class="work-tile-metric">{p.metric}</p>
+            </div>
+          </article>
+        ))
+        }
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+
+<script>
+  const view = document.querySelector<HTMLElement>("[data-work-view]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-view-toggle]");
+  const KEY = "work-view";
+
+  if (view && toggle) {
+    try {
+      if (localStorage.getItem(KEY) === "grid") view.dataset.workView = "grid";
+    } catch {
+      /* storage bisa diblokir */
+    }
+
+    const sync = () => {
+      const grid = view.dataset.workView === "grid";
+      toggle.setAttribute("aria-pressed", String(grid));
+      toggle.setAttribute("aria-label", grid ? "Tampilkan mode wheel" : "Tampilkan mode grid");
+    };
+
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const next = view.dataset.workView === "grid" ? "wheel" : "grid";
+      view.dataset.workView = next;
+      try {
+        localStorage.setItem(KEY, next);
+      } catch {
+        /* abaikan */
+      }
+      sync();
+    });
+  }
+</script>

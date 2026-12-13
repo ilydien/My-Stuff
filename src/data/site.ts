@@ -1,11 +1,25 @@
+import contributionsJson from "./contributions.json";
+
+/**
+ * Kalender kontribusi GitHub — hasil scripts/fetch-contributions.mjs.
+ * Sebelum token diisi, file JSON berisi data placeholder.
+ */
+export const contributions = contributionsJson as unknown as {
+  source: "github" | "placeholder";
+  login: string;
+  updatedAt: string;
+  total: number;
+  weeks: { date: string | null; count: number; level: number }[][];
+};
+
 /**
  * SINGLE SOURCE OF TRUTH — ganti isi file ini untuk mengubah seluruh konten situs.
  * Semua nilai di bawah adalah PLACEHOLDER. Tidak ada data nyata di sini.
  */
 
 export const site = {
-  name: "Raka Pratama",
-  initials: "RP",
+  name: "Dien Pratama",
+  initials: "DP",
   role: "Data Scientist & ML Engineer",
   stackLine: "data scientist ~ ml & data engineering",
   tagline:
@@ -41,16 +55,6 @@ export const site = {
     today: "3h 42m",
     week: "21h 08m",
     note: "based on rolling 7-day activity",
-  },
-  heatmap: {
-    total: "1.284 contributions in the last year",
-    // 53 minggu × 7 hari, level 0–4
-    levels:
-      "00101001010011001310302000010110100011011021011110400201012120111123110114200101000100020113220002300001100001211110311200010000000000021000002411000020021010131100021100242112010000013133200000122112012221020140032000320231010041131220000100020113131110100101210111010021123111111113112013200100012201103302014201100020110011031400020013200211001102120201101300100000001",
-    months: [
-      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-    ],
   },
 };
 
@@ -183,6 +187,34 @@ export const projects: Project[] = [
     ],
     outcome:
       "Waktu proses klaim turun 58% dan akurasi field mencapai 94%. Model diperbarui setiap dua minggu dari koreksi nyata, bukan dari dataset statis.",
+  },
+  {
+    slug: "model-observability",
+    index: "005",
+    title: "Observability untuk 12 model produksi",
+    year: "2023",
+    role: "Applied Scientist",
+    client: "Telekomunikasi",
+    status: "archived",
+    metric: "-63% alert noise",
+    stack: ["Python", "Prometheus", "Grafana", "MLflow"],
+    summary:
+      "Menyatukan metrik drift, latensi, dan kualitas prediksi ke satu dashboard dengan aturan alert yang tidak membanjiri tim on-call.",
+    metrics: [
+      { value: "-63%", label: "Alert noise per minggu" },
+      { value: "12", label: "Model terpantau" },
+      { value: "4 mnt", label: "Median deteksi drift" },
+    ],
+    problem:
+      "Setiap model punya dashboard sendiri dan aturan alert yang dibuat ad-hoc. Tim on-call menerima puluhan notifikasi per hari, sebagian besar bukan masalah nyata.",
+    approach: [
+      "Menyeragamkan metrik: data drift, prediction drift, latensi p99, dan laju null.",
+      "Menetapkan ambang per model berdasarkan distribusi historis, bukan angka bulat.",
+      "Menggabungkan alert terkait menjadi satu insiden dengan tingkat keparahan.",
+      "Menulis runbook singkat untuk tiga skenario yang paling sering terjadi.",
+    ],
+    outcome:
+      "Alert turun 63% tanpa kehilangan insiden nyata, dan waktu deteksi drift memendek menjadi empat menit. On-call kini punya satu halaman untuk semua model.",
   },
 ];
 
