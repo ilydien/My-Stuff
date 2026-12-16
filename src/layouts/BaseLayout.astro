@@ -35,7 +35,19 @@ const fullTitle = `${title} / ${site.name}`;
         try {
           var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
           var home = location.pathname === "/" || location.pathname === "/index.html";
-          if (home && !reduce && !sessionStorage.getItem("cmatrix-intro")) {
+          var navEntry = performance.getEntriesByType
+            ? performance.getEntriesByType("navigation")[0]
+            : null;
+          var isReload =
+            (navEntry && navEntry.type === "reload") ||
+            (performance.navigation && performance.navigation.type === 1);
+          if (isReload && !home && !reduce) {
+            // reload di halaman lain → kembali ke homepage untuk memutar intro
+            sessionStorage.removeItem("cmatrix-intro");
+            location.replace("/");
+            return;
+          }
+          if (home && !reduce && (!sessionStorage.getItem("cmatrix-intro") || isReload)) {
             sessionStorage.setItem("cmatrix-intro", "1");
             document.documentElement.classList.add("cmatrix-on");
           }
