@@ -67,7 +67,6 @@ import { projects } from "../data/site";
     let target = 0; // posisi target kontinu (tanpa batas)
     let pos = 0; // posisi animasi kontinu (mendekat ke target)
     let raf = 0;
-    let lastT = 0;
     let stageW = stage.clientWidth;
 
     // Posisi slot pada loop (u = 0 depan, 1 kanan-1, 2 kanan-2, 3 kiri-2, 4 kiri-1).
@@ -112,25 +111,16 @@ import { projects } from "../data/site";
       op: "",
       pe: "",
       z: "",
-      q: NaN,
       dim: "",
+      q: NaN,
       border: "",
       blur: "",
     }));
 
-    // Efek kedalaman (dimmer, blur, border) — ditulis hanya saat berubah dan
-    // dibulatkan per 0,5 slot supaya tidak memicu paint tiap frame.
-    const applyDepth = (i: number, card: HTMLButtonElement, d: number) => {
+    // Border (dibulatkan 0,5 slot; transisi CSS 150 ms menhaluskan).
+    const applyBorder = (i: number, card: HTMLButtonElement, d: number) => {
       const st = written[i];
       const dim = Math.min(0.52, 0.24 * d);
-
-      const dimmer = dimmers[i];
-      const dimStr = dim.toFixed(3);
-      if (dimmer && dimStr !== st.dim) {
-        dimmer.style.opacity = dimStr;
-        st.dim = dimStr;
-      }
-
       const border =
         card.getAttribute("aria-selected") === "true"
           ? ""
@@ -139,7 +129,11 @@ import { projects } from "../data/site";
         card.style.borderColor = border;
         st.border = border;
       }
+    };
 
+    // Blur kedalaman hanya diterapkan saat kartu diam (transisi filter 140 ms).
+    const applyBlur = (i: number, d: number) => {
+      const st = written[i];
       const blur = 0.35 * d * d;
       const f = blur > 0.02 ? `blur(${blur.toFixed(2)}px)` : "";
       const term = terms[i];
@@ -149,7 +143,7 @@ import { projects } from "../data/site";
       }
     };
 
-    // Hot path saat berputar: hanya transform + opacity (compositor).
+    // Hot path saat berputar: transform + opacity + dimmer (compositor).
     const render = () => {
       const unit = Math.min(1, stageW / 1440);
       for (let i = 0; i < n; i++) {
@@ -185,11 +179,26 @@ import { projects } from "../data/site";
           st.z = z;
         }
 
+        // dimmer: kontinu tiap frame (own layer lewat will-change: opacity)
+        const dimmer = dimmers[i];
+        const dimStr = Math.min(0.52, 0.24 * d).toFixed(3);
+        if (dimmer && dimStr !== st.dim) {
+          dimmer.style.opacity = dimStr;
+          st.dim = dimStr;
+        }
+
         const q = Math.round(d * 2) / 2;
         if (q !== st.q) {
           st.q = q;
-          applyDepth(i, card, q);
+          applyBorder(i, card, q);
         }
+      }
+    };
+
+    const settleBlur = () => {
+      for (let i = 0; i < n; i++) {
+        const u = (((i - pos) % n) + n) % n;
+        applyBlur(i, Math.min(u, n - u));
       }
     };
 
@@ -197,22 +206,36 @@ import { projects } from "../data/site";
       cards.forEach((c) => c.classList.toggle("is-moving", on));
     };
 
+    // Spring teredam kritis: kecepatan mulai dari 0, akselerasi halus,
+    // velocity terbawa saat target berubah (scroll beruntun tetap mengalir).
+    const OMEGA = (Math.PI * 2) / 0.34;
+    let vel = 0;
+    let lastT = 0;
+
     const animate = (now: number) => {
       raf = 0;
       const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
       lastT = now;
       const diff = target - pos;
 
-      if (reduced || Math.abs(diff) < 0.001) {
+      if (reduced || (Math.abs(diff) < 0.0005 && Math.abs(vel) < 0.002)) {
         pos = target;
+        vel = 0;
         lastT = 0;
         render();
+        settleBlur();
         setMoving(false);
         return;
       }
 
-      // smoothing eksponensial: kecepatan kontinu, tanpa hentakan
-      pos += diff * (1 - Math.exp(-dt / 0.11));
+      // sub-step supaya integrasi stabil di frame rate rendah
+      let remain = dt;
+      while (remain > 0) {
+        const h = Math.min(remain, 1 / 120);
+        vel += (OMEGA * OMEGA * diff - 2 * OMEGA * vel) * h;
+        pos += vel * h;
+        remain -= h;
+      }
       render();
       raf = requestAnimationFrame(animate);
     };
@@ -309,6 +332,7 @@ import { projects } from "../data/site";
 
     // Tanpa animasi masuk: halaman langsung menampilkan proyek 01.
     render();
+    settleBlur();
     setMoving(false);
     setUI(0);
   }

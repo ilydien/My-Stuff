@@ -60,7 +60,7 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 
 ## 4. Motion
 
-| Animasi | **rAF loop kontinu**: posisi `pos` (float) mendekat ke `target` dengan smoothing eksponensial (`1 − e^(−dt/0,11)`), tiap kartu dirender dari `u = (i − pos) mod 5` → transform, z-index, opacity, dimmer, blur. Tidak ada CSS transition pada transform dan tidak ada lompatan/teleport. `prefers-reduced-motion` → langsung `pos = target` |
+| Animasi | **rAF spring teredam kritis** (`ω = 2π/0,34 ≈ 18,5 rad/s`, sub-step 1/120 s, velocity terbawa antar target) — mulai dari kecepatan 0, berhenti ~0,53 s, tanpa overshoot. Kartu dirender dari `u = (i − pos) mod 5`. `prefers-reduced-motion` → langsung `pos = target` |
 |---|---|
 | fade-in | 0,4 s ease-out, `translateY(8px)`, delay 0 & 0,12 s |
 | blink | kursor 1,1 s steps(1) |

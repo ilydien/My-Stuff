@@ -550,6 +550,7 @@ button {
   background: var(--bg);
   opacity: 0;
   pointer-events: none;
+  will-change: opacity;
 }
 .wheel-fade {
   position: absolute;
@@ -594,6 +595,7 @@ button {
 
 .term {
   position: relative;
+  transition: filter 140ms linear;
   height: 100%;
   display: flex;
   flex-direction: column;
