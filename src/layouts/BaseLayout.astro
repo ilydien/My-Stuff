@@ -126,6 +126,30 @@ const fullTitle = `${title} — ${site.name}`;
         });
       });
 
+      // Shortcut navigasi: p = project, d = diary, c = contact.
+      const NAV_KEYS: Record<string, string> = {
+        p: "/work",
+        d: "/diary",
+        c: "/contact",
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.repeat)
+          return;
+        const path = NAV_KEYS[e.key.toLowerCase()];
+        if (!path) return;
+        const el = e.target as HTMLElement | null;
+        if (
+          el &&
+          el.tagName &&
+          (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+        )
+          return;
+        e.preventDefault();
+        const here = location.pathname.replace(/\/+$/, "") || "/";
+        if (here === path) return;
+        window.location.assign(path);
+      });
+
       // Vim motions j / k: scroll halaman turun / naik.
       document.addEventListener("keydown", (e) => {
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;

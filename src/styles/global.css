@@ -176,6 +176,11 @@ button {
 .nav-link[aria-current="page"] {
   color: var(--fg);
 }
+.nav-sep {
+  font-size: var(--fs-sm);
+  color: var(--border);
+  user-select: none;
+}
 
 /* ============================================================
    HERO
