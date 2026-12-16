@@ -126,11 +126,12 @@ const fullTitle = `${title} — ${site.name}`;
         });
       });
 
-      // Shortcut navigasi: p = project, d = diary, c = contact.
+      // Shortcut navigasi: p = project, d = diary, c = contact, q = home utama.
       const NAV_KEYS: Record<string, string> = {
         p: "/work",
         d: "/diary",
         c: "/contact",
+        q: "/",
       };
       document.addEventListener("keydown", (e) => {
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.repeat)
