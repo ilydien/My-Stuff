@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectWheel from "../../components/ProjectWheel.astro";
-import WheelCard from "../../components/WheelCard.astro";
 import { projects } from "../../data/site";
 
 const total = String(projects.length).padStart(2, "0");
@@ -45,11 +44,10 @@ const total = String(projects.length).padStart(2, "0");
     <div class="work-grid">
       {
         projects.map((p) => (
-          <article class="work-tile" aria-label={p.title}>
-            <div class="work-tile-media">
-              <WheelCard project={p} />
-            </div>
+          <article class="work-tile">
+            <div class="work-tile-media" aria-hidden="true"></div>
             <div class="work-tile-body">
+              <h2 class="work-tile-title">{p.title}</h2>
               <p class="work-tile-desc">{p.summary}</p>
               <p class="work-tile-meta">{p.stack.join(" · ").toLowerCase()}</p>
               <p class="work-tile-metric">{p.metric}</p>

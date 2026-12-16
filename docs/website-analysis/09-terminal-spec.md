@@ -125,7 +125,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Langkah jauh | klik/kartu berjarak > 1 memakai `d` terpendek (−2..+2): `target += d` dan panel langsung berganti ke proyek yang diklik; loop meng-ease posisi ke target |
 | Feather | hanya overlay bawah 10%; tepi kiri/kanan mengandalkan clipping viewport (sama seperti referensi) |
 | Halo & outline | Halo `box-shadow: 0 0 40px 22px var(--bg)` di `.wheel-card::before` dan outline 1 px (`--fg` 45%) hanya di `.wheel-card::after` kartu terpilih; kartu lain `border-color: transparent` (tanpa outline); outline fade-in bersamaan zoom (`opacity 380 ms var(--wheel-ease)`), fade-out 240 ms saat keluar tengah |
-| Teks metrik kartu | `.term-metric` (judul singkat di kartu) 22 px (18 px di ≤1100 px; 20 px di grid) — `opacity: 0` saat kartu `aria-selected="true"`, transisi `opacity 380 ms var(--wheel-ease)`; **alignment mengikuti sisi**: `data-side="right"` → `text-align: right`, `data-side="left"` → `text-align: left` (dihitung dari `u < 2,5`) |
+| Teks metrik kartu | `.term-metric` (judul singkat di kartu wheel) 22 px (18 px di ≤1100 px) — `opacity: 0` saat kartu `aria-selected="true"`, transisi `opacity 380 ms var(--wheel-ease)`; **alignment mengikuti sisi**: `data-side="right"` → `text-align: right`, `data-side="left"` → `text-align: left` (dihitung dari `u < 2,5`) |
 | Navigasi | klik kartu, `←` `→`, scroll roda mouse/trackpad (tanpa batas, dua arah); counter `01 / 05` di kanan atas |
 | Detail | di bawah wheel: judul, baris stack + ikon GitHub di sampingnya (link repo proyek bila `repo` diisi; fallback profil GitHub), kotak deskripsi + metrik |
 | Jumlah kartu | 8 proyek; 5 tampil sekaligus (1 tengah + 2 kiri + 2 kanan), kartu lain di luar slot tepi (fade keluar/masuk 0,5 slot, `opacity 0` & `pointer-events: none`) |
@@ -171,7 +171,7 @@ Perbedaan penting dari versi sebelumnya:
 - Page head bergaya diary: `$ ls projects/` + judul `project` (tanpa deskripsi).
 - Toggle wheel/grid dan counter `01 / 05` diletakkan sejajar judul di sisi kanan.
 - Tombol ganti tampilan: ikon grid (mode wheel) / ikon wheel (mode grid), persist di `localStorage`.
-- Mode grid: 2 kolom (desktop), kartu berisi mock terminal dengan nama singkat, deskripsi, stack, metrik (tanpa judul lengkap di body; nama lengkap sebagai `aria-label`); `.work-view` mode grid memakai `padding: 48px clamp(32px, 6vw, 88px) 64px` sehingga jarak judul→kartu ±80px dan padding kiri/kanan simetris.
+- Mode grid: 2 kolom (desktop), kartu berisi slot media kosong 220px (calon gambar proyek, tanpa judul singkat), judul lengkap, deskripsi, stack, metrik; `.work-view` mode grid memakai `padding: 48px clamp(32px, 6vw, 88px) 64px` sehingga jarak judul→kartu ±80px dan padding kiri/kanan simetris.
 
 ### Dev server
 

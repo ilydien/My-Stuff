@@ -1066,13 +1066,16 @@ html.cmatrix-revealing [data-typewriter] {
   border-bottom: var(--line);
   overflow: hidden;
 }
-.work-tile-media .term-metric {
-  font-size: 20px;
-}
 .work-tile-body {
   padding: var(--s-4) var(--s-5) var(--s-5);
   display: grid;
   gap: 8px;
+}
+.work-tile-title {
+  font-size: var(--fs-md);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .work-tile-desc {
   font-size: var(--fs-sm);
