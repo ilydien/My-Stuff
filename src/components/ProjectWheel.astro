@@ -338,6 +338,8 @@ const fallbackRepo =
     // tahan = kartu bergulir terus sampai dilepas.
     document.addEventListener("keydown", (e) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog]")?.open)
+        return;
       if (e.key !== "h" && e.key !== "l") return;
       if (isTyping(e.target)) return;
       if (!stage.offsetParent) return; // hanya saat wheel terlihat

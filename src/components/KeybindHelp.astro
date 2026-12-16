@@ -1,0 +1,150 @@
+---
+const groups = [
+  {
+    title: "navigasi",
+    items: [
+      { keys: ["p"], label: "project" },
+      { keys: ["d"], label: "diary" },
+      { keys: ["c"], label: "contact" },
+      { keys: ["q"], label: "home" },
+    ],
+  },
+  {
+    title: "scroll",
+    items: [
+      { keys: ["j"], label: "scroll down 90px" },
+      { keys: ["k"], label: "scroll up 90px" },
+      { keys: ["gg"], label: "smooth scroll to top" },
+      { keys: ["Shift", "G"], label: "smooth scroll to bottom" },
+    ],
+  },
+  {
+    title: "project (/work)",
+    items: [
+      { keys: ["h", "/", "l"], label: "previous / next project (hold to repeat)" },
+      { keys: ["←", "/", "→"], label: "previous / next project" },
+      { keys: ["g"], label: "grid view" },
+      { keys: ["f"], label: "film / wheel view" },
+    ],
+  },
+  {
+    title: "bantuan",
+    items: [
+      { keys: ["?"], label: "toggle this keybind list" },
+      { keys: ["Esc"], label: "close dialog" },
+    ],
+  },
+];
+---
+
+<dialog
+  class="keyhelp-dialog"
+  id="keyhelp-dialog"
+  data-keyhelp-dialog
+  aria-labelledby="keyhelp-title"
+>
+  <div class="keyhelp-box">
+    <div class="keyhelp-head">
+      <div>
+        <p class="prompt">
+          <span class="dollar">$</span><span class="cmd">cat</span>
+          <span class="file">keybinds.txt</span>
+        </p>
+        <h2 class="keyhelp-title" id="keyhelp-title">keybinds</h2>
+      </div>
+      <button
+        class="keyhelp-close"
+        type="button"
+        data-keyhelp-close
+        aria-label="Tutup daftar keybind"
+      >
+        esc
+      </button>
+    </div>
+
+    <div class="keyhelp-body">
+      {
+        groups.map((group) => (
+          <section class="keyhelp-group">
+            <h3>{group.title}</h3>
+            <ul class="keyhelp-list">
+              {group.items.map((item) => (
+                <li>
+                  <span class="keyhelp-keys">
+                    {item.keys.map((key, i) =>
+                      key === "/" ? (
+                        <span class="keyhelp-sep">/</span>
+                      ) : (
+                        <>
+                          {i > 0 && key !== "/" && item.keys[i - 1] !== "/" && (
+                            <span class="keyhelp-plus">+</span>
+                          )}
+                          <kbd>{key}</kbd>
+                        </>
+                      )
+                    )}
+                  </span>
+                  <span class="keyhelp-desc">{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="keyhelp-note">
+        Shortcuts are ignored while typing in a field.
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog]");
+  if (dialog) {
+    let lastFocus: HTMLElement | null = null;
+
+    const openHelp = () => {
+      if (dialog.open) return;
+      lastFocus = document.activeElement as HTMLElement | null;
+      dialog.showModal();
+      document.documentElement.classList.add("keyhelp-open");
+      dialog.querySelector<HTMLElement>("[data-keyhelp-close]")?.focus();
+    };
+
+    const closeHelp = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    document.querySelectorAll<HTMLElement>("[data-keyhelp-open]").forEach((btn) => {
+      btn.addEventListener("click", openHelp);
+    });
+
+    dialog.querySelectorAll<HTMLElement>("[data-keyhelp-close]").forEach((btn) => {
+      btn.addEventListener("click", closeHelp);
+    });
+
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) closeHelp();
+    });
+
+    dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("keyhelp-open");
+      lastFocus?.focus?.();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (e.key !== "?") return;
+      const el = e.target as HTMLElement | null;
+      if (
+        el &&
+        el.tagName &&
+        (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+      )
+        return;
+      e.preventDefault();
+      if (dialog.open) closeHelp();
+      else openHelp();
+    });
+  }
+</script>

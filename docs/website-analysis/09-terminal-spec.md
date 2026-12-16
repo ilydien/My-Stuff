@@ -47,7 +47,8 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | Komponen | Spesifikasi |
 |---|---|
 | Header | 51 px, fixed, bg 80% + blur, hairline bawah, brand hijau + `terminal-glow` |
-| Hero | grid 300 px (ASCII) + teks; padding 96/24/64; h1 48/48 −1,2 px |
+| Hero | grid 300 px (ASCII) + teks; padding 96/24/64; h1 48/48 −1,2 px; baris `~ whoami` punya tombol kanan `[?] keybinds` (`.keybind-trigger`) untuk membuka dialog keybind |
+| Keybind help | dialog modal terminal-style (`KeybindHelp.astro`, native `<dialog>`) daftar shortcut navigasi/scroll/project/bantuan; dibuka dari tombol `? keybinds` di kanan `whoami` atau tombol `?` global, ditutup `Esc`/klik backdrop/tombol `esc`; fokus kembali ke elemen sebelumnya; scroll halaman dikunci; shortcut lain diabaikan saat dialog terbuka |
 | Chip | 11 px, padding 2/8, border 1 px, radius 2, warna per teknologi |
 | Social | 38×38, ikon 16 px, dim → fg |
 | Stamp | rotate −16°, border `term/50`, hover → 0° dalam 300 ms |
@@ -131,7 +132,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Jumlah kartu | 8 proyek; 5 tampil sekaligus (1 tengah + 2 kiri + 2 kanan), kartu lain di luar slot tepi (fade keluar/masuk 0,5 slot, `opacity 0` & `pointer-events: none`) |
 | Mode tampilan | toggle wheel/grid di kanan atas, tersimpan di `localStorage` (`work-view`); shortcut halaman project: `g` = grid, `f` = wheel/film (diabaikan saat mengetik atau dengan modifier) |
 | Mobile | < 860 px → grid satu kolom, toggle & counter disembunyikan |
-| Vim motions | `h` / `l` = proyek sebelumnya / berikutnya; **ditahan = bergulir terus** (langkah pertama langsung, lalu tiap 260 ms setelah jeda 250 ms, berhenti saat keyup/blur/tab tersembunyi); `←` / `→` tetap jalan; `j` / `k` = scroll halaman turun / naik 90 px (halus; `instant` saat reduced-motion); `gg` (dua kali `g` dalam 300 ms) = smooth scroll ke paling atas, `Shift+G` = smooth scroll ke paling bawah (`instant` saat reduced-motion), global; di `/work` single `g` ditunda 350 ms agar `gg` tidak ikut mengganti mode ke grid. Diabaikan saat fokus di input/textarea/contenteditable |
+| Vim motions | `h` / `l` = proyek sebelumnya / berikutnya; **ditahan = bergulir terus** (langkah pertama langsung, lalu tiap 260 ms setelah jeda 250 ms, berhenti saat keyup/blur/tab tersembunyi); `←` / `→` tetap jalan; `j` / `k` = scroll halaman turun / naik 90 px (halus; `instant` saat reduced-motion); `gg` (dua kali `g` dalam 300 ms) = smooth scroll ke paling atas, `Shift+G` = smooth scroll ke paling bawah (`instant` saat reduced-motion), global; di `/work` single `g` ditunda 350 ms agar `gg` tidak ikut mengganti mode ke grid; `?` = buka/tutup dialog daftar keybind, `Esc` = tutup. Diabaikan saat fokus di input/textarea/contenteditable |
 
 ### Catatan penyelarasan dengan referensi
 

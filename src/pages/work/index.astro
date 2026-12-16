@@ -99,6 +99,8 @@ const total = String(projects.length).padStart(2, "0");
     let gTimer: number | null = null;
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat) return;
+      if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog]")?.open)
+        return;
       const key = e.key.toLowerCase();
       if (key !== "g" && key !== "f") return;
       const el = e.target as HTMLElement | null;

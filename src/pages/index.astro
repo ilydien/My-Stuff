@@ -42,7 +42,19 @@ const contribGroups = [
       <AsciiArt />
 
       <div>
-        <p class="hero-eyebrow"><span class="tilde">~</span> whoami</p>
+        <div class="hero-eyebrow-row">
+          <p class="hero-eyebrow"><span class="tilde">~</span> whoami</p>
+          <button
+            class="keybind-trigger"
+            type="button"
+            data-keyhelp-open
+            aria-haspopup="dialog"
+            aria-controls="keyhelp-dialog"
+            aria-label="Lihat daftar keybind"
+          >
+            <kbd>?</kbd><span>keybinds</span>
+          </button>
+        </div>
         <h1 class="hero-title">
           <span data-typewriter data-words="dien|ilydien" data-speed="90" data-hold="2600" aria-label="dien">dien</span><span class="cursor" aria-hidden="true"></span>
         </h1>
