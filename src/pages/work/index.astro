@@ -45,12 +45,11 @@ const total = String(projects.length).padStart(2, "0");
     <div class="work-grid">
       {
         projects.map((p) => (
-          <article class="work-tile">
+          <article class="work-tile" aria-label={p.title}>
             <div class="work-tile-media">
               <WheelCard project={p} />
             </div>
             <div class="work-tile-body">
-              <h2 class="work-tile-title">{p.title}</h2>
               <p class="work-tile-desc">{p.summary}</p>
               <p class="work-tile-meta">{p.stack.join(" · ").toLowerCase()}</p>
               <p class="work-tile-metric">{p.metric}</p>

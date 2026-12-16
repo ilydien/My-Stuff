@@ -911,8 +911,7 @@ html.cmatrix-revealing [data-typewriter] {
 [data-work-view="grid"] .work-view {
   max-width: 1280px;
   margin-inline: auto;
-  padding-inline: var(--gutter);
-  padding-bottom: 48px;
+  padding: 48px clamp(32px, 6vw, 88px) 64px;
 }
 .wheel-wrap {
   display: block;
@@ -1041,7 +1040,7 @@ html.cmatrix-revealing [data-typewriter] {
   display: none;
   max-width: 1280px;
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-4);
 }
@@ -1074,12 +1073,6 @@ html.cmatrix-revealing [data-typewriter] {
   padding: var(--s-4) var(--s-5) var(--s-5);
   display: grid;
   gap: 8px;
-}
-.work-tile-title {
-  font-size: var(--fs-md);
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.01em;
 }
 .work-tile-desc {
   font-size: var(--fs-sm);

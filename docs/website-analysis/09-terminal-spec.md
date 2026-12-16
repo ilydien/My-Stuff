@@ -171,7 +171,7 @@ Perbedaan penting dari versi sebelumnya:
 - Page head bergaya diary: `$ ls projects/` + judul `project` (tanpa deskripsi).
 - Toggle wheel/grid dan counter `01 / 05` diletakkan sejajar judul di sisi kanan.
 - Tombol ganti tampilan: ikon grid (mode wheel) / ikon wheel (mode grid), persist di `localStorage`.
-- Mode grid: 2 kolom (desktop), kartu berisi mock terminal, judul, deskripsi, stack, metrik.
+- Mode grid: 2 kolom (desktop), kartu berisi mock terminal dengan nama singkat, deskripsi, stack, metrik (tanpa judul lengkap di body; nama lengkap sebagai `aria-label`); `.work-view` mode grid memakai `padding: 48px clamp(32px, 6vw, 88px) 64px` sehingga jarak judul→kartu ±80px dan padding kiri/kanan simetris.
 
 ### Dev server
 
