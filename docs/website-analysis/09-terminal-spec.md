@@ -68,6 +68,7 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | blink | kursor 1,1 s steps(1) |
 | typewriter judul | `dien` ⇄ `ilydien`, 90 ms/char, hapus 72 ms, tahan 2,6 s, loop |
 | typewriter deskripsi | tagline, 12 ms/char, sekali (tidak loop) |
+| typewriter judul halaman | `project` / `diary` / `contact`: 65 ms/char, sekali (tidak loop) + kursor `.cursor` berkedip; reduced-motion → teks penuh langsung |
 | Hover | 150 ms; stamp 300 ms |
 | Scroll reveal | tidak ada |
 | Reduced motion | semua animasi dimatikan |

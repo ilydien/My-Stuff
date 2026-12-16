@@ -1040,6 +1040,12 @@ button {
   letter-spacing: -0.02em;
   margin-top: var(--s-3);
 }
+.page-title .cursor {
+  width: 0.42em;
+  height: 0.78em;
+  vertical-align: -0.06em;
+  margin-left: 4px;
+}
 .page-lede {
   margin-top: var(--s-3);
   color: var(--dim);
