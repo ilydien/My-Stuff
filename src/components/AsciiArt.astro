@@ -17,9 +17,9 @@ const starting = (msg: string) =>
   `<span class="log-dim">Starting ${esc(msg)}...</span>`;
 
 const roleLower = site.role.toLowerCase();
-const services = site.chips
-  .slice(0, 4)
-  .map((c) => `${c.label.trim().replace(/\s+/g, "-")}.service`);
+const services = site.chips.map(
+  (c) => `${c.label.trim().replace(/\s+/g, "-")}.service`
+);
 
 const lines: string[] = [
   kernel("0.000000", "portfolio: booting dien@portfolio"),
@@ -28,6 +28,10 @@ const lines: string[] = [
   ok("Started Data Pipeline."),
   ...services.map((s) => ok(`Started ${s}`)),
   ok("Reached target Network."),
+  ok("Reached target Multi-User System."),
+  ok("Started OpenSSH server daemon."),
+  ok("Started Daily apt download activities."),
+  ok("Reached target Graphical Interface."),
   warn("coffee level low, throttling."),
   ok(`Reached target ${roleLower}.`),
   ok("Started Visualization Dashboard."),
@@ -89,7 +93,7 @@ const welcomeHtml = welcomeLines
         timers = [];
       };
       const trim = () => {
-        while (linesEl.childElementCount > 30) linesEl.firstElementChild?.remove();
+        while (linesEl.childElementCount > 40) linesEl.firstElementChild?.remove();
       };
       const addLine = (html: string) => {
         const line = document.createElement("span");
@@ -160,7 +164,7 @@ const welcomeHtml = welcomeLines
             addLine(bootHtml[i++]);
             later(next, 120 + Math.random() * 55);
           } else {
-            later(showWelcome, 5000);
+            later(showWelcome, 2000);
           }
         };
         next();

@@ -122,6 +122,13 @@ button {
 .section--tight {
   padding-bottom: var(--s-6);
 }
+/* padding atas-bawah heatmap di homepage dibuat lebih rapat */
+.section--heatmap {
+  padding-block: var(--s-4);
+}
+.section--heatmap + .section {
+  padding-top: var(--s-6);
+}
 
 .rule {
   border-top: var(--line);
@@ -324,7 +331,7 @@ html.cmatrix-revealing [data-typewriter] {
    HERO
    ============================================================ */
 .hero {
-  padding: 96px 24px 64px;
+  padding: 96px 24px var(--s-6);
   position: relative;
 }
 
