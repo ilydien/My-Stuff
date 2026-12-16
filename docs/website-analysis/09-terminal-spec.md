@@ -114,7 +114,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Rotasi | **0°** — kartu selalu horizontal (kemiringan ala coverflow dihapus) |
 | Posisi x | `unit = min(1, stageW/1440)`; `x = sign·(340,5·\|f\| − 5,5·\|f\|³)·unit` → 0 · ±335 · ±637 (tidak melar di layar lebar) |
 | Posisi y | `y = (37·\|f\| + 9·f²)·unit` → 0 · 46 · 110 |
-| Kedalaman | `.wheel-dimmer` (solid `--bg`) → opacity 0 · 0,24 · 0,48, transisi 360 ms mengikuti gerak; kartu tetap `opacity: 1` (tidak transparan); border ikut diredupkan karena overlay tidak menutup border |
+| Kedalaman | `.wheel-dimmer` (solid `--bg`) → opacity 0 · 0,24 · 0,48, transisi 360 ms mengikuti gerak; kartu tetap `opacity: 1` (tidak transparan); border kartu dasar transparan — tidak ada outline di kartu selain kartu tengah |
 | Blur | kedalaman statis pada isi `.term`: 0 · 0,30 · 1,20 px, ditambah **motion blur 0,6 px** selama kartu bergerak (transisi `filter` 90 ms) |
 | z-index | `100 − 10·\|f\|` |
 | Animasi | Posisi: rAF spring teredam kritis (`ω = 2π/0,34 ≈ 18,5 rad/s`, sub-step 1/120 s) menulis `translate` tiap frame. Skala & halo: CSS transition 380 ms dengan `--wheel-ease` = sampling `1 − (1 + ωt)·e^(−ωt)` ternormalisasi (0, 0.049 5%, …, 1) agar zoom selesai seirama dengan geser |
@@ -124,7 +124,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Langkah scroll | ambang 24 px, jeda 90 ms; tiap langkah `target ± 1` — akumulasi cepat membuat roda terus berputar tanpa henti |
 | Langkah jauh | klik/kartu berjarak > 1 memakai `d` terpendek (−2..+2): `target += d` dan panel langsung berganti ke proyek yang diklik; loop meng-ease posisi ke target |
 | Feather | hanya overlay bawah 10%; tepi kiri/kanan mengandalkan clipping viewport (sama seperti referensi) |
-| Halo & outline | Halo `box-shadow: 0 0 40px 22px var(--bg)` di `.wheel-card::before` dan outline 1 px (`--fg` 45%) di `.wheel-card::after`; kartu terpilih **fade-in bersamaan dengan zoom** (`opacity 380 ms var(--wheel-ease)`), fade-out 240 ms saat keluar tengah |
+| Halo & outline | Halo `box-shadow: 0 0 40px 22px var(--bg)` di `.wheel-card::before` dan outline 1 px (`--fg` 45%) hanya di `.wheel-card::after` kartu terpilih; kartu lain `border-color: transparent` (tanpa outline); outline fade-in bersamaan zoom (`opacity 380 ms var(--wheel-ease)`), fade-out 240 ms saat keluar tengah |
 | Teks metrik kartu | `.term-metric` (judul di kartu) 28 px (22 px di ≤1100 px; 24 px di grid) — `opacity: 0` saat kartu `aria-selected="true"`, transisi `opacity 380 ms var(--wheel-ease)`; **alignment mengikuti sisi**: `data-side="right"` → `text-align: right`, `data-side="left"` → `text-align: left` (dihitung dari `u < 2,5`) |
 | Navigasi | klik kartu, `←` `→`, scroll roda mouse/trackpad (tanpa batas, dua arah); counter `01 / 05` di kanan atas |
 | Detail | di bawah wheel: judul, baris stack + ikon GitHub di sampingnya (link repo proyek bila `repo` diisi; fallback profil GitHub), kotak deskripsi + metrik |

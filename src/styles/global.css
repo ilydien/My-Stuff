@@ -730,7 +730,8 @@ html.cmatrix-revealing [data-typewriter] {
   margin-left: -260px;
   margin-top: -146px;
   padding: 0;
-  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  /* border transparan: outline hanya muncul di kartu tengah via ::after */
+  border: 1px solid transparent;
   background: var(--card);
   transform-origin: center;
   backface-visibility: hidden;

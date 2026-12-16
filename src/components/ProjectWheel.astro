@@ -148,7 +148,6 @@ const fallbackRepo =
       z: "",
       dim: "",
       q: NaN,
-      border: "",
       side: "",
     }));
 
@@ -162,21 +161,6 @@ const fallbackRepo =
     const setScales = (index: number) => {
       for (let i = 0; i < n; i++) {
         cards[i].style.transform = `scale(${targetScale(i, index).toFixed(4)})`;
-      }
-    };
-
-    // Border hanya diterapkan saat wheel diam (settle) — tanpa transisi,
-    // jadi tidak ada repaint kartu selama berputar.
-    const applyBorder = (i: number, card: HTMLButtonElement, d: number) => {
-      const st = written[i];
-      const dim = Math.min(0.52, 0.24 * d);
-      const border =
-        card.getAttribute("aria-selected") === "true"
-          ? ""
-          : `rgba(212, 190, 152, ${(0.25 * (1 - (dim / 0.52) * 0.9)).toFixed(3)})`;
-      if (border !== st.border) {
-        card.style.borderColor = border;
-        st.border = border;
       }
     };
 
@@ -238,13 +222,6 @@ const fallbackRepo =
       }
     };
 
-    const applyBorders = () => {
-      for (let i = 0; i < n; i++) {
-        const u = (((i - pos) % n) + n) % n;
-        applyBorder(i, cards[i], Math.min(u, n - u));
-      }
-    };
-
     const setMoving = (on: boolean) => {
       cards.forEach((c) => c.classList.toggle("is-moving", on));
     };
@@ -266,7 +243,6 @@ const fallbackRepo =
         vel = 0;
         lastT = 0;
         render();
-        applyBorders();
         setMoving(false);
         return;
       }
@@ -433,7 +409,6 @@ const fallbackRepo =
     // Skala awal dipasang sebelum transisi diaktifkan (class is-ready).
     setScales(0);
     render();
-    applyBorders();
     setMoving(false);
     setUI(0);
     void stage.offsetWidth;
