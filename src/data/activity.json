@@ -1,9 +1,123 @@
 {
   "source": "github",
   "login": "ilydien",
-  "updatedAt": "2026-12-16T17:08:28.978Z",
-  "total": 414,
+  "updatedAt": "2026-12-16T17:18:02.112Z",
+  "total": 433,
   "personal": [
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "2a6e56e",
+      "message": "chore(data): refresh contribution and activity snapshots",
+      "date": "2026-12-17T00:16:52.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "92d4012",
+      "message": "feat(intro): replay cmatrix on page reload",
+      "date": "2026-12-17T00:16:52.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "39e339b",
+      "message": "feat(work): fill project cards with real GitHub repos",
+      "date": "2026-12-17T00:04:43.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "b8cb3b9",
+      "message": "feat(home): tune terminal retry loop and heatmap spacing",
+      "date": "2026-12-16T23:26:01.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "102ca66",
+      "message": "style(header): give brand typewriter its own timing",
+      "date": "2026-12-16T23:16:07.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "9b0658b",
+      "message": "feat(home): animated terminal log feed with pacman retry",
+      "date": "2026-12-16T23:13:19.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "f01da92",
+      "message": "style(home): make contribution heatmap cells perfectly square",
+      "date": "2026-12-16T22:27:41.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "95ccfc5",
+      "message": "feat(diary): add my gear entry and NeoTree table of contents",
+      "date": "2026-12-16T22:22:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "2d2b7b3",
+      "message": "feat(ui): example placeholders on contact and refine diary rows",
+      "date": "2026-12-16T21:30:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "5939ed0",
+      "message": "feat(pages): cycle page titles with per-page typing timing",
+      "date": "2026-12-16T21:11:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "a628a7d",
+      "message": "feat(work): show outline only on center card",
+      "date": "2026-12-16T21:01:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "11e45b4",
+      "message": "feat(work): align card metric by side and drop index numbers",
+      "date": "2026-12-16T20:59:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "78d24fe",
+      "message": "feat(intro): sync DOM scramble with wipe and keep it alive after",
+      "date": "2026-12-16T20:54:11.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "3204c9f",
+      "message": "perf(intro): stagger live trail updates across columns",
+      "date": "2026-12-16T20:34:28.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "a051d3b",
+      "message": "perf(intro): chunk DOM decode and wipe trails together downward",
+      "date": "2026-12-16T20:26:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "bca5b78",
+      "message": "chore(data): refresh contribution heatmap snapshot",
+      "date": "2026-12-16T20:11:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "f0866c8",
+      "message": "feat(intro): fade out CMatrix trails one by one from top to bottom",
+      "date": "2026-12-16T20:11:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "394fc42",
+      "message": "perf(intro): slow trail refresh during wipe and add more trails",
+      "date": "2026-12-16T19:55:20.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "c972211",
+      "message": "perf(intro): coarsen CMatrix columns and keep rain running during wipe",
+      "date": "2026-12-16T19:50:43.000+07:00"
+    },
     {
       "repo": "ilydien/My-Stuff",
       "sha": "1d0129c",
