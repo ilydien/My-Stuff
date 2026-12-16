@@ -1603,7 +1603,7 @@ html.keyhelp-open {
   height: fit-content;
   max-height: calc(100vh - 32px);
   padding: 0;
-  border: var(--line);
+  border: 2px solid var(--border);
   border-radius: var(--r-md);
   background: transparent;
   color: var(--fg);
@@ -1617,7 +1617,7 @@ html.keyhelp-open {
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 34px);
-  background: linear-gradient(180deg, #15181a 0%, #0c0e0f 70%);
+  background: var(--bg);
 }
 .keyhelp-head {
   display: flex;
@@ -1625,7 +1625,6 @@ html.keyhelp-open {
   justify-content: space-between;
   gap: 16px;
   padding: 18px 20px 14px;
-  border-bottom: var(--line);
 }
 .keyhelp-title {
   margin-top: 4px;
@@ -1652,7 +1651,7 @@ html.keyhelp-open {
 }
 .keyhelp-body {
   display: grid;
-  gap: 16px;
+  gap: 20px;
   padding: 16px 20px 18px;
   overflow-y: auto;
   font-size: var(--fs-sm);
@@ -1660,10 +1659,6 @@ html.keyhelp-open {
 .keyhelp-group {
   display: grid;
   gap: 8px;
-}
-.keyhelp-group + .keyhelp-group {
-  border-top: var(--line);
-  padding-top: 14px;
 }
 .keyhelp-group h3 {
   margin: 0;
@@ -1711,8 +1706,6 @@ html.keyhelp-open {
   line-height: 1.45;
 }
 .keyhelp-note {
-  border-top: var(--line);
-  padding-top: 12px;
   color: var(--dim);
   font-size: var(--fs-xs);
   opacity: 0.8;

@@ -320,18 +320,11 @@ const fallbackRepo =
 
     stage.addEventListener("keydown", (e) => {
       const k = e.key;
-      const isHoldKey = k === "h" || k === "l";
-      const next = k === "ArrowRight" || k === "l";
-      const prev = k === "ArrowLeft" || k === "h";
-      if (!next && !prev) return;
+      if (k !== "h" && k !== "l") return;
       e.preventDefault();
-      if (isHoldKey) {
-        if (e.repeat) return;
-        held.add(k);
-        startHold(k === "l" ? 1 : -1);
-        return;
-      }
-      goTo(next ? (active + 1) % n : (active - 1 + n) % n);
+      if (e.repeat) return;
+      held.add(k);
+      startHold(k === "l" ? 1 : -1);
     });
 
     // Vim motions h / l: pindah proyek tanpa perlu fokus ke stage;
