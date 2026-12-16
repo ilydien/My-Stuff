@@ -11,7 +11,7 @@ interface Props {
 
 const { title, description = site.tagline } = Astro.props;
 const path = Astro.url.pathname;
-const fullTitle = `${title} — ${site.name}`;
+const fullTitle = `${title} / ${site.name}`;
 ---
 
 <!doctype html>

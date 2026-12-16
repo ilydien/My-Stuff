@@ -12,9 +12,12 @@ import { site } from "../data/site";
         <span class="file">contact/</span>
       </p>
       <h1 class="page-title"><span data-typewriter data-words="contact|hit me up twin" data-speed="60" data-hold="3000" aria-label="contact">contact</span><span class="cursor" aria-hidden="true"></span></h1>
-      <p class="page-lede">
-        Hit me up if u interested or related to my stuff.
-      </p>
+      <div class="page-lede-row">
+        <p class="page-lede">
+          Hit me up if u interested or related to my stuff.
+        </p>
+        <span class="contact-status">{site.availability}</span>
+      </div>
     </div>
   </section>
 
@@ -60,9 +63,8 @@ import { site } from "../data/site";
 
       <div class="meta" style="margin-top:32px">
         <div class="meta-row"><span class="meta-key">based</span><span class="meta-val">{site.location}</span></div>
-        <div class="meta-row"><span class="meta-key">zone</span><span class="meta-val">{site.timezoneLabel} · {site.timezone}</span></div>
-        <div class="meta-row"><span class="meta-key">response</span><span class="meta-val">2—3 hari kerja</span></div>
-        <div class="meta-row"><span class="meta-key">status</span><span class="meta-val">{site.availability}</span></div>
+        <div class="meta-row"><span class="meta-key">zone</span><span class="meta-val">{site.timezoneLabel} ({site.timezoneUtc}) · {site.timezone}</span></div>
+        <div class="meta-row"><span class="meta-key">response</span><span class="meta-val">Weekday</span></div>
       </div>
     </div>
   </section>

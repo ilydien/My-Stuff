@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import DiaryTree from "../../components/DiaryTree.astro";
 import { experience, capabilities } from "../../data/site";
 ---
 
@@ -16,91 +17,76 @@ import { experience, capabilities } from "../../data/site";
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="card">
-        <div class="prose">
-          <p>
-            Saya mulai dari pertanyaan, bukan dari model. Sebelum menulis satu
-            baris kode, saya ingin tahu keputusan apa yang akan berubah, siapa
-            yang membacanya, dan bagaimana kita akan tahu bila prediksi keliru.
-          </p>
-          <p>
-            Karena itu banyak pekerjaan saya terlihat seperti pekerjaan data
-            engineering: kontrak data, pengujian, dokumentasi keputusan,
-            pemantauan. Model yang bagus tanpa fondasi itu hanya akan menjadi
-            grafik yang tidak dipercaya siapa pun.
-          </p>
-          <p>
-            Di luar pekerjaan, saya menulis catatan pendek tentang data,
-            perkakas, dan cara menjelaskan model tanpa menyederhanakan terlalu
-            jauh.
-          </p>
+    <div class="wrap diary-layout">
+      <div class="diary-content">
+        <div class="card">
+          <div class="prose">
+            <p>
+              Saya mulai dari pertanyaan, bukan dari model. Sebelum menulis satu
+              baris kode, saya ingin tahu keputusan apa yang akan berubah, siapa
+              yang membacanya, dan bagaimana kita akan tahu bila prediksi keliru.
+            </p>
+            <p>
+              Karena itu banyak pekerjaan saya terlihat seperti pekerjaan data
+              engineering: kontrak data, pengujian, dokumentasi keputusan,
+              pemantauan. Model yang bagus tanpa fondasi itu hanya akan menjadi
+              grafik yang tidak dipercaya siapa pun.
+            </p>
+            <p>
+              Di luar pekerjaan, saya menulis catatan pendek tentang data,
+              perkakas, dan cara menjelaskan model tanpa menyederhanakan terlalu
+              jauh.
+            </p>
+          </div>
+        </div>
+
+        <div class="diary-block">
+          <div class="section-head">
+            <p class="prompt" data-toc="stack.log" data-toc-level="2">
+              <span class="dollar">$</span><span class="cmd">cat</span>
+              <span class="file">stack.log</span>
+            </p>
+          </div>
+          <div class="log">
+            {
+              capabilities.map((c) => (
+                <article class="log-entry" data-toc={c.title} data-toc-level="3">
+                  <span class="log-dot" aria-hidden="true" />
+                  <div>
+                    <div class="log-title">{c.title}</div>
+                    <div class="log-meta">{c.items.join(" · ")}</div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="diary-block">
+          <div class="section-head">
+            <p class="prompt" data-toc="experience.log" data-toc-level="2">
+              <span class="dollar">$</span><span class="cmd">cat</span>
+              <span class="file">experience.log</span>
+            </p>
+          </div>
+          <div class="log">
+            {
+              experience.map((e) => (
+                <article class="log-entry" data-toc={e.role} data-toc-level="3">
+                  <span class="log-dot" aria-hidden="true" />
+                  <div>
+                    <div class="log-title">{e.role}</div>
+                    <div class="log-meta">{e.org} · {e.period} · {e.place}</div>
+                    <p class="log-body">{e.body}</p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="prompt">
-          <span class="dollar">$</span><span class="cmd">cat</span>
-          <span class="file">stack.log</span>
-        </p>
-      </div>
-      <div class="log">
-        {
-          capabilities.map((c) => (
-            <article class="log-entry">
-              <span class="log-dot" aria-hidden="true" />
-              <div>
-                <div class="log-title">{c.title}</div>
-                <div class="log-meta">{c.items.join(" · ")}</div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="prompt">
-          <span class="dollar">$</span><span class="cmd">cat</span>
-          <span class="file">experience.log</span>
-        </p>
-      </div>
-      <div class="log">
-        {
-          experience.map((e) => (
-            <article class="log-entry">
-              <span class="log-dot" aria-hidden="true" />
-              <div>
-                <div class="log-title">{e.role}</div>
-                <div class="log-meta">{e.org} · {e.period} · {e.place}</div>
-                <p class="log-body">{e.body}</p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <p class="prompt">
-        <span class="dollar">$</span><span class="cmd">cd</span>
-        <span class="file">../</span>
-      </p>
-      <a class="row" href="/diary">
-              <span class="row-main">
-          <span class="row-title">kembali ke diary</span>
-          <span class="row-sub">semua catatan</span>
-        </span>
-      </a>
+      <DiaryTree />
     </div>
   </section>
 </BaseLayout>

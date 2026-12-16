@@ -648,7 +648,6 @@ html.cmatrix-revealing [data-typewriter] {
 .row:hover .row-value {
   color: var(--term);
 }
-
 .more-btn {
   margin-top: var(--s-4);
   display: block;
@@ -893,9 +892,25 @@ html.cmatrix-revealing [data-typewriter] {
 }
 
 .wheel-counter {
-  font-size: var(--fs-xs);
-  color: var(--dim);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 16px;
+  font-size: var(--fs-base);
+  font-style: normal;
+  color: #0d0e0f;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+.wheel-counter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--term);
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .wheel-details {
@@ -1169,11 +1184,156 @@ html.cmatrix-revealing [data-typewriter] {
 }
 
 
+
+/* ============================================================
+   DIARY LAYOUT + NEOTREE TOC
+   ============================================================ */
+.diary-layout {
+  position: relative;
+  display: block;
+}
+.diary-content {
+  min-width: 0;
+}
+.diary-content > * + * {
+  margin-top: var(--s-8);
+}
+.diary-content h2,
+.diary-content h3,
+.diary-content h4,
+.diary-content [data-toc] {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.diary-tree-slot[hidden] {
+  display: none;
+}
+.diary-tree {
+  min-width: 0;
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.diary-tree[hidden] {
+  display: none;
+}
+/* di layar lebar: tree di luar box konten, di margin kanan */
+@media (min-width: 1400px) {
+  .diary-tree-slot {
+    position: absolute;
+    left: calc(100% + 24px);
+    top: 0;
+    bottom: 0;
+    width: 220px;
+  }
+  .diary-tree {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}
+@media (max-width: 1399px) {
+  .diary-tree-slot {
+    margin-top: var(--s-6);
+    max-width: 320px;
+  }
+}
+.diary-tree-head {
+  margin: 0 0 var(--s-3);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.diary-tree-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.diary-tree-item {
+  position: relative;
+}
+.diary-tree-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-left: -6px;
+  padding: 2px 6px;
+  color: var(--dim);
+  text-decoration: none;
+  border-radius: 2px;
+  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.diary-tree-link:hover {
+  color: var(--fg);
+}
+.diary-tree-link.is-active {
+  color: var(--fg);
+  background: var(--muted);
+}
+.diary-tree-icon {
+  flex: 0 0 auto;
+  display: block;
+  margin-top: 3px;
+}
+.diary-tree-label {
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.35;
+}
+/* garis pohon NeoTree */
+.diary-tree-list .diary-tree-list {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+}
+.diary-tree-list .diary-tree-list:empty {
+  display: none;
+}
+.diary-tree-list .diary-tree-list > .diary-tree-item::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 11px;
+  width: 7px;
+  height: 1px;
+  background: var(--border);
+}
+
 /* ============================================================
    PAGE HEAD (inner pages)
    ============================================================ */
 .page-head {
   padding: 96px 0 48px;
+}
+.page-lede-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+  flex-wrap: wrap;
+}
+.page-lede-row .page-lede {
+  margin-top: 0;
+}
+.contact-status {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 16px;
+  font-size: var(--fs-base);
+  font-style: italic;
+  color: #0d0e0f;
+  white-space: nowrap;
+  isolation: isolate;
+}
+.contact-status::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--term);
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%);
 }
 .page-title {
   font-size: var(--fs-2xl);

@@ -39,7 +39,7 @@ export const activity = activityJson as unknown as {
  */
 
 export const site = {
-  name: "Dien Akmalin",
+  name: "dien",
   initials: "dien",
   role: "Data Science Student",
   stackLine: "Data Science Student",
@@ -48,6 +48,7 @@ export const site = {
   location: "Central Java - Surakarta, Indonesia",
   timezone: "Asia/Jakarta",
   timezoneLabel: "WIB",
+  timezoneUtc: "UTC+7",
   email: "akbardian64@gmail.com",
   availability: "open to work",
   socials: [
@@ -77,7 +78,6 @@ export type Project = {
   client: string;
   status: "deployed" | "archived";
   metric: string;
-  /** URL repo GitHub proyek; kosong → fallback ke profil GitHub di kontak. */
   repo?: string;
   stack: string[];
   summary: string;

@@ -1,0 +1,127 @@
+<div class="diary-tree-slot" data-diary-tree-slot hidden>
+  <aside class="diary-tree" data-diary-tree aria-label="Daftar isi" hidden>
+    <p class="diary-tree-head">on this page</p>
+    <ul class="diary-tree-list" data-diary-tree-root></ul>
+  </aside>
+</div>
+
+<script>
+  const tree = document.querySelector<HTMLElement>("[data-diary-tree]");
+  const slot = tree?.closest<HTMLElement>("[data-diary-tree-slot]");
+  const content = document.querySelector<HTMLElement>(".diary-content");
+  if (tree && content) {
+    const raw = [
+      ...content.querySelectorAll<HTMLElement>("h2, h3, h4, [data-toc]"),
+    ];
+    const seen = new Set<HTMLElement>();
+    const items: { el: HTMLElement; level: number; label: string; id: string }[] = [];
+    for (const el of raw) {
+      if (seen.has(el)) continue;
+      seen.add(el);
+      const level = el.dataset.tocLevel
+        ? Number(el.dataset.tocLevel)
+        : el.tagName === "H2"
+          ? 2
+          : el.tagName === "H3"
+            ? 3
+            : el.tagName === "H4"
+              ? 4
+              : 2;
+      const label = (el.dataset.toc || el.textContent || "")
+        .trim()
+        .replace(/\s+/g, " ");
+      if (!label) continue;
+      let id = el.id;
+      if (!id) {
+        const base =
+          "toc-" +
+          (label
+            .toLowerCase()
+            .normalize("NFKD")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "") || "item");
+        id = base;
+        let n = 2;
+        while (document.getElementById(id)) id = `${base}-${n++}`;
+        el.id = id;
+      }
+      items.push({ el, level, label, id });
+    }
+
+    if (items.length) {
+      tree.hidden = false;
+      if (slot) slot.hidden = false;
+      tree.closest(".diary-layout")?.classList.add("has-tree");
+      const root = tree.querySelector<HTMLElement>("[data-diary-tree-root]")!;
+      const folderSvg =
+        '<svg class="diary-tree-icon" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.5 3.2A1.2 1.2 0 0 1 2.7 2h3.1l1.4 1.5h6.1a1.2 1.2 0 0 1 1.2 1.2v8.1a1.2 1.2 0 0 1-1.2 1.2H2.7a1.2 1.2 0 0 1-1.2-1.2V3.2z"/></svg>';
+      const palette = [
+        "var(--blue)",
+        "var(--aqua)",
+        "var(--yellow)",
+        "var(--purple)",
+        "var(--orange)",
+        "var(--term)",
+        "var(--red)",
+      ];
+      const stack: { level: number; ul: HTMLUListElement }[] = [];
+      let folderCount = 0;
+
+      for (const item of items) {
+        while (stack.length && item.level <= stack[stack.length - 1].level) {
+          stack.pop();
+        }
+        const parentUl = stack.length ? stack[stack.length - 1].ul : root;
+        const isFolder = item.level <= 2;
+        const li = document.createElement("li");
+        li.className = "diary-tree-item";
+        li.dataset.level = String(item.level);
+        const a = document.createElement("a");
+        a.className = "diary-tree-link";
+        a.href = `#${item.id}`;
+        a.dataset.target = item.id;
+        // ikon folder hanya untuk section level 2; sub-section tanpa ikon file
+        a.innerHTML = isFolder ? folderSvg : "";
+        const icon = a.querySelector<SVGElement>("svg");
+        if (icon) {
+          icon.style.color = palette[folderCount++ % palette.length];
+        }
+        const labelEl = document.createElement("span");
+        labelEl.className = "diary-tree-label";
+        labelEl.textContent = item.label;
+        a.appendChild(labelEl);
+        li.appendChild(a);
+        const childUl = document.createElement("ul");
+        childUl.className = "diary-tree-list";
+        li.appendChild(childUl);
+        parentUl.appendChild(li);
+        stack.push({ level: item.level, ul: childUl });
+      }
+
+      const links = [...tree.querySelectorAll<HTMLAnchorElement>(".diary-tree-link")];
+      let ticking = false;
+      const setActive = () => {
+        ticking = false;
+        const offset = 51 + 36;
+        let current = 0;
+        items.forEach((it, i) => {
+          if (it.el.getBoundingClientRect().top <= offset) current = i;
+        });
+        links.forEach((a, i) => {
+          const on = i === current;
+          a.classList.toggle("is-active", on);
+          if (on) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
+      };
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(setActive);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      setActive();
+    }
+  }
+</script>
