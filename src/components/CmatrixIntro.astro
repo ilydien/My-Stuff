@@ -44,10 +44,17 @@
       let colEls: HTMLElement[] = [];
       let baseEls: HTMLElement[] = [];
       let trailEls: HTMLElement[] = [];
+      let backdropEl: HTMLElement | null = null;
+      let colWidth = 0;
       let trailBuf: string[][] = [];
-      type WipeCol = { at: number; dur: number; lastY: number; done: boolean };
-      let wipeCols: WipeCol[] = [];
-      type Drop = { c: number; head: number; speed: number; tail: number };
+      type Drop = {
+        c: number;
+        head: number;
+        speed: number;
+        tail: number;
+        dieAt?: number;
+        dead: boolean;
+      };
       let drops: Drop[] = [];
 
       const block = (e: Event) => {
@@ -55,10 +62,19 @@
         e.stopImmediatePropagation();
       };
 
-      const drawRain = (dt: number) => {
+      const drawRain = (dt: number, dieP: number) => {
         for (const d of drops) {
+          if (d.dead) continue;
+          if (dieP >= 0 && d.dieAt !== undefined && dieP >= d.dieAt) {
+            d.dead = true;
+            continue;
+          }
           d.head += d.speed * dt;
           if (d.head - d.tail > rows) {
+            if (dieP >= 0) {
+              d.dead = true;
+              continue;
+            }
             d.head = -Math.random() * 6;
             d.speed = 10 + Math.random() * 22;
             d.tail = 4 + Math.floor(Math.random() * 23); // 4..26 sel
@@ -66,6 +82,7 @@
         }
         for (let r = 0; r < rows; r++) trailBuf[r].fill(" ");
         for (const d of drops) {
+          if (d.dead) continue;
           const head = Math.floor(d.head);
           for (let k = 0; k <= d.tail; k++) {
             const r = head - k;
@@ -73,7 +90,6 @@
           }
         }
         for (let g = 0; g < groups; g++) {
-          if (wipeCols[g].done) continue;
           const c0 = g * GROUP;
           const lines: string[] = new Array(rows);
           for (let r = 0; r < rows; r++) {
@@ -99,13 +115,15 @@
         rows = Math.ceil(viewportH / LINE_H) + 1;
         groups = Math.ceil(glyphCols / GROUP);
         cols = groups * GROUP;
-        const colWidth = charW * GROUP;
+        colWidth = charW * GROUP;
 
         root.textContent = "";
+        backdropEl = document.createElement("div");
+        backdropEl.className = "cm-backdrop";
+        root.appendChild(backdropEl);
         colEls = [];
         baseEls = [];
         trailEls = [];
-        wipeCols = [];
         for (let g = 0; g < groups; g++) {
           const col = document.createElement("div");
           col.className = "cm-col";
@@ -122,13 +140,6 @@
           colEls.push(col);
           baseEls.push(base);
           trailEls.push(trail);
-          // jadwal wipe acak per kolom: tepi bawah tidak rata, panjang ekor beda
-          wipeCols.push({
-            at: Math.random() * 0.22,
-            dur: 0.35 + Math.random() * 0.43, // selesai ≤ p 1
-            lastY: -1,
-            done: false,
-          });
         }
         trailBuf = Array.from({ length: rows }, () =>
           new Array<string>(cols).fill(" ")
@@ -143,10 +154,11 @@
               head: Math.random() * (rows + 28) - 10,
               speed: 10 + Math.random() * 22,
               tail: 4 + Math.floor(Math.random() * 23),
+              dead: false,
             });
           }
         }
-        drawRain(0);
+        drawRain(0, -1);
         root.classList.add("has-lines");
       };
 
@@ -381,35 +393,21 @@
         let p = 1;
         if (revealing) {
           p = Math.min(1, (now - revealStart) / REVEAL_MS);
-          // tiap kolom DOM mundur ke bawah dengan jadwal acak → tepi wipe
-          // tidak rata dan panjang ekornya berbeda-beda
-          for (let g = 0; g < groups; g++) {
-            const w = wipeCols[g];
-            if (w.done) continue;
-            const q = clamp01((p - w.at) / w.dur);
-            const eased = q * q * (3 - 2 * q);
-            const y = eased * (viewportH + 2);
-            if (Math.abs(y - w.lastY) > 0.5 || q >= 1) {
-              w.lastY = y;
-              colEls[g].style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-            }
-            if (q >= 1) w.done = true;
-          }
         }
 
         if (!revealing) {
           if (now - lastRain >= 48) {
             const dt = Math.min(0.1, (now - lastRain) / 1000);
             lastRain = now;
-            drawRain(dt);
+            drawRain(dt, -1);
           }
         } else {
-          // khusus saat wipe: trail diperbarui lebih jarang (±120 ms),
-          // decode DOM tetap ±48 ms
+          // transisi: trail berhenti satu per satu dari atas ke bawah,
+          // update glyph lebih jarang (±120 ms), decode DOM tetap ±48 ms
           if (now - lastRain >= 120) {
             const dt = Math.min(0.25, (now - lastRain) / 1000);
             lastRain = now;
-            drawRain(dt);
+            drawRain(dt, p);
           }
           if (now - lastDecode >= 48) {
             lastDecode = now;
@@ -440,6 +438,12 @@
         revealStart = performance.now();
         lastRain = revealStart;
         lastDecode = revealStart;
+        // jadwalkan tiap trail mati satu per satu mengikuti posisi vertikalnya
+        for (const d of drops) {
+          const top = clamp01((d.head - d.tail) / rows);
+          d.dieAt = top * 0.72 + 0.06 + Math.random() * 0.08;
+          d.dead = false;
+        }
         html.classList.remove("cmatrix-on");
         html.classList.add("cmatrix-revealing");
         endTimer = window.setTimeout(finishReveal, REVEAL_MS + 300);

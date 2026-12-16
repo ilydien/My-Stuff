@@ -163,7 +163,20 @@ html.cmatrix-revealing .cmatrix-intro {
   position: relative;
   flex: 0 0 auto;
   height: 100%;
+  z-index: 1;
+}
+/* satu backdrop gelap di belakang semua kolom, dipotong clip-path bergerigi
+   agar tidak ada balok/kotak per kolom yang ikut bergeser */
+.cm-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   background: var(--bg);
+  pointer-events: none;
+  transition: opacity 1000ms ease;
+}
+html.cmatrix-revealing .cm-backdrop {
+  opacity: 0;
 }
 .cm-col .cm-base,
 .cm-col .cm-trail {
@@ -180,6 +193,10 @@ html.cmatrix-revealing .cmatrix-intro {
   color: var(--term);
   opacity: 0.35;
   font-weight: 400;
+  transition: opacity 600ms ease;
+}
+html.cmatrix-revealing .cm-col .cm-base {
+  opacity: 0;
 }
 .cm-col .cm-trail {
   color: var(--term);
