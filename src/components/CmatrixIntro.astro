@@ -47,10 +47,12 @@
       let trailsLayerEl: HTMLElement | null = null;
       let trailEls: HTMLElement[] = [];
       let lastTrail: string[] = [];
-      let trailsCleared = false;
-      let trailBuf: string[][] = [];
+      let allGroups: number[] = [];
+      let revealCursor = 0;
+      const RENDER_BATCH = 12;
       type Drop = { c: number; head: number; speed: number; tail: number };
       let drops: Drop[] = [];
+      let dropsByGroup: Drop[][] = [];
       let colDur: number[] = [];
 
       const block = (e: Event) => {
@@ -58,7 +60,7 @@
         e.stopImmediatePropagation();
       };
 
-      const drawRain = (dt: number) => {
+      const advanceDrops = (dt: number) => {
         for (const d of drops) {
           d.head += d.speed * dt;
           if (d.head - d.tail > rows) {
@@ -67,22 +69,24 @@
             d.tail = 4 + Math.floor(Math.random() * 23);
           }
         }
-        for (let r = 0; r < rows; r++) trailBuf[r].fill(" ");
-        for (const d of drops) {
-          const head = Math.floor(d.head);
-          for (let k = 0; k <= d.tail; k++) {
-            const r = head - k;
-            if (r >= 0 && r < rows) trailBuf[r][d.c] = randGlyph();
-          }
-        }
-        for (let g = 0; g < groups; g++) {
+      };
+
+      const renderGroups = (idxs: number[]) => {
+        for (const g of idxs) {
           const c0 = g * GROUP;
-          const lines: string[] = new Array(rows);
-          for (let r = 0; r < rows; r++) {
-            let line = "";
-            for (let k = 0; k < GROUP; k++) line += trailBuf[r][c0 + k];
-            lines[r] = line;
+          const cells: string[][] = Array.from({ length: rows }, () =>
+            new Array<string>(GROUP).fill(" ")
+          );
+          for (const d of dropsByGroup[g]) {
+            const head = Math.floor(d.head);
+            const local = d.c - c0;
+            for (let k = 0; k <= d.tail; k++) {
+              const r = head - k;
+              if (r >= 0 && r < rows) cells[r][local] = randGlyph();
+            }
           }
+          const lines: string[] = new Array(rows);
+          for (let r = 0; r < rows; r++) lines[r] = cells[r].join("");
           const text = lines.join("\n");
           if (text !== lastTrail[g]) {
             lastTrail[g] = text;
@@ -127,6 +131,7 @@
         trailEls = [];
         lastTrail = [];
         colDur = [];
+        allGroups = Array.from({ length: groups }, (_, g) => g);
         for (let g = 0; g < groups; g++) {
           const col = document.createElement("div");
           col.className = "cm-col";
@@ -139,22 +144,23 @@
           lastTrail.push("");
           colDur.push(0.5);
         }
-        trailBuf = Array.from({ length: rows }, () =>
-          new Array<string>(cols).fill(" ")
-        );
         drops = [];
+        dropsByGroup = Array.from({ length: groups }, () => []);
         for (let c = 0; c < cols; c++) {
           const n = 2 + (Math.random() < 0.45 ? 1 : 0);
           for (let k = 0; k < n; k++) {
-            drops.push({
+            const d = {
               c,
               head: Math.random() * (rows + 28) - 10,
               speed: 10 + Math.random() * 22,
               tail: 4 + Math.floor(Math.random() * 23),
-            });
+            };
+            drops.push(d);
+            dropsByGroup[Math.floor(c / GROUP)].push(d);
           }
         }
-        drawRain(0);
+        advanceDrops(0);
+        renderGroups(allGroups);
         root.classList.add("has-lines");
       };
 
@@ -441,11 +447,26 @@
           if (now - lastRain >= 48) {
             const dt = Math.min(0.1, (now - lastRain) / 1000);
             lastRain = now;
-            drawRain(dt);
+            advanceDrops(dt);
+            renderGroups(allGroups);
           }
         } else if (now - lastDecode >= 48) {
+          // staggered live: posisi drop maju tiap ±48 ms, tapi tiap tick
+          // hanya 12 kolom bergiliran yang di-render (semua kolom tetap hidup)
+          const dt = Math.min(0.1, (now - lastDecode) / 1000);
           lastDecode = now;
-          // trail dibekukan saat transisi; wipe ditangani clip-path di atas
+          advanceDrops(dt);
+          if (p < 0.59) {
+            const batch: number[] = [];
+            let guard = 0;
+            while (batch.length < RENDER_BATCH && guard < groups) {
+              const g = revealCursor % groups;
+              revealCursor = (revealCursor + 1) % groups;
+              if (p < colDur[g]) batch.push(g);
+              guard++;
+            }
+            if (batch.length) renderGroups(batch);
+          }
           applyDecode(p);
         }
 
@@ -472,6 +493,7 @@
         revealStart = performance.now();
         lastRain = revealStart;
         lastDecode = revealStart;
+        revealCursor = 0;
         // semua kolom mulai wipe bersamaan, durasi acak 0.42–0.58
         for (let g = 0; g < groups; g++) {
           colDur[g] = 0.42 + Math.random() * 0.16;
