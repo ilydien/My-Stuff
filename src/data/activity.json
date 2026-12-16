@@ -1,9 +1,57 @@
 {
   "source": "github",
   "login": "ilydien",
-  "updatedAt": "2026-12-16T06:47:10.320Z",
-  "total": 406,
+  "updatedAt": "2026-12-16T17:08:28.978Z",
+  "total": 414,
   "personal": [
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "1d0129c",
+      "message": "feat(site): add CMatrix intro and update profile content",
+      "date": "2026-12-16T19:47:06.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "8d135f5",
+      "message": "feat(contact): editable from/subject and direct email send",
+      "date": "2026-12-16T16:44:00.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "30776f6",
+      "message": "fix(ui): use q for home and keep d for diary",
+      "date": "2026-12-16T16:44:00.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "5802e8a",
+      "message": "feat(ui): animate brand, refine project cards, add repo link",
+      "date": "2026-12-16T16:34:36.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "477b686",
+      "message": "feat(work): hold h/l to roll projects continuously",
+      "date": "2026-12-16T15:56:35.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "33b2713",
+      "message": "chore(data): refresh contribution heatmap snapshot",
+      "date": "2026-12-16T15:49:04.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "9000c71",
+      "message": "feat(ui): add nav separators and p/d/c page shortcuts",
+      "date": "2026-12-16T15:49:04.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "38174e7",
+      "message": "feat(site): add contribution tabs and smooth wheel motion",
+      "date": "2026-12-16T15:28:13.000+07:00"
+    },
     {
       "repo": "ilydien/My-Stuff",
       "sha": "8b77da8",
