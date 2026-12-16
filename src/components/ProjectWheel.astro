@@ -102,42 +102,33 @@ const fallbackRepo =
       op: 1,
     });
 
-    // Loop kontinu: tidak pernah ada kartu yang dilompatkan. Segmen 2..3 adalah
-    // "belakang" — kartu turun ke bawah stage sambil memudar lalu naik di sisi lain.
+    // Offset bertanda dari posisi aktif: d = 0 tengah, +1/+2 kanan dekat/jauh,
+    // -1/-2 kiri dekat/jauh; |d| > 2 tersembunyi di belakang tepi (memudar).
+    // Mendukung jumlah proyek berapa pun dengan 5 slot tampak.
+    const signedOffset = (u: number) => (u <= n / 2 ? u : u - n);
     const geom = (u: number) => {
-      if (u < 1) return lerpSlot(SLOTS[0], SLOTS[1], u);
-      if (u < 2) return lerpSlot(SLOTS[1], SLOTS[2], u - 1);
-      if (u < 3) {
-        // Segmen belakang. 22% awal/akhir = lanjutan garis slot terluar dengan
-        // kecepatan sama seperti segmen depan (302 px/u) sambil memudar, lalu
-        // menyapu di bawah stage saat opacity 0 — ritme kartu terluar ikut roda.
-        const t = u - 2; // 0 = kanan-terluar, 1 = kiri-terluar
-        const EDGE = 0.22;
-        const X0 = 637;
-        const Y0 = 110;
-        const DX = 302 * EDGE;
-        const DY = 64 * EDGE;
-        const fade = (k: number) => {
-          const s = 1 - k; // 1 = di slot, 0 = di ujung luar
-          return s * s * (3 - 2 * s);
-        };
-        if (t < EDGE) {
-          const k = t / EDGE;
-          return { x: X0 + DX * k, y: Y0 + DY * k, op: fade(k) };
+      const d = signedOffset(u);
+      const a = Math.abs(d);
+      if (a <= 2) {
+        if (d >= 0) {
+          return d <= 1
+            ? lerpSlot(SLOTS[0], SLOTS[1], d)
+            : lerpSlot(SLOTS[1], SLOTS[2], d - 1);
         }
-        if (t > 1 - EDGE) {
-          const k = (1 - t) / EDGE;
-          return { x: -X0 - DX * k, y: Y0 + DY * k, op: fade(k) };
-        }
-        const s = (t - EDGE) / (1 - 2 * EDGE);
-        return {
-          x: X0 + DX - 2 * (X0 + DX) * s,
-          y: Y0 + DY + 520 * Math.sin(Math.PI * s),
-          op: 0,
-        };
+        const t = -d;
+        return t <= 1
+          ? lerpSlot(SLOTS[0], SLOTS[4], t)
+          : lerpSlot(SLOTS[4], SLOTS[3], t - 1);
       }
-      if (u < 4) return lerpSlot(SLOTS[3], SLOTS[4], u - 3);
-      return lerpSlot(SLOTS[4], SLOTS[0], u - 4);
+      // Di luar slot terluar: lanjutkan lintasan keluar sambil fade 0,5 slot.
+      const dir = d > 0 ? 1 : -1;
+      const far = dir > 0 ? SLOTS[2] : SLOTS[3];
+      const k = Math.min(a - 2, 0.5);
+      return {
+        x: far.x + dir * 302 * k,
+        y: far.y + 64 * k,
+        op: a >= 2.5 ? 0 : 1 - k / 0.5,
+      };
     };
 
     const dimmers = cards.map((c) => c.querySelector<HTMLElement>(".wheel-dimmer"));
@@ -151,9 +142,10 @@ const fallbackRepo =
       side: "",
     }));
 
-    // Skala target per kartu berdasarkan jarak terpendek ke proyek aktif.
+    // Skala target per kartu berdasarkan jarak terpendek ke proyek aktif
+    // (di luar 2 slot tetap 0,72; kartu tersembunyi di belakang tepi).
     const scaleFor = (d: number) =>
-      d <= 1 ? lerp(1.06, 0.8, d) : lerp(0.8, 0.72, d - 1);
+      d <= 1 ? lerp(1.06, 0.8, d) : lerp(0.8, 0.72, Math.min(1, d - 1));
     const targetScale = (i: number, index: number) => {
       const u = (((i - index) % n) + n) % n;
       return scaleFor(Math.min(u, n - u));
@@ -175,7 +167,7 @@ const fallbackRepo =
         const d = Math.min(u, n - u);
 
         // judul/metrik mengikuti sisi kartu: kanan → rata kanan, kiri → rata kiri
-        const side = u < n / 2 ? "right" : "left";
+        const side = signedOffset(u) >= 0 ? "right" : "left";
         if (side !== st.side) {
           card.dataset.side = side;
           st.side = side;

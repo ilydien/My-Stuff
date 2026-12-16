@@ -63,170 +63,210 @@ export const site = {
     { label: "linux", tone: "blue" },
     { label: "jupyter notebook", tone: "blue" },
     { label: "tableau", tone: "yellow" },
-    { label: "docker", tone: "blue" },
+    { label: "docker", tone: "cyan" },
     { label: "postgres", tone: "blue" },
-    { label: "github", tone: "blue" },
+    { label: "github", tone: "red" },
+    { label: "pandas", tone: "yellow" },
+    { label: "tailscale", tone: "yellow" },
   ],
 };
 
 export type Project = {
   slug: string;
   index: string;
+  /** Judul lengkap untuk panel detail & grid. */
   title: string;
-  year: string;
-  role: string;
-  client: string;
-  status: "deployed" | "archived";
+  /** Versi pendek untuk teks besar di kartu wheel. */
+  shortTitle: string;
   metric: string;
   repo?: string;
   stack: string[];
   summary: string;
   metrics: { value: string; label: string }[];
-  problem: string;
-  approach: string[];
-  outcome: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "demand-forecasting",
+    slug: "runeterrag",
     index: "001",
-    title: "Demand forecasting untuk 1.400 SKU",
-    year: "2026",
-    role: "Lead Data Scientist",
-    client: "Retail & distribusi",
-    status: "deployed",
-    metric: "-31% MAPE",
-    stack: ["Python", "PyTorch", "Airflow", "BigQuery"],
+    title: "RuneTerraG - Hybrid GraphRAG",
+    shortTitle: "runeterrag",
+    metric: "0.748 nDCG@10",
+    repo: "https://github.com/ilydien/runeterrag",
+    stack: ["Python", "FastAPI", "Neo4j", "Qdrant", "Astro", "Docker"],
     summary:
-      "Mengganti forecast berbasis spreadsheet dengan model hierarkis yang memperhitungkan promosi, hari libur, dan kanibalisasi antar-SKU.",
+      "Hybrid GraphRAG for Legends of Runeterra card knowledge: Neo4j stores entities and relations, Qdrant stores multilingual-e5-large embeddings, and vector retrieval is fused with text-to-Cypher via RRF to produce answers cited with cardCode.",
     metrics: [
-      { value: "-31%", label: "Mean absolute percentage error" },
-      { value: "1.400", label: "SKU tercakup" },
-      { value: "9", label: "Region operasional" },
+      { value: "0.748", label: "hybrid retrieval nDCG@10" },
+      { value: "0.853", label: "RAGAS faithfulness" },
+      { value: "2.512", label: "LoR cards · 11 sets" },
     ],
-    problem:
-      "Tim perencanaan menghabiskan tiga hari setiap bulan untuk menyusun forecast manual. Akurasinya rendah pada SKU bermusim, dan tidak ada mekanisme untuk menjelaskan angka ke tim finance.",
-    approach: [
-      "Membangun hierarki forecast regional, kategori, lalu SKU dengan rekonsiliasi bottom-up.",
-      "Menambahkan fitur promosi, kalender libur, dan lag kompetitor sebagai kovariat eksogen.",
-      "Menulis lapisan penjelasan per-SKU: faktor mana yang menggeser prediksi dan seberapa besar.",
-      "Menyediakan pipeline backfill dan monitoring drift harian di Airflow.",
-    ],
-    outcome:
-      "Forecast bulanan kini selesai dalam sembilan menit, dengan MAPE turun 31% dibanding baseline. Tim finance menerima dekomposisi kontribusi per faktor untuk setiap angka yang dipakai.",
   },
   {
-    slug: "realtime-fraud",
+    slug: "wmata-late-bus",
     index: "002",
-    title: "Deteksi fraud real-time di jalur pembayaran",
-    year: "2025",
-    role: "ML Engineer",
-    client: "Fintech",
-    status: "deployed",
-    metric: "38 ms p99",
-    stack: ["Go", "Kafka", "Redis", "XGBoost"],
+    title: "Real-Time Bus Lateness Platform",
+    shortTitle: "late bus prediction",
+    metric: "34 containers",
+    repo: "https://github.com/ilydien/late-bus-prediction",
+    stack: [
+      "Python",
+      "Apache Spark",
+      "NATS JetStream",
+      "Debezium",
+      "PostgreSQL",
+      "LightGBM",
+      "FastAPI",
+    ],
     summary:
-      "Sistem scoring di bawah 40 ms dengan feature store streaming, aturan berlapis, dan jalur audit untuk setiap keputusan yang ditolak.",
+      "Medallion data platform for WMATA transit and traffic data that predicts bus lateness at the final stop in near real time: bronze on SeaweedFS, silver/gold on PostgreSQL + Spock multi-master clusters, CDC via Debezium into NATS JetStream, Spark, LightGBM + MLflow, and the MetroPulse DC dashboard.",
     metrics: [
-      { value: "38 ms", label: "Latensi p99" },
-      { value: "+18%", label: "Fraud tertangkap" },
-      { value: "0.4%", label: "False positive" },
+      { value: "34", label: "containers end to end" },
+      { value: "LightGBM", label: "stream inference + MLflow registry" },
+      { value: "27", label: "services health monitoring" },
     ],
-    problem:
-      "Model batch harian membuat transaksi berisiko tinggi lolos sebelum aturan diperbarui. Tim risiko tidak bisa mereproduksi alasan penolakan saat nasabah mengajukan banding.",
-    approach: [
-      "Memindahkan 60 fitur ke feature store streaming dengan jendela 30 detik sampai 30 hari.",
-      "Menjalankan model gradient boosting di sidecar Go dengan model yang di-hot-swap tanpa downtime.",
-      "Menyimpan snapshot fitur dan versi model untuk setiap keputusan agar bisa diaudit.",
-      "Membangun dashboard drift dan simulasi threshold untuk tim risiko.",
-    ],
-    outcome:
-      "Deteksi naik 18% pada volume yang sama, sementara false positive turun ke 0,4%. Setiap penolakan kini punya jejak audit yang bisa direproduksi dalam hitungan detik.",
   },
   {
-    slug: "data-platform",
+    slug: "job-ontorag",
     index: "003",
-    title: "Platform data dari nol untuk 40 analis",
-    year: "2024",
-    role: "Data Engineer",
-    client: "Marketplace",
-    status: "deployed",
-    metric: "-42% cost",
-    stack: ["dbt", "Snowflake", "Terraform", "Dagster"],
+    title: "Ontology Career Recommender",
+    shortTitle: "ontorag",
+    metric: "O*NET + SWRL",
+    repo: "https://github.com/ilydien/job-OntoRAG",
+    stack: [
+      "Python",
+      "OWLready2",
+      "SWRL/Pellet",
+      "SQLite FTS5",
+      "RDF/OWL",
+      "sentence-transformers",
+    ],
     summary:
-      "Menyatukan tujuh sumber data terpisah menjadi satu lapisan semantik dengan kontrak data, pengujian otomatis, dan biaya yang bisa diprediksi.",
+      "Free-text reccommender Indonesian career profiles: extracts preferences through ontology vocabulary, retrieves candidates with SQLite FTS5/BM25 plus optional embeddings, then uses SWRL/Pellet reasoning for eligibility tiers and evidence-based ranking.",
     metrics: [
-      { value: "7 jadi 1", label: "Sumber kebenaran" },
-      { value: "-42%", label: "Biaya query warehouse" },
-      { value: "99.2%", label: "Uptime pipeline" },
+      { value: "O*NET", label: "ontology + ABox" },
+      { value: "SWRL", label: "eligibility tiers via Pellet" },
+      { value: "FTS5", label: "lexical · semantic · hybrid" },
     ],
-    problem:
-      "Setiap tim punya definisi metriknya sendiri. Angka pendapatan berbeda di tiga dashboard, dan tidak ada yang bisa menjelaskan mana yang benar.",
-    approach: [
-      "Memetakan 120 metrik ke satu model semantik dengan pemilik yang jelas.",
-      "Menulis 400+ pengujian data: uniqueness, referential integrity, dan anomaly threshold.",
-      "Menerapkan kontrak data antar-domain dengan versioning dan proses deprecation.",
-      "Menata ulang partisi dan clustering untuk memotong biaya scan.",
-    ],
-    outcome:
-      "Satu definisi metrik dipakai seluruh perusahaan. Biaya warehouse turun 42% pada kuartal pertama, dan waktu onboarding analis baru turun dari dua minggu menjadi tiga hari.",
   },
   {
-    slug: "document-intelligence",
+    slug: "esp32-clockstation",
     index: "004",
-    title: "Ekstraksi dokumen dengan human-in-the-loop",
-    year: "2024",
-    role: "Applied Scientist",
-    client: "Asuransi",
-    status: "archived",
-    metric: "94% accuracy",
-    stack: ["Python", "LayoutLM", "FastAPI", "Postgres"],
+    title: "ESP32 ClockStation",
+    shortTitle: "esp32 clockstation",
+    metric: "ESP32 · TFT",
+    repo: "https://github.com/ilydien/ESP32-ClockStation",
+    stack: ["C++", "Arduino", "ESP32", "ST7735 TFT", "Open-Meteo API", "WiFi"],
     summary:
-      "Pipeline ekstraksi klaim yang menggabungkan model vision-language dengan antrean verifikasi, sehingga akurasi naik tanpa menambah kepala.",
+      "ESP32 clock station firmware with a 160×128 ST7735 TFT display: clock and date pages, Open-Meteo weather and air quality for the Surakarta area, WiFi speed test via Cloudflare, page navigation buttons, and input debouncing.",
     metrics: [
-      { value: "94%", label: "Field accuracy" },
-      { value: "-58%", label: "Waktu proses klaim" },
-      { value: "12k", label: "Dokumen / bulan" },
+      { value: "160×128", label: "ST7735 TFT display" },
+      { value: "Open-Meteo", label: "weather & air quality" },
+      { value: "WiFi", label: "speed test via Cloudflare" },
     ],
-    problem:
-      "Petugas mengetik ulang data dari ribuan PDF setiap bulan. Kesalahan ketik menunda pembayaran dan sulit dilacak ke sumbernya.",
-    approach: [
-      "Melatih model ekstraksi layout-aware pada 8.000 dokumen berlabel.",
-      "Merancang routing keyakinan: field dengan confidence rendah masuk antrean manusia.",
-      "Menyimpan bounding box sumber untuk setiap field agar hasil bisa diverifikasi.",
-      "Membangun loop umpan balik: koreksi petugas menjadi data latih berikutnya.",
-    ],
-    outcome:
-      "Waktu proses klaim turun 58% dan akurasi field mencapai 94%. Model diperbarui setiap dua minggu dari koreksi nyata, bukan dari dataset statis.",
   },
   {
-    slug: "model-observability",
+    slug: "dxy-volatility-predictor",
     index: "005",
-    title: "Observability untuk 12 model produksi",
-    year: "2023",
-    role: "Applied Scientist",
-    client: "Telekomunikasi",
-    status: "archived",
-    metric: "-63% alert noise",
-    stack: ["Python", "Prometheus", "Grafana", "MLflow"],
+    title: "DXY Volatility & Price Predictor",
+    shortTitle: "dxy volatility predictor",
+    metric: "37 features · Ridge",
+    repo: "https://github.com/ilydien/DXY-Volatility-Predictor",
+    stack: [
+      "Python",
+      "Kafka",
+      "Prefect",
+      "scikit-learn",
+      "PostgreSQL",
+      "Dragonfly",
+      "Streamlit",
+      "Grafana",
+    ],
     summary:
-      "Menyatukan metrik drift, latensi, dan kualitas prediksi ke satu dashboard dengan aturan alert yang tidak membanjiri tim on-call.",
+      "Hybrid batch + streaming ML pipeline predicting DXY volatility and price from EUR/USD, USD/JPY, GBP/USD, VIX, and S&P 500: WebSocket/REST ticks into Kafka, Ridge + StandardScaler with 37 features, Prefect batch inference, Streamlit dashboard, and Prometheus/Grafana/Loki monitoring.",
     metrics: [
-      { value: "-63%", label: "Alert noise per minggu" },
-      { value: "12", label: "Model terpantau" },
-      { value: "4 mnt", label: "Median deteksi drift" },
+      { value: "37", label: "time-series features · Ridge" },
+      { value: "16", label: "Docker Compose services" },
+      { value: "60 s", label: "batch inference interval" },
     ],
-    problem:
-      "Setiap model punya dashboard sendiri dan aturan alert yang dibuat ad-hoc. Tim on-call menerima puluhan notifikasi per hari, sebagian besar bukan masalah nyata.",
-    approach: [
-      "Menyeragamkan metrik: data drift, prediction drift, latensi p99, dan laju null.",
-      "Menetapkan ambang per model berdasarkan distribusi historis, bukan angka bulat.",
-      "Menggabungkan alert terkait menjadi satu insiden dengan tingkat keparahan.",
-      "Menulis runbook singkat untuk tiga skenario yang paling sering terjadi.",
+  },
+  {
+    slug: "gold-prediction",
+    index: "006",
+    title: "Real-Time Gold Price Prediction",
+    shortTitle: "gold prediction",
+    metric: "Kafka + Spark",
+    repo: "https://github.com/ilydien/Gold-Prediction",
+    stack: [
+      "Python",
+      "Kafka",
+      "Apache Spark",
+      "Garage",
+      "Prefect",
+      "scikit-learn",
+      "FastAPI",
+      "PostgreSQL",
+      "Grafana",
     ],
-    outcome:
-      "Alert turun 63% tanpa kehilangan insiden nyata, dan waktu deteksi drift memendek menjadi empat menit. On-call kini punya satu halaman untuk semua model.",
+    summary:
+      "Real-time gold price monitoring and prediction system using Kafka, Spark Structured Streaming, Garage object storage, Prefect orchestration, scikit-learn models (Linear Regression, KNN, Random Forest), FastAPI + PostgreSQL serving, Grafana dashboards, and Telegram alerts.",
+    metrics: [
+      { value: "5", label: "tickers polled every 1–5 s" },
+      { value: "3", label: "models: LR · KNN · Random Forest" },
+      { value: "4", label: "team roles: ingestion / MLOps / serving" },
+    ],
+  },
+  {
+    slug: "wadidaw-studio",
+    index: "007",
+    title: "WadiDAW Studio - AI Audio Mixing",
+    shortTitle: "wadidaw studio",
+    metric: "0.244 dB MAE",
+    repo: "https://github.com/savitar393/wadidaw-studio",
+    stack: [
+      "Python",
+      "PyTorch",
+      "HTDemucs",
+      "IndoBERT",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "SQLite",
+    ],
+    summary:
+      "Text-guided 4-stem music mixing from Indonesian prompts: HTDemucs stem separation, gain/EQ/pan encoders (MERT, AST, BEATs, CNN + IndoBERT), 44.1 kHz stereo render with a −1 dBFS limiter, and a React 19 + TypeScript + Tailwind v4 web stack over FastAPI and SQLite WAL.",
+    metrics: [
+      { value: "0.244 dB", label: "test human MAE (MERT + IndoBERT)" },
+      { value: "4", label: "stems via HTDemucs" },
+      { value: "44.1 kHz", label: "stereo render + −1 dBFS limiter" },
+    ],
+  },
+  {
+    slug: "panenku",
+    index: "008",
+    title: "Panenku - B2B Harvest Marketplace",
+    shortTitle: "panenku",
+    metric: "B2B · ElysiaJS",
+    repo: "https://github.com/prayudahlah/panenku",
+    stack: [
+      "JavaScript",
+      "React",
+      "TypeScript",
+      "ElysiaJS",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Docker",
+      "Nginx",
+      "Tailscale",
+    ],
+    summary:
+      "B2B harvest marketplace information system with negotiation and partnership/contracts: React frontend, Elysia.js (TypeScript) backend, PostgreSQL 16 + Drizzle ORM, session auth, Docker Compose + Nginx reverse proxy, and distributed development via Tailscale.",
+    metrics: [
+      { value: "B2B", label: "harvest marketplace + contracts" },
+      { value: "PostgreSQL 16", label: "Drizzle ORM + session auth" },
+      { value: "4-node", label: "distributed dev via Tailscale" },
+    ],
   },
 ];
 

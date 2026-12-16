@@ -875,7 +875,7 @@ html.cmatrix-revealing [data-typewriter] {
 }
 .term-metric {
   margin-top: auto;
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -1068,7 +1068,7 @@ html.cmatrix-revealing [data-typewriter] {
   overflow: hidden;
 }
 .work-tile-media .term-metric {
-  font-size: 24px;
+  font-size: 20px;
 }
 .work-tile-body {
   padding: var(--s-4) var(--s-5) var(--s-5);
@@ -1465,7 +1465,7 @@ html.cmatrix-revealing [data-typewriter] {
     margin-top: -142px;
   }
   .term-metric {
-    font-size: 22px;
+    font-size: 18px;
   }
 }
 
