@@ -57,14 +57,12 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | Row | chevron ›, judul, metrik kanan; hover seluruh baris jadi hijau |
 | Card | border 1 px, radius 4, padding 24 |
 | Email form | baris `to/from/subject` + body + `send →` |
-| Modal stats | backdrop blur, kartu 380 px, equalizer 3 batang |
 
 ## 4. Motion
 
 | Animasi | **rAF loop kontinu**: posisi `pos` (float) mendekat ke `target` dengan smoothing eksponensial (`1 − e^(−dt/0,11)`), tiap kartu dirender dari `u = (i − pos) mod 5` → transform, z-index, opacity, dimmer, blur. Tidak ada CSS transition pada transform dan tidak ada lompatan/teleport. `prefers-reduced-motion` → langsung `pos = target` |
 |---|---|
 | fade-in | 0,4 s ease-out, `translateY(8px)`, delay 0 & 0,12 s |
-| eq-1/2/3 | 1,1 / 1,35 / 0,95 s infinite, scaleY |
 | blink | kursor 1,1 s steps(1) |
 | typewriter judul | `dien` ⇄ `ilydien`, 90 ms/char, hapus 72 ms, tahan 2,6 s, loop |
 | typewriter deskripsi | tagline, 12 ms/char, sekali (tidak loop) |
@@ -126,7 +124,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Jumlah kartu | 5 proyek (1 tengah + 2 kiri + 2 kanan, kartu terluar terpotong tepi viewport) |
 | Mode tampilan | toggle wheel/grid di kanan atas, tersimpan di `localStorage` (`work-view`) |
 | Mobile | < 860 px → grid satu kolom, toggle & counter disembunyikan |
-| Vim motions | `h` / `l` = proyek sebelumnya / berikutnya (`←` / `→` tetap jalan; hanya saat wheel terlihat, repeat diabaikan); `j` / `k` = scroll halaman turun / naik 90 px (halus; `auto` saat reduced-motion). Diabaikan saat fokus di input/textarea/contenteditable atau saat modal terbuka |
+| Vim motions | `h` / `l` = proyek sebelumnya / berikutnya (`←` / `→` tetap jalan; hanya saat wheel terlihat, repeat diabaikan); `j` / `k` = scroll halaman turun / naik 90 px (halus; `instant` saat reduced-motion). Diabaikan saat fokus di input/textarea/contenteditable |
 
 ### Catatan penyelarasan dengan referensi
 
@@ -149,11 +147,15 @@ Perbedaan penting dari versi sebelumnya:
 
 ### Performa
 
-- Animasi transform berjalan di compositor (CSS transition), bukan main thread.
-- `filter: blur()` statis per kartu (tidak berubah saat animasi) — biaya raster sekali per posisi.
-- Kedalaman memakai satu elemen overlay per kartu, bukan animasi `backdrop-filter`.
-- `will-change: transform` hanya pada kartu; tidak ada tulis style per frame
-  (hanya satu kali per navigasi).
+- Saat wheel berputar (rAF): hanya `transform` dan `opacity` yang ditulis per kartu
+  (properti compositor). Kedalaman — `filter` blur, dimmer, border, `z-index` —
+  ditulis hanya saat berubah dan dibulatkan per 0,5 slot (terukur: 3 frame dari
+  117 saat satu langkah scroll, vs tiap frame sebelumnya).
+- Kartu depan `filter: none` (tanpa blur 0); blur kedalaman hanya untuk kartu samping/belakang.
+- Tidak ada `backdrop-filter` di mana pun (header memakai latar `--bg` 92% solid);
+  tidak ada `text-shadow` glow.
+- `will-change: transform, opacity` hanya pada kartu.
+- Loop rAF berhenti sendiri saat `pos` mencapai `target` (tidak ada animasi idle).
 - Lebar stage di-cache; saat resize transisi dimatikan sementara (`.no-anim`).
 - Dev toolbar Astro dimatikan (`devToolbar.enabled: false`) — hanya berpengaruh di dev.
 
@@ -163,7 +165,6 @@ Perbedaan penting dari versi sebelumnya:
 - Toggle wheel/grid dan counter `01 / 05` diletakkan sejajar judul di sisi kanan.
 - Tombol ganti tampilan: ikon grid (mode wheel) / ikon wheel (mode grid), persist di `localStorage`.
 - Mode grid: 2 kolom (desktop), kartu berisi mock terminal, judul, deskripsi, stack, metrik.
-- Tautan "buka studi kasus" dihapus dari panel detail.
 
 ### Dev server
 

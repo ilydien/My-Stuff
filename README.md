@@ -32,13 +32,11 @@ src/
 │   ├── Heatmap.astro       ← 53×7 sel dari data placeholder
 │   ├── ProjectWheel.astro  ← coverflow /work (spring + busur + blur)
 │   ├── WheelCard.astro     ← mock terminal di kartu wheel
-│   ├── StatsModal.astro    ← modal + equalizer
 │   ├── EmailForm.astro     ← form email palsu (mailto)
 │   └── SocialIcon.astro
 └── pages/
-    ├── index.astro          ← hero, heatmap, experience, projects, about, contact
+    ├── index.astro          ← hero, heatmap, experience, contribution, contact
     ├── work/index.astro     ← wheel / grid
-    ├── work/[slug].astro    ← studi kasus
     ├── diary/index.astro    ← daftar catatan
     ├── diary/about-me.astro ← post "about me" (placeholder)
     └── contact.astro
@@ -48,7 +46,7 @@ src/
 
 1. Buka `src/data/site.ts`.
 2. `site` — nama, peran, tagline, email, sosial, chip, stats, heatmap.
-3. `projects` — 4 studi kasus (`status` dipakai untuk filter tab).
+3. `projects` — 5 proyek (dipakai wheel & grid di `/work`).
 4. `capabilities`, `experience`.
 5. Ganti `site` di `astro.config.mjs` dan `public/favicon.svg`.
 

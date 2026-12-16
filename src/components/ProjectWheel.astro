@@ -105,35 +105,91 @@ import { projects } from "../data/site";
       return lerpSlot(SLOTS[4], SLOTS[0], u - 4);
     };
 
-    const applyDepth = (card: HTMLButtonElement, dim: number) => {
-      const dimmer = card.querySelector<HTMLElement>(".wheel-dimmer");
-      if (dimmer) dimmer.style.opacity = dim.toFixed(3);
-      if (card.getAttribute("aria-selected") === "true") {
-        card.style.borderColor = "";
-      } else {
-        const alpha = 0.25 * (1 - (dim / 0.52) * 0.9);
-        card.style.borderColor = `rgba(212, 190, 152, ${alpha.toFixed(3)})`;
+    const dimmers = cards.map((c) => c.querySelector<HTMLElement>(".wheel-dimmer"));
+    const terms = cards.map((c) => c.querySelector<HTMLElement>(".term"));
+    const written = cards.map(() => ({
+      tr: "",
+      op: "",
+      pe: "",
+      z: "",
+      q: NaN,
+      dim: "",
+      border: "",
+      blur: "",
+    }));
+
+    // Efek kedalaman (dimmer, blur, border) — ditulis hanya saat berubah dan
+    // dibulatkan per 0,5 slot supaya tidak memicu paint tiap frame.
+    const applyDepth = (i: number, card: HTMLButtonElement, d: number) => {
+      const st = written[i];
+      const dim = Math.min(0.52, 0.24 * d);
+
+      const dimmer = dimmers[i];
+      const dimStr = dim.toFixed(3);
+      if (dimmer && dimStr !== st.dim) {
+        dimmer.style.opacity = dimStr;
+        st.dim = dimStr;
+      }
+
+      const border =
+        card.getAttribute("aria-selected") === "true"
+          ? ""
+          : `rgba(212, 190, 152, ${(0.25 * (1 - (dim / 0.52) * 0.9)).toFixed(3)})`;
+      if (border !== st.border) {
+        card.style.borderColor = border;
+        st.border = border;
+      }
+
+      const blur = 0.35 * d * d;
+      const f = blur > 0.02 ? `blur(${blur.toFixed(2)}px)` : "";
+      const term = terms[i];
+      if (term && f !== st.blur) {
+        term.style.filter = f;
+        st.blur = f;
       }
     };
 
+    // Hot path saat berputar: hanya transform + opacity (compositor).
     const render = () => {
       const unit = Math.min(1, stageW / 1440);
       for (let i = 0; i < n; i++) {
         const card = cards[i];
+        const st = written[i];
         const u = (((i - pos) % n) + n) % n;
         const g = geom(u);
         const d = Math.min(u, n - u);
-        const dim = Math.min(0.52, 0.24 * d);
-        const blur = 0.35 * d * d;
 
-        card.style.transform = `translate3d(${(g.x * unit).toFixed(2)}px, ${(
+        const tr = `translate3d(${(g.x * unit).toFixed(2)}px, ${(
           g.y * unit
         ).toFixed(2)}px, 0) scale(${g.s.toFixed(4)})`;
-        card.style.zIndex = String(100 - Math.round(d * 10));
-        card.style.opacity = g.op.toFixed(3);
-        card.style.pointerEvents = g.op < 0.05 ? "none" : "";
-        card.style.setProperty("--blur", `${blur.toFixed(2)}px`);
-        applyDepth(card, dim);
+        if (tr !== st.tr) {
+          card.style.transform = tr;
+          st.tr = tr;
+        }
+
+        const op = g.op.toFixed(3);
+        if (op !== st.op) {
+          card.style.opacity = op;
+          st.op = op;
+        }
+
+        const pe = g.op < 0.05 ? "none" : "";
+        if (pe !== st.pe) {
+          card.style.pointerEvents = pe;
+          st.pe = pe;
+        }
+
+        const z = String(100 - Math.round(d) * 10);
+        if (z !== st.z) {
+          card.style.zIndex = z;
+          st.z = z;
+        }
+
+        const q = Math.round(d * 2) / 2;
+        if (q !== st.q) {
+          st.q = q;
+          applyDepth(i, card, q);
+        }
       }
     };
 
@@ -171,6 +227,9 @@ import { projects } from "../data/site";
       cards.forEach((c, i) => c.setAttribute("aria-selected", String(i === index)));
       panels.forEach((p, i) => {
         p.hidden = i !== index;
+      });
+      written.forEach((st) => {
+        st.q = NaN;
       });
     };
 
@@ -210,7 +269,6 @@ import { projects } from "../data/site";
       if (e.key !== "h" && e.key !== "l") return;
       if (isTyping(e.target)) return;
       if (!stage.offsetParent) return; // hanya saat wheel terlihat
-      if (document.querySelector(".modal:not([hidden])")) return;
       e.preventDefault();
       if (e.repeat) return;
       goTo(e.key === "l" ? (active + 1) % n : (active - 1 + n) % n);

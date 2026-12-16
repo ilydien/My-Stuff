@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AsciiArt from "../components/AsciiArt.astro";
 import Heatmap from "../components/Heatmap.astro";
-import StatsModal from "../components/StatsModal.astro";
 import SocialIcon from "../components/SocialIcon.astro";
 import {
   site,
@@ -89,7 +88,6 @@ const relTime = (iso: string) => {
           <span class="dollar">$</span><span class="cmd">cat</span>
           <span class="file">experience.log</span>
         </p>
-        <StatsModal />
       </div>
 
       <div class="log">

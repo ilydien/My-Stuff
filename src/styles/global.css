@@ -133,8 +133,7 @@ button {
   inset: 0 0 auto 0;
   z-index: 50;
   height: var(--header-h);
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   border-bottom: var(--line);
 }
 
@@ -157,7 +156,6 @@ button {
   font-weight: 600;
   letter-spacing: var(--tracking-wide);
   color: var(--term);
-  text-shadow: 0 0 8px rgb(169 182 101 / 0.2);
   transition: opacity var(--t-fast) var(--ease);
 }
 .brand:hover {
@@ -338,18 +336,6 @@ button {
 }
 .tab-sep {
   color: var(--border);
-}
-
-.ghost-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-xs);
-  color: var(--dim);
-  transition: color var(--t-fast) var(--ease);
-}
-.ghost-btn:hover {
-  color: var(--term);
 }
 
 /* ============================================================
@@ -590,7 +576,7 @@ button {
   overflow: hidden;
   transform-origin: center;
   backface-visibility: hidden;
-  will-change: transform;
+  will-change: transform, opacity;
   transition: border-color 150ms var(--ease), box-shadow 140ms var(--ease);
 }
 /*
@@ -601,9 +587,6 @@ button {
   border-color: color-mix(in srgb, var(--fg) 45%, transparent);
 }
 /* halo hanya setelah kartu berhenti, agar tidak ikut melompat saat animasi */
-.wheel-card.is-moving .term {
-  --motion: 0.6px;
-}
 .wheel-card[aria-selected="true"]:not(.is-moving) {
   box-shadow: 0 0 40px 22px var(--bg);
 }
@@ -611,8 +594,6 @@ button {
 
 .term {
   position: relative;
-  filter: blur(calc(var(--blur, 0px) + var(--motion, 0px)));
-  transition: filter 90ms linear;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -961,68 +942,6 @@ button {
 
 
 /* ============================================================
-   MODAL (stats)
-   ============================================================ */
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  background: rgb(13 14 15 / 0.7);
-  backdrop-filter: blur(2px);
-  padding: var(--s-5);
-}
-.modal[hidden] {
-  display: none;
-}
-.modal-card {
-  width: min(380px, 100%);
-  border: var(--line);
-  border-radius: var(--r-md);
-  background: var(--card);
-  padding: var(--s-5);
-}
-.modal-title {
-  font-size: var(--fs-xs);
-  color: var(--dim);
-}
-.modal-value {
-  margin-top: 6px;
-  font-size: var(--fs-xl);
-  color: var(--fg);
-  letter-spacing: -0.02em;
-}
-.modal-note {
-  margin-top: var(--s-4);
-  padding-top: var(--s-3);
-  border-top: var(--line);
-  font-size: var(--fs-xs);
-  color: var(--dim);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 12px;
-}
-.eq span {
-  display: block;
-  width: 1.5px;
-  height: 100%;
-  background: var(--term);
-  border-radius: 1px;
-  transform-origin: bottom;
-}
-.eq span:nth-child(1) { animation: eq-1 1.1s ease-in-out infinite; }
-.eq span:nth-child(2) { animation: eq-2 1.35s ease-in-out infinite; }
-.eq span:nth-child(3) { animation: eq-3 0.95s ease-in-out infinite; }
-
-/* ============================================================
    PAGE HEAD (inner pages)
    ============================================================ */
 .page-head {
@@ -1063,18 +982,6 @@ button {
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
-}
-@keyframes eq-1 {
-  0%, 100% { transform: scaleY(0.3); }
-  50% { transform: scaleY(0.85); }
-}
-@keyframes eq-2 {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.35); }
-}
-@keyframes eq-3 {
-  0%, 100% { transform: scaleY(0.4); }
-  50% { transform: scaleY(0.9); }
 }
 
 @media (prefers-reduced-motion: reduce) {
