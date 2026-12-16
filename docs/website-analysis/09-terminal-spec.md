@@ -109,7 +109,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Parameter | Nilai |
 |---|---|
 | Stage | full-bleed selebar viewport, tinggi 430 px (detail panel di bawah) |
-| Kartu dasar | 520 × 293 px (tanpa `border-radius`), tanpa bar judul/tiga titik & tanpa baris log terminal — kartu hanya menampilkan metrik besar `.term-metric` + nomor indeks `.term-index` |
+| Kartu dasar | 520 × 293 px (tanpa `border-radius`), tanpa bar judul/tiga titik & tanpa baris log terminal — kartu hanya menampilkan metrik besar `.term-metric` (tanpa nomor indeks) |
 | Skala | `1,06 / 0,80 / 0,72` (tengah / samping / luar) — dianimasikan lewat CSS transition `transform` **380 ms** `var(--wheel-ease)` (kurva sampling spring) sehingga berjalan di compositor (OMTA), seirama dengan gerak posisi |
 | Rotasi | **0°** — kartu selalu horizontal (kemiringan ala coverflow dihapus) |
 | Posisi x | `unit = min(1, stageW/1440)`; `x = sign·(340,5·\|f\| − 5,5·\|f\|³)·unit` → 0 · ±335 · ±637 (tidak melar di layar lebar) |
@@ -125,7 +125,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Langkah jauh | klik/kartu berjarak > 1 memakai `d` terpendek (−2..+2): `target += d` dan panel langsung berganti ke proyek yang diklik; loop meng-ease posisi ke target |
 | Feather | hanya overlay bawah 10%; tepi kiri/kanan mengandalkan clipping viewport (sama seperti referensi) |
 | Halo & outline | Halo `box-shadow: 0 0 40px 22px var(--bg)` di `.wheel-card::before` dan outline 1 px (`--fg` 45%) di `.wheel-card::after`; kartu terpilih **fade-in bersamaan dengan zoom** (`opacity 380 ms var(--wheel-ease)`), fade-out 240 ms saat keluar tengah |
-| Teks metrik kartu | `.term-metric` (judul di kartu) 28 px (22 px di ≤1100 px; 24 px di grid) — `opacity: 0` saat kartu `aria-selected="true"`, transisi `opacity 380 ms var(--wheel-ease)` — memudar saat jadi kartu tengah, muncul lagi saat keluar |
+| Teks metrik kartu | `.term-metric` (judul di kartu) 28 px (22 px di ≤1100 px; 24 px di grid) — `opacity: 0` saat kartu `aria-selected="true"`, transisi `opacity 380 ms var(--wheel-ease)`; **alignment mengikuti sisi**: `data-side="right"` → `text-align: right`, `data-side="left"` → `text-align: left` (dihitung dari `u < 2,5`) |
 | Navigasi | klik kartu, `←` `→`, scroll roda mouse/trackpad (tanpa batas, dua arah); counter `01 / 05` di kanan atas |
 | Detail | di bawah wheel: judul, baris stack + ikon GitHub di sampingnya (link repo proyek bila `repo` diisi; fallback profil GitHub), kotak deskripsi + metrik |
 | Jumlah kartu | 5 proyek (1 tengah + 2 kiri + 2 kanan, kartu terluar terpotong tepi viewport) |

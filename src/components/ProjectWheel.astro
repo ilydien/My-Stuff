@@ -149,6 +149,7 @@ const fallbackRepo =
       dim: "",
       q: NaN,
       border: "",
+      side: "",
     }));
 
     // Skala target per kartu berdasarkan jarak terpendek ke proyek aktif.
@@ -188,6 +189,13 @@ const fallbackRepo =
         const u = (((i - pos) % n) + n) % n;
         const g = geom(u);
         const d = Math.min(u, n - u);
+
+        // judul/metrik mengikuti sisi kartu: kanan → rata kanan, kiri → rata kiri
+        const side = u < n / 2 ? "right" : "left";
+        if (side !== st.side) {
+          card.dataset.side = side;
+          st.side = side;
+        }
 
         const tr = `${(g.x * unit).toFixed(2)}px ${(
           g.y * unit

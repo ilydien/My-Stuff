@@ -785,15 +785,6 @@ html.cmatrix-revealing [data-typewriter] {
   background: linear-gradient(180deg, #15181a 0%, #0c0e0f 70%);
   text-align: left;
 }
-.term-index {
-  position: absolute;
-  right: 16px;
-  bottom: 12px;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  color: var(--dim);
-  opacity: 0.6;
-}
 .term-body {
   flex: 1;
   display: flex;
@@ -825,6 +816,12 @@ html.cmatrix-revealing [data-typewriter] {
 /* judul besar di kartu: memudar saat kartu jadi kartu tengah */
 .wheel-card .term-metric {
   transition: opacity 380ms var(--wheel-ease);
+}
+.wheel-card[data-side="right"] .term-metric {
+  text-align: right;
+}
+.wheel-card[data-side="left"] .term-metric {
+  text-align: left;
 }
 .wheel-card[aria-selected="true"] .term-metric {
   opacity: 0;
