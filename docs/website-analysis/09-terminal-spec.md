@@ -47,7 +47,7 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | Komponen | Spesifikasi |
 |---|---|
 | Header | 51 px, fixed, bg 80% + blur, hairline bawah, brand hijau + `terminal-glow` |
-| Hero | grid 300 px (ASCII) + teks; padding 96/24/64; h1 48/48 −1,2 px; baris `~ whoami` punya tombol kanan `[?] keybinds` (`.keybind-trigger`) untuk membuka dialog keybind |
+| Hero | grid 300 px (ASCII) + teks; padding 96/24/64; h1 48/48 −1,2 px; baris `~ whoami` punya tombol kanan `? keybinds` tanpa kotak/border (`.keybind-trigger`, teks polos) untuk membuka dialog keybind |
 | Keybind help | dialog modal terminal-style (`KeybindHelp.astro`, native `<dialog>`) daftar shortcut navigation/scroll/project/help semuanya dalam bahasa Inggris (tanpa baris arrow keybind); grup proyek berjudul `project` tanpa `(/work)`; dibuka dari tombol `? keybinds` di kanan `whoami` atau tombol `?` global, ditutup `Esc`/klik backdrop/tombol `esc`; fokus kembali ke elemen sebelumnya; scroll halaman dikunci; shortcut lain diabaikan saat dialog terbuka; tanpa gradasi (latar solid `--bg`), tanpa garis pemisah antar-section, border dialog 2 px |
 | Chip | 11 px, padding 2/8, border 1 px, radius 2, warna per teknologi |
 | Social | 38×38, ikon 16 px, dim → fg |

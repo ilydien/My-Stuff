@@ -431,15 +431,15 @@ html.cmatrix-revealing [data-typewriter] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 8px;
-  border: var(--line);
-  border-radius: var(--r-sm);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   font-size: var(--fs-xs);
   line-height: 1.6;
   color: var(--dim);
   cursor: pointer;
   white-space: nowrap;
-  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  transition: color var(--t-fast) var(--ease);
 }
 .keybind-trigger kbd {
   border: 0;
@@ -451,7 +451,6 @@ html.cmatrix-revealing [data-typewriter] {
 .keybind-trigger:hover,
 .keybind-trigger:focus-visible {
   color: var(--fg);
-  border-color: var(--term);
 }
 
 .js [data-typewriter] {
