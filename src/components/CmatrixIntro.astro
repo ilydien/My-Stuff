@@ -20,7 +20,7 @@
       const APPLY_MS = 450;
       const LINE_H = 16;
       const FONT_PX = 14;
-      const GROUP = 3; // 3 kolom glyph per elemen DOM (.cm-col)
+      const GROUP = 3;
       const GLYPHS = "01#$%&@/\\|<>+=-_:;*";
       const randGlyph = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
       const randLine = (n: number) => {
@@ -41,48 +41,34 @@
       let rows = 0;
       let cols = 0;
       let groups = 0;
-      let colEls: HTMLElement[] = [];
-      let baseEls: HTMLElement[] = [];
-      let trailEls: HTMLElement[] = [];
-      let backdropEl: HTMLElement | null = null;
       let colWidth = 0;
+      let backdropEl: HTMLElement | null = null;
+      let baseLayerEl: HTMLElement | null = null;
+      let trailsLayerEl: HTMLElement | null = null;
+      let trailEls: HTMLElement[] = [];
+      let lastTrail: string[] = [];
+      let trailsCleared = false;
       let trailBuf: string[][] = [];
-      type Drop = {
-        c: number;
-        head: number;
-        speed: number;
-        tail: number;
-        dieAt?: number;
-        dead: boolean;
-      };
+      type Drop = { c: number; head: number; speed: number; tail: number };
       let drops: Drop[] = [];
+      let colDur: number[] = [];
 
       const block = (e: Event) => {
         e.preventDefault();
         e.stopImmediatePropagation();
       };
 
-      const drawRain = (dt: number, dieP: number) => {
+      const drawRain = (dt: number) => {
         for (const d of drops) {
-          if (d.dead) continue;
-          if (dieP >= 0 && d.dieAt !== undefined && dieP >= d.dieAt) {
-            d.dead = true;
-            continue;
-          }
           d.head += d.speed * dt;
           if (d.head - d.tail > rows) {
-            if (dieP >= 0) {
-              d.dead = true;
-              continue;
-            }
             d.head = -Math.random() * 6;
             d.speed = 10 + Math.random() * 22;
-            d.tail = 4 + Math.floor(Math.random() * 23); // 4..26 sel
+            d.tail = 4 + Math.floor(Math.random() * 23);
           }
         }
         for (let r = 0; r < rows; r++) trailBuf[r].fill(" ");
         for (const d of drops) {
-          if (d.dead) continue;
           const head = Math.floor(d.head);
           for (let k = 0; k <= d.tail; k++) {
             const r = head - k;
@@ -97,7 +83,11 @@
             for (let k = 0; k < GROUP; k++) line += trailBuf[r][c0 + k];
             lines[r] = line;
           }
-          trailEls[g].textContent = lines.join("\n");
+          const text = lines.join("\n");
+          if (text !== lastTrail[g]) {
+            lastTrail[g] = text;
+            trailEls[g].textContent = text;
+          }
         }
       };
 
@@ -120,33 +110,40 @@
         root.textContent = "";
         backdropEl = document.createElement("div");
         backdropEl.className = "cm-backdrop";
-        root.appendChild(backdropEl);
-        colEls = [];
-        baseEls = [];
+        baseLayerEl = document.createElement("div");
+        baseLayerEl.className = "cm-base-layer";
+        trailsLayerEl = document.createElement("div");
+        trailsLayerEl.className = "cm-trails";
+        root.append(backdropEl, baseLayerEl, trailsLayerEl);
+
+        // base dense statis dalam SATU elemen layer (fade opacity 1 elemen)
+        for (let r = 0; r < rows; r++) {
+          const row = document.createElement("div");
+          row.className = "cm-base-row";
+          row.textContent = randLine(cols);
+          baseLayerEl.appendChild(row);
+        }
+
         trailEls = [];
+        lastTrail = [];
+        colDur = [];
         for (let g = 0; g < groups; g++) {
           const col = document.createElement("div");
           col.className = "cm-col";
           col.style.width = `${colWidth.toFixed(3)}px`;
-          const base = document.createElement("span");
-          base.className = "cm-base";
-          const baseLines: string[] = new Array(rows);
-          for (let r = 0; r < rows; r++) baseLines[r] = randLine(GROUP);
-          base.textContent = baseLines.join("\n");
           const trail = document.createElement("span");
           trail.className = "cm-trail";
-          col.append(base, trail);
-          root.appendChild(col);
-          colEls.push(col);
-          baseEls.push(base);
+          col.appendChild(trail);
+          trailsLayerEl.appendChild(col);
           trailEls.push(trail);
+          lastTrail.push("");
+          colDur.push(0.5);
         }
         trailBuf = Array.from({ length: rows }, () =>
           new Array<string>(cols).fill(" ")
         );
         drops = [];
         for (let c = 0; c < cols; c++) {
-          // lebih banyak trail hijau: 2–3 aliran per glyph column
           const n = 2 + (Math.random() < 0.45 ? 1 : 0);
           for (let k = 0; k < n; k++) {
             drops.push({
@@ -154,11 +151,10 @@
               head: Math.random() * (rows + 28) - 10,
               speed: 10 + Math.random() * 22,
               tail: 4 + Math.floor(Math.random() * 23),
-              dead: false,
             });
           }
         }
-        drawRain(0, -1);
+        drawRain(0);
         root.classList.add("has-lines");
       };
 
@@ -174,7 +170,9 @@
         original: string;
         initial: string;
         chars: string[];
-        at: number[];
+        outChars: string[];
+        steps: { at: number; idxs: number[] }[];
+        ptr: number;
         maxAt: number;
         last: string;
         done: boolean;
@@ -220,19 +218,42 @@
           const top = text.parentElement?.getBoundingClientRect().top ?? 0;
           const start = decodeStartFor(top);
           const chars = Array.from(original);
-          const at = chars.map((ch) =>
-            /\s/.test(ch) ? -1 : start + Math.random() * DECODE_WINDOW
+          const outChars: string[] = new Array(chars.length);
+          const idxs: number[] = [];
+          for (let j = 0; j < chars.length; j++) {
+            const ch = chars[j];
+            if (/\s/.test(ch)) {
+              outChars[j] = ch;
+            } else {
+              outChars[j] = randGlyph();
+              idxs.push(j);
+            }
+          }
+          const chunkCount = Math.min(
+            6,
+            Math.max(1, Math.ceil(idxs.length / 250))
           );
-          const initial = chars
-            .map((ch, j) => (at[j] < 0 ? ch : randGlyph()))
-            .join("");
+          const buckets: number[][] = Array.from(
+            { length: chunkCount },
+            () => []
+          );
+          for (const idx of idxs) {
+            buckets[Math.floor(Math.random() * chunkCount)].push(idx);
+          }
+          const steps = buckets
+            .filter((b) => b.length > 0)
+            .map((b) => ({ at: start + Math.random() * DECODE_WINDOW, idxs: b }));
+          steps.sort((a, b) => a.at - b.at);
+          const initial = outChars.join("");
           textRecs.push({
             node: text,
             original,
             initial,
             chars,
-            at,
-            maxAt: Math.max(0, ...at),
+            outChars,
+            steps,
+            ptr: 0,
+            maxAt: steps.length ? steps[steps.length - 1].at : start,
             last: "",
             done: false,
             parent: text.parentElement,
@@ -351,16 +372,21 @@
             }
             continue;
           }
-          let out = "";
-          for (let j = 0; j < r.chars.length; j++) {
-            const ch = r.chars[j];
-            const at = r.at[j];
-            if (at < 0 || p >= at) out += ch;
-            else out += randGlyph();
+          // resolve per chunk (maks 6 langkah per node) — tulis sekali per langkah
+          let changed = false;
+          while (r.ptr < r.steps.length && p >= r.steps[r.ptr].at) {
+            for (const idx of r.steps[r.ptr].idxs) {
+              r.outChars[idx] = r.chars[idx];
+            }
+            r.ptr++;
+            changed = true;
           }
-          if (out !== r.last) {
-            r.node.nodeValue = out;
-            r.last = out;
+          if (changed) {
+            const out = r.outChars.join("");
+            if (out !== r.last) {
+              r.node.nodeValue = out;
+              r.last = out;
+            }
           }
           if (!stillActive) stillActive = [];
           stillActive.push(r);
@@ -393,26 +419,34 @@
         let p = 1;
         if (revealing) {
           p = Math.min(1, (now - revealStart) / REVEAL_MS);
+          // semua kolom mulai wipe bersamaan; tiap kolom punya durasi acak
+          // sendiri sehingga trail tersapu turun satu per satu dengan tepi acak
+          if (trailsLayerEl) {
+            let poly = "";
+            for (let g = 0; g < groups; g++) {
+              const q = clamp01(p / colDur[g]);
+              const eased = q * q * (3 - 2 * q);
+              const y = eased * (viewportH + 2);
+              const x0 = g * colWidth;
+              const x1 = x0 + colWidth;
+              const yy = y.toFixed(1);
+              poly += `${x0.toFixed(1)}px ${yy}px, ${x1.toFixed(1)}px ${yy}px, `;
+            }
+            poly += `${(groups * colWidth).toFixed(1)}px ${viewportH + 4}px, 0px ${viewportH + 4}px`;
+            trailsLayerEl.style.clipPath = `polygon(${poly})`;
+          }
         }
 
         if (!revealing) {
           if (now - lastRain >= 48) {
             const dt = Math.min(0.1, (now - lastRain) / 1000);
             lastRain = now;
-            drawRain(dt, -1);
+            drawRain(dt);
           }
-        } else {
-          // transisi: trail berhenti satu per satu dari atas ke bawah,
-          // update glyph lebih jarang (±120 ms), decode DOM tetap ±48 ms
-          if (now - lastRain >= 120) {
-            const dt = Math.min(0.25, (now - lastRain) / 1000);
-            lastRain = now;
-            drawRain(dt, p);
-          }
-          if (now - lastDecode >= 48) {
-            lastDecode = now;
-            applyDecode(p);
-          }
+        } else if (now - lastDecode >= 48) {
+          lastDecode = now;
+          // trail dibekukan saat transisi; wipe ditangani clip-path di atas
+          applyDecode(p);
         }
 
         if (revealing && p >= 1) {
@@ -438,12 +472,11 @@
         revealStart = performance.now();
         lastRain = revealStart;
         lastDecode = revealStart;
-        // jadwalkan tiap trail mati satu per satu mengikuti posisi vertikalnya
-        for (const d of drops) {
-          const top = clamp01((d.head - d.tail) / rows);
-          d.dieAt = top * 0.72 + 0.06 + Math.random() * 0.08;
-          d.dead = false;
+        // semua kolom mulai wipe bersamaan, durasi acak 0.42–0.58
+        for (let g = 0; g < groups; g++) {
+          colDur[g] = 0.42 + Math.random() * 0.16;
         }
+        if (trailsLayerEl) trailsLayerEl.style.clipPath = "none";
         html.classList.remove("cmatrix-on");
         html.classList.add("cmatrix-revealing");
         endTimer = window.setTimeout(finishReveal, REVEAL_MS + 300);

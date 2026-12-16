@@ -129,7 +129,7 @@ button {
 
 
 /* ============================================================
-   CMATRIX INTRO — hujan karakter DOM per baris, lalu tersibak
+   CMATRIX INTRO — hujan karakter DOM, lalu trail mati satu per satu
    ============================================================ */
 html.cmatrix-on,
 html.cmatrix-revealing {
@@ -145,8 +145,7 @@ html.cmatrix-revealing {
 }
 html.cmatrix-on .cmatrix-intro,
 html.cmatrix-revealing .cmatrix-intro {
-  display: flex;
-  flex-direction: row;
+  display: block;
 }
 .cmatrix-intro.has-lines {
   background: transparent;
@@ -159,27 +158,58 @@ html.cmatrix-revealing .cmatrix-intro {
   font-size: 14px;
   line-height: 16px;
 }
-.cm-col {
-  position: relative;
-  flex: 0 0 auto;
-  height: 100%;
-  z-index: 1;
-}
-/* satu backdrop gelap di belakang semua kolom, dipotong clip-path bergerigi
-   agar tidak ada balok/kotak per kolom yang ikut bergeser */
+/* satu backdrop gelap + satu layer base dense (fade opacity 1 elemen) */
 .cm-backdrop {
   position: absolute;
   inset: 0;
   z-index: 0;
   background: var(--bg);
   pointer-events: none;
-  transition: opacity 1000ms ease;
+  will-change: opacity;
+  transition: opacity 1100ms ease;
 }
 html.cmatrix-revealing .cm-backdrop {
   opacity: 0;
 }
-.cm-col .cm-base,
-.cm-col .cm-trail {
+.cm-base-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.35;
+  will-change: opacity;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0;
+  transition: opacity 600ms ease;
+}
+html.cmatrix-revealing .cm-base-layer {
+  opacity: 0;
+}
+.cm-base-row {
+  height: 16px;
+  line-height: 16px;
+  white-space: pre;
+  overflow: hidden;
+  color: var(--term);
+  font-weight: 400;
+}
+.cm-trails {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+.cm-col {
+  position: relative;
+  flex: 0 0 auto;
+  height: 100%;
+}
+.cm-trail {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -188,17 +218,6 @@ html.cmatrix-revealing .cm-backdrop {
   font-family: var(--font);
   font-size: 14px;
   letter-spacing: 0;
-}
-.cm-col .cm-base {
-  color: var(--term);
-  opacity: 0.35;
-  font-weight: 400;
-  transition: opacity 600ms ease;
-}
-html.cmatrix-revealing .cm-col .cm-base {
-  opacity: 0;
-}
-.cm-col .cm-trail {
   color: var(--term);
   font-weight: 700;
 }
