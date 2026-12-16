@@ -31,8 +31,9 @@ const entries = [
             <a class="row" href={`/diary/${e.slug}`}>
               <span class="row-main">
                 <span class="row-title"><span class="row-caret" aria-hidden="true">&gt;</span> {e.title}</span>
-                <span class="row-sub">{e.date} · {e.excerpt}</span>
+                <span class="row-sub">/ {e.excerpt}</span>
               </span>
+              <time class="row-value" datetime={e.date}>{e.date}</time>
             </a>
           ))
         }

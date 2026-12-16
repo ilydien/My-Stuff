@@ -622,7 +622,14 @@ html.cmatrix-revealing [data-typewriter] {
   white-space: nowrap;
 }
 .row-caret {
+  display: inline-block;
   color: var(--term);
+  transform-origin: 50% 50%;
+  transition: transform var(--t-fast) var(--ease);
+}
+.row:hover .row-caret,
+.row:focus-visible .row-caret {
+  transform: rotate(90deg);
 }
 .row-sub {
   color: var(--dim);
@@ -1129,6 +1136,12 @@ html.cmatrix-revealing [data-typewriter] {
 }
 .mail-body:focus {
   color: var(--fg);
+}
+.mail-body:empty::before {
+  content: attr(data-placeholder);
+  color: var(--dim);
+  opacity: 0.5;
+  pointer-events: none;
 }
 .mail-foot {
   display: flex;

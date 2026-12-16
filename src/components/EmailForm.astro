@@ -1,9 +1,5 @@
 ---
 import { site } from "../data/site";
-
-const defaultSubject = "what's this about?";
-const defaultBody =
-  "We found your profile and have an opportunity that matches your stack…";
 ---
 
 <form
@@ -25,7 +21,7 @@ const defaultBody =
       id="mail-from"
       name="from"
       type="email"
-      value="you@example.com"
+      placeholder="you@example.com"
       autocomplete="email"
       spellcheck="false"
       required
@@ -38,7 +34,7 @@ const defaultBody =
       id="mail-subject"
       name="subject"
       type="text"
-      value={defaultSubject}
+      placeholder="what's this about?"
       required
     />
   </div>
@@ -47,10 +43,8 @@ const defaultBody =
     contenteditable="true"
     role="textbox"
     aria-label="Isi pesan"
-    data-mail-body
-  >
-    {defaultBody}
-  </div>
+    data-placeholder="We found your profile and have an opportunity that matches your stack…"
+    data-mail-body></div>
   <div class="mail-foot">
     <span class="mail-status" data-mail-status aria-live="polite"></span>
     <button class="send" type="submit">send</button>
@@ -75,6 +69,10 @@ const defaultBody =
       )}&body=${encodeURIComponent(text)}`;
     };
 
+    bodyEl.addEventListener("input", () => {
+      if (bodyEl.textContent.trim() === "") bodyEl.innerHTML = "";
+    });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const from = fromEl.value.trim();
@@ -86,10 +84,12 @@ const defaultBody =
         return;
       }
       if (!subject) {
+        statusEl.textContent = "isi subject dulu";
         subjectEl.focus();
         return;
       }
       if (!message) {
+        statusEl.textContent = "isi pesan dulu";
         bodyEl.focus();
         return;
       }
