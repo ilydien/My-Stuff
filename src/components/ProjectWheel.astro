@@ -175,7 +175,6 @@ import { projects } from "../data/site";
     };
 
     const goTo = (index: number) => {
-      stopIntro();
       let d = ((index - active + n / 2 + n) % n) - n / 2;
       if (d === -n / 2) d = n / 2;
       target += d;
@@ -221,37 +220,6 @@ import { projects } from "../data/site";
       { passive: false }
     );
 
-    // --- intro: roda bergulir satu per satu ke proyek 01 (tanpa fade/slide) ---
-    let introTimers: number[] = [];
-
-    const stopIntro = () => {
-      introTimers.forEach((t) => clearTimeout(t));
-      introTimers = [];
-    };
-
-    const playIntro = () => {
-      const step = (next: number) => {
-        target += 1;
-        active = next;
-        setUI(next);
-        kick();
-        if (target < 0) {
-          introTimers.push(window.setTimeout(() => step((next + 1) % n), 260));
-        }
-      };
-      introTimers.push(window.setTimeout(() => step((active + 1) % n), 300));
-
-      // jaring aman
-      introTimers.push(
-        window.setTimeout(() => {
-          target = 0;
-          pos = 0;
-          render();
-          setMoving(false);
-        }, 3000)
-      );
-    };
-
     let resizeTimer = 0;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
@@ -261,18 +229,9 @@ import { projects } from "../data/site";
       }, 100);
     });
 
-    // Mulai tiga slot di belakang, lalu bergulir ke proyek 01 (tanpa fade).
-    if (!reduced) {
-      target = -3;
-      pos = -3;
-      active = ((target % n) + n) % n;
-    }
-
+    // Tanpa animasi masuk: halaman langsung menampilkan proyek 01.
     render();
     setMoving(false);
-    if (!reduced) {
-      setUI(active);
-      window.setTimeout(() => playIntro(), 20);
-    }
+    setUI(0);
   }
 </script>

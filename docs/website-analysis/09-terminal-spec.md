@@ -113,7 +113,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Blur | kedalaman statis pada isi `.term`: 0 · 0,30 · 1,20 px, ditambah **motion blur 0,6 px** selama kartu bergerak (transisi `filter` 90 ms) |
 | z-index | `100 − 10·\|f\|` |
 | Animasi | CSS transition `transform 360 ms` dengan `--wheel-ease: linear(0, 0.24 14%, 0.55 28%, 0.74 42%, 0.88 56%, 0.95 69%, 0.98 83%, 1)` — bentuk kurva pegas referensi (`ω = 2π/0,34 ≈ 18,5 rad/s`), dipadatkan ke 360 ms |
-| Intro (gulir) | roda mulai tiga slot di belakang (counter `03 / 05`) lalu bergulir satu langkah per 260 ms — 03 → 04 → 05 → 01 — berhenti di proyek 01. Tanpa fade/slide-up; panel detail langsung tampil. Dibatalkan saat interaksi; `prefers-reduced-motion` dilewati; jaring aman 3 s |
+| Intro | **Tidak ada animasi masuk** — halaman langsung menampilkan proyek 01 di posisi final (tanpa fade, slide, ketik, maupun gulir) |
 | Inisialisasi | `no-anim` dipasang di **stage** dan berlaku ke kartu (`.wheel-stage.no-anim .wheel-card`), dilepas 20 ms setelah layout pertama — tanpa animasi "meledak dari tengah" saat halaman dibuka |
 | Loop kontinu | 5 slot pada satu loop: `0` depan · `1` kanan-1 · `2` kanan-2 · `3` kiri-2 · `4` kiri-1. Segmen `2→3` ("belakang"): kartu turun ke bawah stage (`y + 540·sin(πt)`) sambil memudar (`opacity = max(0, 1 − 5·sin(πt))`) lalu naik ke sisi lain — infinite tanpa memindahkan kartu |
 | Langkah scroll | ambang 24 px, jeda 90 ms; tiap langkah `target ± 1` — akumulasi cepat membuat roda terus berputar tanpa henti |
