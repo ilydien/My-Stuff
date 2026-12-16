@@ -61,7 +61,7 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 
 ## 4. Motion
 
-| Animasi | Nilai |
+| Animasi | **rAF loop kontinu**: posisi `pos` (float) mendekat ke `target` dengan smoothing eksponensial (`1 − e^(−dt/0,11)`), tiap kartu dirender dari `u = (i − pos) mod 5` → transform, z-index, opacity, dimmer, blur. Tidak ada CSS transition pada transform dan tidak ada lompatan/teleport. `prefers-reduced-motion` → langsung `pos = target` |
 |---|---|
 | fade-in | 0,4 s ease-out, `translateY(8px)`, delay 0 & 0,12 s |
 | eq-1/2/3 | 1,1 / 1,35 / 0,95 s infinite, scaleY |
@@ -113,13 +113,14 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Blur | kedalaman statis pada isi `.term`: 0 · 0,30 · 1,20 px, ditambah **motion blur 0,6 px** selama kartu bergerak (transisi `filter` 90 ms) |
 | z-index | `100 − 10·\|f\|` |
 | Animasi | CSS transition `transform 360 ms` dengan `--wheel-ease: linear(0, 0.24 14%, 0.55 28%, 0.74 42%, 0.88 56%, 0.95 69%, 0.98 83%, 1)` — bentuk kurva pegas referensi (`ω = 2π/0,34 ≈ 18,5 rad/s`), dipadatkan ke 360 ms |
+| Intro (gulir) | roda mulai tiga slot di belakang (counter `03 / 05`) lalu bergulir satu langkah per 260 ms — 03 → 04 → 05 → 01 — berhenti di proyek 01. Tanpa fade/slide-up; panel detail langsung tampil. Dibatalkan saat interaksi; `prefers-reduced-motion` dilewati; jaring aman 3 s |
 | Inisialisasi | `no-anim` dipasang di **stage** dan berlaku ke kartu (`.wheel-stage.no-anim .wheel-card`), dilepas 20 ms setelah layout pertama — tanpa animasi "meledak dari tengah" saat halaman dibuka |
-| Wrap | tiga fase: **tenggelam** (170 ms) → pindah saat di luar pandangan → **naik** (170 ms). Kartu yang masih tenggelam tidak boleh dipotong langkah berikutnya; setelah mulai naik ia boleh diarahkan ke slot barunya |
-| Wrap (detail) | dua fase 170 ms: kartu **tenggelam ke bawah stage** melewati tepi lamanya, dipindah saat seluruh badannya sudah di bawah stage (y +420 px, tidak terlihat), lalu naik ke posisi barunya. Tanpa fade, tanpa melintas layar |
-| Langkah jauh | klik berjarak > 1 dipecah per langkah (110 ms, tampak satu sapuan) agar tiap kartu melewati busur tengah, bukan interpolasi lurus antar slot. Judul/deskripsi panel **langsung** berganti ke proyek yang diklik, sekali per klik |
+| Loop kontinu | 5 slot pada satu loop: `0` depan · `1` kanan-1 · `2` kanan-2 · `3` kiri-2 · `4` kiri-1. Segmen `2→3` ("belakang"): kartu turun ke bawah stage (`y + 540·sin(πt)`) sambil memudar (`opacity = max(0, 1 − 5·sin(πt))`) lalu naik ke sisi lain — infinite tanpa memindahkan kartu |
+| Langkah scroll | ambang 24 px, jeda 90 ms; tiap langkah `target ± 1` — akumulasi cepat membuat roda terus berputar tanpa henti |
+| Langkah jauh | klik/kartu berjarak > 1 memakai `d` terpendek (−2..+2): `target += d` dan panel langsung berganti ke proyek yang diklik; loop meng-ease posisi ke target |
 | Feather | hanya overlay bawah 10%; tepi kiri/kanan mengandalkan clipping viewport (sama seperti referensi) |
 | Halo | `box-shadow: 0 0 40px 22px var(--bg)` pada kartu aktif, **hanya saat kartu diam** (`:not(.is-moving)`) agar tidak ikut melompat saat animasi |
-| Navigasi | klik kartu, `←` `→`, dan **scroll roda mouse/trackpad** (akumulasi delta ≥36 px, satu langkah per 260 ms; halaman tidak ikut ter-scroll saat kursor di atas wheel); counter `01 / 05` di kanan atas |
+| Navigasi | klik kartu, `←` `→`, scroll roda mouse/trackpad (tanpa batas, dua arah); counter `01 / 05` di kanan atas |
 | Detail | di bawah wheel: judul, stack, kotak deskripsi + metrik |
 | Jumlah kartu | 5 proyek (1 tengah + 2 kiri + 2 kanan, kartu terluar terpotong tepi viewport) |
 | Mode tampilan | toggle wheel/grid di kanan atas, tersimpan di `localStorage` (`work-view`) |

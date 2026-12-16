@@ -1,16 +1,25 @@
 {
   "source": "github",
   "login": "ilydien",
-  "updatedAt": "2026-12-13T09:25:53.410Z",
+  "updatedAt": "2026-12-16T04:16:08.834Z",
   "items": [
+    {
+      "repo": "ilydien/neovim",
+      "url": "https://github.com/ilydien/neovim",
+      "branch": "main",
+      "pushedAt": "2026-12-14T10:20:48Z",
+      "language": "Lua",
+      "message": "fix(title): fix lag on title while in animation",
+      "sha": "bbd6401"
+    },
     {
       "repo": "ilydien/My-Stuff",
       "url": "https://github.com/ilydien/My-Stuff",
       "branch": "master",
-      "pushedAt": "2026-12-13T09:06:01Z",
+      "pushedAt": "2026-12-13T09:49:28Z",
       "language": "Astro",
-      "message": "perf(work): percepat animasi wheel dan panel langsung ke proyek terpilih",
-      "sha": "37ac68e"
+      "message": "style(work): kartu wheel dibuat horizontal tanpa kemiringan",
+      "sha": "d69ba33"
     },
     {
       "repo": "ilydien/runeterrag",
@@ -20,15 +29,6 @@
       "language": "Jupyter Notebook",
       "message": "Merge pull request #6 from ilydien/feat/v05-ragas-v2",
       "sha": "d616fc9"
-    },
-    {
-      "repo": "ilydien/neovim",
-      "url": "https://github.com/ilydien/neovim",
-      "branch": "main",
-      "pushedAt": "2026-12-09T05:54:28Z",
-      "language": "Lua",
-      "message": "feat: change baground lualine to transparent",
-      "sha": "976c736"
     },
     {
       "repo": "ilydien/fastfetch",

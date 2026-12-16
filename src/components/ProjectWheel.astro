@@ -63,180 +63,109 @@ import { projects } from "../data/site";
     const n = cards.length;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let active = 0; // indeks untuk counter/aria
-    let target = 0; // posisi kontinu (tanpa batas) → wheel berputar terus
+    let active = 0; // indeks target (counter, aria, panel)
+    let target = 0; // posisi target kontinu (tanpa batas)
+    let pos = 0; // posisi animasi kontinu (mendekat ke target)
+    let raf = 0;
+    let lastT = 0;
     let stageW = stage.clientWidth;
 
-    // Geometri mengikuti referensi (heyamit.dev/projects) yang diukur pada 1440px:
-    // skala 1 / 0.64 / 0.56, rotasi 0 / 9 / 17 deg, x 0 / 335 / 637, y 0 / 38 / 84.
-    const compute = (f: number, unit: number) => {
-      const ad = Math.abs(f);
-      const s = Math.sign(f);
-      const x = s * (340.5 * ad - 5.5 * ad * ad * ad) * unit;
-      const y = (37 * ad + 9 * ad * ad) * unit;
-      const scale = 1.12 - 0.685 * ad + 0.205 * ad * ad;
-      const dim = Math.min(0.52, 0.24 * ad);
-      return {
-        transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(
-          2
-        )}px, 0) scale(${scale.toFixed(4)})`,
-        z: String(100 - Math.round(ad * 10)),
-        dim: dim.toFixed(2),
-        blur: `${(0.35 * ad * ad).toFixed(2)}px`,
-      };
-    };
+    // Posisi slot pada loop (u = 0 depan, 1 kanan-1, 2 kanan-2, 3 kiri-2, 4 kiri-1).
+    const SLOTS = [
+      { x: 0, y: 0, s: 1.12 },
+      { x: 335, y: 46, s: 0.64 },
+      { x: 637, y: 110, s: 0.56 },
+      { x: -637, y: 110, s: 0.56 },
+      { x: -335, y: 46, s: 0.64 },
+    ];
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const lerpSlot = (a: (typeof SLOTS)[number], b: (typeof SLOTS)[number], t: number) => ({
+      x: lerp(a.x, b.x, t),
+      y: lerp(a.y, b.y, t),
+      s: lerp(a.s, b.s, t),
+      op: 1,
+    });
 
-    // Titik "di luar pandangan": kartu tenggelam di bawah stage, jadi perpindahan
-    // sisi tidak terlihat (meniru roda yang berputar ke belakang).
-    const wrapPoint = (side: number, unit: number) => {
-      const x = side * (340.5 * 3 - 5.5 * 27) * unit;
-      return {
-        transform: `translate3d(${x.toFixed(2)}px, 420px, 0) scale(0.56)`,
-        z: "70",
-        dim: "0.52",
-        blur: "1.40px",
-      };
-    };
-
-    const prevF: number[] = [];
-    let lastTarget = target;
-    const wrapTimers = new Map<number, number[]>();
-    const wrapPhase = new Map<number, number>(); // 1 = tenggelam, 2 = pindah, 3 = naik
-    const pendingT = new Map<number, ReturnType<typeof compute>>();
-
-    const clearWrap = (i: number) => {
-      const list = wrapTimers.get(i);
-      if (list) {
-        list.forEach((t) => clearTimeout(t));
-        wrapTimers.delete(i);
+    // Loop kontinu: tidak pernah ada kartu yang dilompatkan. Segmen 2..3 adalah
+    // "belakang" — kartu turun ke bawah stage sambil memudar lalu naik di sisi lain.
+    const geom = (u: number) => {
+      if (u < 1) return lerpSlot(SLOTS[0], SLOTS[1], u);
+      if (u < 2) return lerpSlot(SLOTS[1], SLOTS[2], u - 1);
+      if (u < 3) {
+        const t = u - 2; // 0 = kanan-terluar, 1 = kiri-terluar
+        const dip = Math.sin(Math.PI * t);
+        return {
+          x: 637 - 1274 * t,
+          y: 110 + 540 * dip,
+          s: 0.56 * (1 - 0.45 * dip),
+          op: Math.max(0, 1 - dip * 5),
+        };
       }
-      wrapPhase.delete(i);
-      pendingT.delete(i);
+      if (u < 4) return lerpSlot(SLOTS[3], SLOTS[4], u - 3);
+      return lerpSlot(SLOTS[4], SLOTS[0], u - 4);
     };
 
-    // Overlay gelap tidak menutup border, jadi border ikut diredupkan manual.
-    const applyDepth = (card: HTMLButtonElement, dim: string) => {
+    const applyDepth = (card: HTMLButtonElement, dim: number) => {
       const dimmer = card.querySelector<HTMLElement>(".wheel-dimmer");
-      if (dimmer) dimmer.style.opacity = dim;
+      if (dimmer) dimmer.style.opacity = dim.toFixed(3);
       if (card.getAttribute("aria-selected") === "true") {
         card.style.borderColor = "";
       } else {
-        const alpha = 0.25 * (1 - (parseFloat(dim) / 0.52) * 0.9);
+        const alpha = 0.25 * (1 - (dim / 0.52) * 0.9);
         card.style.borderColor = `rgba(212, 190, 152, ${alpha.toFixed(3)})`;
       }
     };
 
-    const layout = () => {
-      // komposisi memakai ukuran absolut (seperti referensi), hanya menyusut di layar sempit
+    const render = () => {
       const unit = Math.min(1, stageW / 1440);
-      const d = target - lastTarget;
-      lastTarget = target;
-
       for (let i = 0; i < n; i++) {
         const card = cards[i];
-        let f = i - target;
-        f = ((f % n) + n) % n;
-        if (f > n / 2) f -= n;
+        const u = (((i - pos) % n) + n) % n;
+        const g = geom(u);
+        const d = Math.min(u, n - u);
+        const dim = Math.min(0.52, 0.24 * d);
+        const blur = 0.35 * d * d;
 
-        const t = compute(f, unit);
-        const pf = prevF[i];
-        prevF[i] = f;
-
-        // Periode pemilihan: seberapa jauh kartu bergeser (tanpa pembungkusan).
-        // Kalau melewati slot terluar, kartu tenggelam di satu tepi lalu naik di tepi lain.
-        const raw = pf === undefined ? 0 : pf - d;
-        const jump = pf !== undefined && d !== 0 && (raw < -n / 2 || raw > n / 2);
-
-        // fase tenggelam: jangan dipotong (nanti muncul diagonal ke tengah layar).
-        // Kalau sudah pindah/naik, kartu boleh langsung diarahkan ke slot barunya.
-        if (wrapPhase.get(i) === 1) {
-          pendingT.set(i, t);
-          continue;
-        }
-        if (wrapPhase.get(i)) {
-          clearWrap(i);
-          wrapPhase.delete(i);
-        }
-
-        if (jump) {
-          clearWrap(i);
-          const out = wrapPoint(Math.sign(pf), unit); // keluar: tenggelam di sisi lama
-          const away = wrapPoint(Math.sign(f), unit); // masuk: dari bawah sisi baru
-
-          card.classList.add("is-wrap");
-          card.classList.remove("no-anim");
-          wrapPhase.set(i, 1);
-          card.style.visibility = "visible";
-          card.style.opacity = "1";
-          card.style.transform = out.transform;
-          card.style.zIndex = out.z;
-          card.style.setProperty("--blur", out.blur);
-          applyDepth(card, out.dim);
-
-          const timers: number[] = [];
-          timers.push(
-            window.setTimeout(() => {
-              // sudah di luar pandangan: pindah sisi tanpa terlihat
-              wrapPhase.set(i, 2);
-              card.classList.add("no-anim");
-              card.style.transform = away.transform;
-              card.style.zIndex = away.z;
-              card.style.setProperty("--blur", away.blur);
-              applyDepth(card, away.dim);
-              void card.offsetWidth;
-              timers.push(
-                window.setTimeout(() => {
-                  const dest = pendingT.get(i) ?? t;
-                  pendingT.delete(i);
-                  wrapPhase.set(i, 3);
-                  card.classList.remove("no-anim");
-                  card.style.transform = dest.transform;
-                  card.style.zIndex = dest.z;
-                  card.style.setProperty("--blur", dest.blur);
-                  applyDepth(card, dest.dim);
-                  timers.push(
-                    window.setTimeout(() => {
-                      card.classList.remove("is-wrap");
-                      wrapPhase.delete(i);
-                      wrapTimers.delete(i);
-                    }, 210)
-                  );
-                }, 30)
-              );
-            }, 170)
-          );
-          wrapTimers.set(i, timers);
-          continue;
-        }
-
-        clearWrap(i);
-        card.classList.remove("is-wrap");
-        const moved = card.style.transform !== t.transform;
-        card.style.visibility = "visible";
-        card.style.opacity = "1";
-        card.style.transform = t.transform;
-        card.style.zIndex = t.z;
-        card.style.setProperty("--blur", t.blur);
-        applyDepth(card, t.dim);
-        if (moved) card.classList.add("is-moving");
+        card.style.transform = `translate3d(${(g.x * unit).toFixed(2)}px, ${(
+          g.y * unit
+        ).toFixed(2)}px, 0) scale(${g.s.toFixed(4)})`;
+        card.style.zIndex = String(100 - Math.round(d * 10));
+        card.style.opacity = g.op.toFixed(3);
+        card.style.pointerEvents = g.op < 0.05 ? "none" : "";
+        card.style.setProperty("--blur", `${blur.toFixed(2)}px`);
+        applyDepth(card, dim);
       }
     };
 
-    cards.forEach((card) => {
-      card.addEventListener("transitionend", (e) => {
-        if (e.propertyName === "transform") card.classList.remove("is-moving");
-      });
-    });
-
-    let blurTimer = 0;
-    const clearBlurSoon = () => {
-      clearTimeout(blurTimer);
-      blurTimer = window.setTimeout(() => {
-        cards.forEach((c) => c.classList.remove("is-moving"));
-      }, 420);
+    const setMoving = (on: boolean) => {
+      cards.forEach((c) => c.classList.toggle("is-moving", on));
     };
 
-    // Panel detail, counter, dan status terpilih hanya diperbarui sekali per klik.
+    const animate = (now: number) => {
+      raf = 0;
+      const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
+      lastT = now;
+      const diff = target - pos;
+
+      if (reduced || Math.abs(diff) < 0.001) {
+        pos = target;
+        lastT = 0;
+        render();
+        setMoving(false);
+        return;
+      }
+
+      // smoothing eksponensial: kecepatan kontinu, tanpa hentakan
+      pos += diff * (1 - Math.exp(-dt / 0.11));
+      render();
+      raf = requestAnimationFrame(animate);
+    };
+
+    const kick = () => {
+      setMoving(true);
+      if (!raf) raf = requestAnimationFrame(animate);
+    };
+
     const setUI = (index: number) => {
       if (current) current.textContent = String(index + 1).padStart(2, "0");
       cards.forEach((c, i) => c.setAttribute("aria-selected", String(i === index)));
@@ -245,41 +174,14 @@ import { projects } from "../data/site";
       });
     };
 
-    const stepTo = (index: number, silent = false) => {
+    const goTo = (index: number) => {
+      stopIntro();
       let d = ((index - active + n / 2 + n) % n) - n / 2;
       if (d === -n / 2) d = n / 2;
       target += d;
       active = index;
-      if (!silent) setUI(index);
-      layout();
-      clearBlurSoon();
-    };
-
-    // Lompatan > 1 slot tetap dipecah per langkah (agar busurnya benar), tapi panel
-    // langsung menampilkan proyek yang diklik dan gerak dirapatkan jadi satu sapuan.
-    let stepping = false;
-    const goTo = (index: number) => {
-      let d = ((index - active + n / 2 + n) % n) - n / 2;
-      if (d === -n / 2) d = n / 2;
-
-      if (Math.abs(d) > 1) {
-        if (stepping) return;
-        stepping = true;
-        setUI(index); // judul + deskripsi langsung ke proyek yang diklik
-        const dir = Math.sign(d);
-        const steps = Math.abs(d);
-        let done = 0;
-        const tick = () => {
-          done += 1;
-          stepTo((active + dir + n) % n, done < steps);
-          if (done < steps) window.setTimeout(tick, 110);
-          else stepping = false;
-        };
-        tick();
-        return;
-      }
-
-      stepTo(index);
+      setUI(index);
+      kick();
     };
 
     cards.forEach((card, i) => card.addEventListener("click", () => goTo(i)));
@@ -295,8 +197,7 @@ import { projects } from "../data/site";
       }
     });
 
-    // Scroll (mouse wheel maupun trackpad) memutar wheel.
-    // deltaMode dinormalkan: roda mouse di Firefox mengirim satuan baris.
+    // Scroll roda mouse / trackpad: satu langkah per nothc, tanpa batas.
     let wheelAccum = 0;
     let lastWheelStep = 0;
     stage.addEventListener(
@@ -307,15 +208,11 @@ import { projects } from "../data/site";
         const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
         const delta = axis * unit;
         if (!delta) return;
-
-        // jangan biarkan halaman ikut ter-scroll saat kursor di atas wheel
         e.preventDefault();
         wheelAccum += delta;
-
         const now = performance.now();
-        if (now - lastWheelStep < 260) return;
-        if (Math.abs(wheelAccum) < 36) return;
-
+        if (now - lastWheelStep < 90) return;
+        if (Math.abs(wheelAccum) < 24) return;
         lastWheelStep = now;
         const dir = Math.sign(wheelAccum);
         wheelAccum = 0;
@@ -324,23 +221,58 @@ import { projects } from "../data/site";
       { passive: false }
     );
 
+    // --- intro: roda bergulir satu per satu ke proyek 01 (tanpa fade/slide) ---
+    let introTimers: number[] = [];
+
+    const stopIntro = () => {
+      introTimers.forEach((t) => clearTimeout(t));
+      introTimers = [];
+    };
+
+    const playIntro = () => {
+      const step = (next: number) => {
+        target += 1;
+        active = next;
+        setUI(next);
+        kick();
+        if (target < 0) {
+          introTimers.push(window.setTimeout(() => step((next + 1) % n), 260));
+        }
+      };
+      introTimers.push(window.setTimeout(() => step((active + 1) % n), 300));
+
+      // jaring aman
+      introTimers.push(
+        window.setTimeout(() => {
+          target = 0;
+          pos = 0;
+          render();
+          setMoving(false);
+        }, 3000)
+      );
+    };
+
     let resizeTimer = 0;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
         stageW = stage.clientWidth;
-        cards.forEach((c) => c.classList.add("no-anim"));
-        layout();
-        window.setTimeout(() => cards.forEach((c) => c.classList.remove("no-anim")), 20);
+        render();
       }, 100);
     });
 
-    layout();
-    // lepaskan kelas gerak setelah render awal supaya halo kartu aktif muncul
-    window.setTimeout(() => cards.forEach((c) => c.classList.remove("is-moving")), 60);
+    // Mulai tiga slot di belakang, lalu bergulir ke proyek 01 (tanpa fade).
     if (!reduced) {
-      // posisi awal sudah terpasang; baru aktifkan transisi
-      window.setTimeout(() => stage.classList.remove("no-anim"), 20);
+      target = -3;
+      pos = -3;
+      active = ((target % n) + n) % n;
+    }
+
+    render();
+    setMoving(false);
+    if (!reduced) {
+      setUI(active);
+      window.setTimeout(() => playIntro(), 20);
     }
   }
 </script>
