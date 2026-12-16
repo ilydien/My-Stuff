@@ -766,7 +766,7 @@ html.cmatrix-revealing [data-typewriter] {
   position: absolute;
   inset: -1px;
   z-index: 3;
-  border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
+  border: 2px solid color-mix(in srgb, var(--fg) 45%, transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 240ms ease;
