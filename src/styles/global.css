@@ -163,9 +163,7 @@ html.cmatrix-revealing .cmatrix-intro {
   position: relative;
   flex: 0 0 auto;
   height: 100%;
-  overflow: hidden;
   background: var(--bg);
-  will-change: transform;
 }
 .cm-col .cm-base,
 .cm-col .cm-trail {
