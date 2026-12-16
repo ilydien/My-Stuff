@@ -352,6 +352,60 @@ html.cmatrix-revealing [data-typewriter] {
   font-weight: 400;
   color: var(--term);
 }
+.term-feed {
+  display: flex;
+  flex-direction: column;
+  height: 217px;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font);
+}
+.term-lines {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  font-size: 9.5px;
+  line-height: 10.33px;
+}
+.feed-line {
+  display: block;
+  flex: 0 0 auto;
+  height: 10.33px;
+  line-height: 10.33px;
+  white-space: pre;
+  overflow: hidden;
+}
+.welcome-line {
+  color: var(--term);
+}
+.pacman {
+  color: var(--term);
+}
+/* mode animasi feed: log patah-patah ala terminal (tanpa tween) */
+.term-feed.is-feed {
+  position: relative;
+  display: block;
+}
+.term-feed.is-feed .term-lines {
+  position: absolute;
+  inset: 0;
+  justify-content: flex-end;
+}
+.term-feed .log-ok {
+  color: var(--term);
+}
+.term-feed .log-warn {
+  color: var(--yellow);
+}
+.term-feed .log-dim {
+  color: var(--dim);
+}
+.term-feed .log-msg {
+  color: var(--fg);
+}
 
 .hero-eyebrow {
   font-size: var(--fs-sm);

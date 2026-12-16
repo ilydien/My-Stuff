@@ -1,89 +1,203 @@
 ---
+import { site } from "../data/site";
+
 /**
- * ASCII art generatif — deterministik.
- * Huruf didefinisikan sebagai segmen garis, lalu di-sampling per sel dan
- * dipetakan ke ramp karakter (efek halftone seperti ASCII converter).
+ * Terminal feed: boot log streaming + ASCII welcome inline di log, loop.
  */
-type Pt = [number, number];
-type Seg = [Pt, Pt];
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-const D: Seg[] = [
-  [[0.06, 0.04], [0.06, 0.96]],
-  [[0.06, 0.04], [0.34, 0.04]],
-  [[0.34, 0.04], [0.48, 0.16]],
-  [[0.48, 0.16], [0.48, 0.84]],
-  [[0.48, 0.84], [0.34, 0.96]],
-  [[0.34, 0.96], [0.06, 0.96]],
+const ok = (msg: string) =>
+  `<span class="log-ok">[  OK  ]</span><span class="log-msg"> ${esc(msg)}</span>`;
+const warn = (msg: string) =>
+  `<span class="log-warn">[ WARN ]</span><span class="log-msg"> ${esc(msg)}</span>`;
+const kernel = (t: string, msg: string) =>
+  `<span class="log-dim">[${t.padStart(11)}] ${esc(msg)}</span>`;
+const starting = (msg: string) =>
+  `<span class="log-dim">Starting ${esc(msg)}...</span>`;
+
+const roleLower = site.role.toLowerCase();
+const services = site.chips
+  .slice(0, 4)
+  .map((c) => `${c.label.trim().replace(/\s+/g, "-")}.service`);
+
+const lines: string[] = [
+  kernel("0.000000", "portfolio: booting dien@portfolio"),
+  kernel("0.128375", "memory: 32GB available"),
+  ok("Mounted /home/dien"),
+  ok("Started Data Pipeline."),
+  ...services.map((s) => ok(`Started ${s}`)),
+  ok("Reached target Network."),
+  warn("coffee level low, throttling."),
+  ok(`Reached target ${roleLower}.`),
+  ok("Started Visualization Dashboard."),
+  starting("Portfolio Server"),
+  ok("Started Portfolio Server."),
+  ok(`Reached target ${site.availability}.`),
 ];
 
-const P: Seg[] = [
-  [[0.06, 0.04], [0.06, 0.96]],
-  [[0.06, 0.04], [0.46, 0.04]],
-  [[0.46, 0.04], [0.46, 0.44]],
-  [[0.06, 0.44], [0.46, 0.44]],
+const welcomeLines = [
+  "[  OK  ]        __",
+  " _      _____  / /________  ____ ___  ___",
+  "| | /| / / _ \\/ / ___/ __ \\/ __ `__ \\/ _ \\",
+  "| |/ |/ /  __/ / /__/ /_/ / / / / / /  __/",
+  "|__/|__/\\___/_/\\___/\\____/_/ /_/ /_/\\___/",
 ];
 
-const letters = [D, P];
-const cols = 68;
-const rows = 30;
-const gap = 0.16;
-
-const distToSeg = (x: number, y: number, s: Seg) => {
-  const [[x1, y1], [x2, y2]] = s;
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = dx * dx + dy * dy || 1;
-  let t = ((x - x1) * dx + (y - y1) * dy) / len;
-  t = Math.max(0, Math.min(1, t));
-  const px = x1 + t * dx;
-  const py = y1 + t * dy;
-  return Math.hypot(x - px, y - py);
-};
-
-const hash = (x: number, y: number) => {
-  const n = (x * 73856093) ^ (y * 19349663) ^ 0x9e3779b9;
-  return Math.abs(n % 1000) / 1000;
-};
-
-const ramp = " .·:-=+*#%@";
-const radius = 0.03;
-
-const lines: string[] = [];
-for (let cy = 0; cy < rows; cy++) {
-  let line = "";
-  for (let cx = 0; cx < cols; cx++) {
-    // koordinat kanvas: dua huruf + jarak
-    const u = (cx / cols) * (1 + gap + 1);
-    const v = cy / rows;
-
-    let d = Infinity;
-    let idx = -1;
-    letters.forEach((segs, i) => {
-      const ox = i * (1 + gap);
-      if (u < ox - 0.1 || u > ox + 1.1) return;
-      for (const s of segs) {
-        const dd = distToSeg(u - ox, v, s);
-        if (dd < d) {
-          d = dd;
-          idx = i;
-        }
-      }
-    });
-
-    if (idx >= 0 && d < radius) {
-      const t = 1 - d / radius;
-      const pos = 4 + Math.round(t * 6);
-      line += ramp[Math.min(pos, ramp.length - 1)];
-    } else if (idx >= 0 && d < radius * 2.4 && hash(cx, cy) > 0.55) {
-      line += "·";
-    } else {
-      line += " ";
-    }
-  }
-  lines.push(line.replace(/\s+$/, ""));
-}
-
-const art = lines.join("\n");
+const bootHtml = lines
+  .map((line) => `<span class="feed-line">${line}</span>`)
+  .join("");
+const welcomeHtml = welcomeLines
+  .map((line) => `<span class="feed-line welcome-line">${line}</span>`)
+  .join("");
 ---
 
-<pre class="ascii" aria-hidden="true">{art}</pre>
+<span class="term-feed" data-term-feed aria-hidden="true">
+  <span class="term-lines" data-term-lines set:html={bootHtml + welcomeHtml}></span>
+</span>
+
+<script>
+  const feed = document.querySelector<HTMLElement>("[data-term-feed]");
+  if (feed) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const linesEl = feed.querySelector<HTMLElement>("[data-term-lines]")!;
+    const staticLines = [...linesEl.children];
+
+    if (!reduce) {
+      const bootHtml = staticLines
+        .filter((el) => !el.classList.contains("welcome-line"))
+        .map((el) => el.innerHTML);
+      const welcomeLines = staticLines
+        .filter((el) => el.classList.contains("welcome-line"))
+        .map((el) => el.textContent || "");
+      const timeoutHtml =
+        '<span class="log-warn">[ WARN ]</span><span class="log-msg"> portfolio connection timeout.</span>';
+
+      let timers: number[] = [];
+      let running = false;
+      let started = false;
+      let pacActive = false;
+      const later = (fn: () => void, ms: number) => {
+        const id = window.setTimeout(() => {
+          timers = timers.filter((t) => t !== id);
+          fn();
+        }, ms);
+        timers.push(id);
+      };
+      const clearTimers = () => {
+        for (const id of timers) window.clearTimeout(id);
+        timers = [];
+      };
+      const trim = () => {
+        while (linesEl.childElementCount > 30) linesEl.firstElementChild?.remove();
+      };
+      const addLine = (html: string) => {
+        const line = document.createElement("span");
+        line.className = "feed-line";
+        line.innerHTML = html;
+        linesEl.appendChild(line);
+        trim();
+      };
+      const addWelcome = (text: string) => {
+        const line = document.createElement("span");
+        line.className = "feed-line welcome-line";
+        line.textContent = text;
+        linesEl.appendChild(line);
+        trim();
+      };
+
+      const showTimeout = () => {
+        if (!running) return;
+        addLine(timeoutHtml);
+        // animasi Pac-Man makan titik selama 7 detik (frame bergantian C / c)
+        const pac = document.createElement("span");
+        pac.className = "feed-line pacman-line";
+        linesEl.appendChild(pac);
+        trim();
+        let pos = 0;
+        let mouth = true;
+        const PAC_W = 30;
+        pacActive = true;
+        const pacTick = () => {
+          if (!running || !pacActive) return;
+          const rest = Math.max(0, PAC_W - pos - 1);
+          pac.innerHTML =
+            " ".repeat(pos) +
+            `<span class="pacman">${mouth ? "C" : "c"}</span>` +
+            `<span class="log-dim">${"·".repeat(rest)}</span>`;
+          mouth = !mouth;
+          pos = pos + 1 >= PAC_W ? 0 : pos + 1;
+          later(pacTick, 105);
+        };
+        later(pacTick, 90);
+        later(() => {
+          pacActive = false;
+          boot();
+        }, 7000);
+      };
+
+      const showWelcome = () => {
+        if (!running) return;
+        let j = 0;
+        const nextWelcome = () => {
+          if (!running) return;
+          if (j < welcomeLines.length) {
+            addWelcome(welcomeLines[j++]);
+            later(nextWelcome, 65);
+          } else {
+            later(showTimeout, 20000);
+          }
+        };
+        later(nextWelcome, 140);
+      };
+
+      const boot = () => {
+        if (!running) return;
+        let i = 0;
+        const next = () => {
+          if (!running) return;
+          if (i < bootHtml.length) {
+            addLine(bootHtml[i++]);
+            later(next, 120 + Math.random() * 55);
+          } else {
+            later(showWelcome, 5000);
+          }
+        };
+        next();
+      };
+
+      const startLoop = () => {
+        if (running) return;
+        running = true;
+        timers = [];
+        if (!started) {
+          started = true;
+          feed.classList.add("is-feed");
+          linesEl.textContent = "";
+        }
+        boot();
+      };
+
+      const stopLoop = () => {
+        running = false;
+        pacActive = false;
+        clearTimers();
+      };
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopLoop();
+        else startLoop();
+      });
+
+      const init = () => {
+        if (!document.hidden) startLoop();
+      };
+
+      if (document.documentElement.classList.contains("cmatrix-on")) {
+        window.addEventListener("cmatrix:revealed", init, { once: true });
+      } else {
+        init();
+      }
+    }
+  }
+</script>
