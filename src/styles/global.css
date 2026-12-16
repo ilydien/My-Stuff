@@ -973,6 +973,27 @@ button {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.mail-key[for] {
+  cursor: pointer;
+}
+.mail-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--fg);
+  outline: none;
+  caret-color: var(--term);
+}
+.mail-input::placeholder {
+  color: var(--dim);
+  opacity: 0.6;
+}
+.mail-input:focus {
+  color: var(--term);
+}
 .mail-body {
   padding: var(--s-5);
   color: var(--dim);
@@ -985,8 +1006,15 @@ button {
 }
 .mail-foot {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: var(--s-3);
   padding: 0 var(--s-5) var(--s-4);
+}
+.mail-status {
+  margin-right: auto;
+  font-size: var(--fs-xs);
+  color: var(--dim);
 }
 .send {
   font-size: var(--fs-xs);
@@ -995,6 +1023,10 @@ button {
 }
 .send:hover {
   color: var(--term);
+}
+.send:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 

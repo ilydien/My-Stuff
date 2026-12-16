@@ -32,7 +32,7 @@ src/
 │   ├── Heatmap.astro       ← 53×7 sel dari data placeholder
 │   ├── ProjectWheel.astro  ← coverflow /work (spring + busur + blur)
 │   ├── WheelCard.astro     ← mock terminal di kartu wheel
-│   ├── EmailForm.astro     ← form email palsu (mailto)
+│   ├── EmailForm.astro     ← form email editabel (FormSubmit + fallback mailto)
 │   └── SocialIcon.astro
 └── pages/
     ├── index.astro          ← hero, heatmap, experience, contribution, contact

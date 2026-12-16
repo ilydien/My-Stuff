@@ -56,7 +56,7 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | Log | dot 6 px hijau, judul fg, meta dim |
 | Row | chevron ›, judul, metrik kanan; hover seluruh baris jadi hijau |
 | Card | border 1 px, radius 4, padding 24 |
-| Email form | baris `to/from/subject` + body + `send →` |
+| Email form | baris `to/from/subject` (from & subject bisa diedit) + body contenteditable + `send`; kirim lewat FormSubmit AJAX ke email pemilik, fallback `mailto:` bila gagal |
 
 ## 4. Motion
 

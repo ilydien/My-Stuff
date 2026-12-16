@@ -1,30 +1,132 @@
 ---
 import { site } from "../data/site";
 
-const subject = encodeURIComponent("Halo Dien — dari portfolio");
-const body = encodeURIComponent(
-  "Halo Dien,\n\nSaya menemukan portfolio Anda dan ingin membahas:\n\n- Konteks:\n- Data yang tersedia:\n- Batas waktu:\n\nTerima kasih."
-);
-const href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+const defaultSubject = "what's this about?";
+const defaultBody =
+  "We found your profile and have an opportunity that matches your stack…";
 ---
 
-<div class="mail">
+<form
+  class="mail"
+  data-mail-form
+  data-email={site.email}
+  data-endpoint={`https://formsubmit.co/ajax/${site.email}`}
+>
   <div class="mail-row">
     <span class="mail-key">to:</span>
-    <a class="mail-val mail-val--link" href={`mailto:${site.email}`}>{site.email}</a>
+    <a class="mail-val mail-val--link" href={`mailto:${site.email}`}>
+      {site.email}
+    </a>
   </div>
   <div class="mail-row">
-    <span class="mail-key">from:</span>
-    <span class="mail-val">you@example.com</span>
+    <label class="mail-key" for="mail-from">from:</label>
+    <input
+      class="mail-input mail-val"
+      id="mail-from"
+      name="from"
+      type="email"
+      value="you@example.com"
+      autocomplete="email"
+      spellcheck="false"
+      required
+    />
   </div>
   <div class="mail-row">
-    <span class="mail-key">subject:</span>
-    <span class="mail-val">what's this about?</span>
+    <label class="mail-key" for="mail-subject">subject:</label>
+    <input
+      class="mail-input mail-val"
+      id="mail-subject"
+      name="subject"
+      type="text"
+      value={defaultSubject}
+      required
+    />
   </div>
-  <div class="mail-body" contenteditable="true" role="textbox" aria-label="Isi pesan">
-    We found your profile and have an opportunity that matches your stack…
+  <div
+    class="mail-body"
+    contenteditable="true"
+    role="textbox"
+    aria-label="Isi pesan"
+    data-mail-body
+  >
+    {defaultBody}
   </div>
   <div class="mail-foot">
-    <a class="send" href={href}>send</a>
+    <span class="mail-status" data-mail-status aria-live="polite"></span>
+    <button class="send" type="submit">send</button>
   </div>
-</div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-mail-form]");
+  if (form) {
+    const email = form.dataset.email || "";
+    const endpoint = form.dataset.endpoint || "";
+    const fromEl = form.querySelector<HTMLInputElement>("#mail-from")!;
+    const subjectEl = form.querySelector<HTMLInputElement>("#mail-subject")!;
+    const bodyEl = form.querySelector<HTMLElement>("[data-mail-body]")!;
+    const statusEl = form.querySelector<HTMLElement>("[data-mail-status]")!;
+    const btn = form.querySelector<HTMLButtonElement>(".send")!;
+
+    const openMailto = (from: string, subject: string, message: string) => {
+      const text = `${message}\n\n---\nfrom: ${from}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(
+        subject || "Halo Dien — dari portfolio"
+      )}&body=${encodeURIComponent(text)}`;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const from = fromEl.value.trim();
+      const subject = subjectEl.value.trim();
+      const message = bodyEl.innerText.trim();
+
+      if (!from || !fromEl.checkValidity()) {
+        fromEl.reportValidity();
+        return;
+      }
+      if (!subject) {
+        subjectEl.focus();
+        return;
+      }
+      if (!message) {
+        bodyEl.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      statusEl.textContent = "sending…";
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            from,
+            email: from,
+            _replyto: from,
+            subject,
+            _subject: `${subject} — ${from}`,
+            message,
+            _template: "table",
+            _captcha: "false",
+          }),
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && String(data.success) === "true") {
+          statusEl.textContent = "sent ✓";
+          btn.disabled = false;
+          return;
+        }
+        throw new Error(data?.message || "failed");
+      } catch {
+        statusEl.textContent = "failed — opening mail app…";
+        btn.disabled = false;
+        openMailto(from, subject, message);
+      }
+    });
+  }
+</script>
