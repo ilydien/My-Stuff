@@ -125,6 +125,25 @@ const fullTitle = `${title} — ${site.name}`;
           btn.textContent = open ? "⌄ more" : "⌃ less";
         });
       });
+
+      // Vim motions j / k: scroll halaman turun / naik.
+      document.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key !== "j" && e.key !== "k") return;
+        const el = e.target as HTMLElement | null;
+        if (
+          el &&
+          el.tagName &&
+          (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+        )
+          return;
+        if (document.querySelector(".modal:not([hidden])")) return;
+        e.preventDefault();
+        window.scrollBy({
+          top: e.key === "j" ? 90 : -90,
+          behavior: reduce ? "auto" : "smooth",
+        });
+      });
     </script>
   </body>
 </html>

@@ -185,15 +185,35 @@ import { projects } from "../data/site";
 
     cards.forEach((card, i) => card.addEventListener("click", () => goTo(i)));
 
+    const isTyping = (t: EventTarget | null) => {
+      const el = t as HTMLElement | null;
+      if (!el || !el.tagName) return false;
+      return (
+        el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)
+      );
+    };
+
     stage.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        goTo((active + 1) % n);
-      }
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        goTo((active - 1 + n) % n);
-      }
+      const k = e.key;
+      const next = k === "ArrowRight" || k === "l";
+      const prev = k === "ArrowLeft" || k === "h";
+      if (!next && !prev) return;
+      e.preventDefault();
+      // vim motion: tahan tombol tidak melesat
+      if (e.repeat && (k === "h" || k === "l")) return;
+      goTo(next ? (active + 1) % n : (active - 1 + n) % n);
+    });
+
+    // Vim motions h / l: pindah proyek tanpa perlu fokus ke stage.
+    document.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key !== "h" && e.key !== "l") return;
+      if (isTyping(e.target)) return;
+      if (!stage.offsetParent) return; // hanya saat wheel terlihat
+      if (document.querySelector(".modal:not([hidden])")) return;
+      e.preventDefault();
+      if (e.repeat) return;
+      goTo(e.key === "l" ? (active + 1) % n : (active - 1 + n) % n);
     });
 
     // Scroll roda mouse / trackpad: satu langkah per nothc, tanpa batas.
