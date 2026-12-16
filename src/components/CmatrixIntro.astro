@@ -61,7 +61,7 @@
           if (d.head - d.tail > rows) {
             d.head = -Math.random() * 6;
             d.speed = 10 + Math.random() * 22;
-            d.tail = 2 + Math.floor(Math.random() * 25); // 2..26 sel
+            d.tail = 4 + Math.floor(Math.random() * 23); // 4..26 sel
           }
         }
         for (let r = 0; r < rows; r++) trailBuf[r].fill(" ");
@@ -135,13 +135,14 @@
         );
         drops = [];
         for (let c = 0; c < cols; c++) {
-          const n = Math.random() < 0.35 ? 2 : 1;
+          // lebih banyak trail hijau: 2–3 aliran per glyph column
+          const n = 2 + (Math.random() < 0.45 ? 1 : 0);
           for (let k = 0; k < n; k++) {
             drops.push({
               c,
-              head: Math.random() * (rows + 20) - 8,
+              head: Math.random() * (rows + 28) - 10,
               speed: 10 + Math.random() * 22,
-              tail: 2 + Math.floor(Math.random() * 25),
+              tail: 4 + Math.floor(Math.random() * 23),
             });
           }
         }
@@ -373,7 +374,8 @@
         }
       };
 
-      let lastText = performance.now();
+      let lastRain = performance.now();
+      let lastDecode = lastRain;
       const tick = (now: number) => {
         if (finished) return;
         let p = 1;
@@ -395,11 +397,24 @@
           }
         }
 
-        if (now - lastText >= 48) {
-          const dt = Math.min(0.1, (now - lastText) / 1000);
-          lastText = now;
-          drawRain(dt);
-          if (revealing) applyDecode(p);
+        if (!revealing) {
+          if (now - lastRain >= 48) {
+            const dt = Math.min(0.1, (now - lastRain) / 1000);
+            lastRain = now;
+            drawRain(dt);
+          }
+        } else {
+          // khusus saat wipe: trail diperbarui lebih jarang (±120 ms),
+          // decode DOM tetap ±48 ms
+          if (now - lastRain >= 120) {
+            const dt = Math.min(0.25, (now - lastRain) / 1000);
+            lastRain = now;
+            drawRain(dt);
+          }
+          if (now - lastDecode >= 48) {
+            lastDecode = now;
+            applyDecode(p);
+          }
         }
 
         if (revealing && p >= 1) {
@@ -423,7 +438,8 @@
         if (revealing || finished) return;
         revealing = true;
         revealStart = performance.now();
-        lastText = revealStart;
+        lastRain = revealStart;
+        lastDecode = revealStart;
         html.classList.remove("cmatrix-on");
         html.classList.add("cmatrix-revealing");
         endTimer = window.setTimeout(finishReveal, REVEAL_MS + 300);
