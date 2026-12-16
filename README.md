@@ -29,6 +29,7 @@ src/
 ├── components/
 │   ├── Header.astro        ← 51 px fixed, brand + nav
 │   ├── AsciiArt.astro      ← ASCII generatif (deterministik)
+│   ├── CmatrixIntro.astro  ← intro hujan karakter DOM (baris) saat kunjungan pertama
 │   ├── Heatmap.astro       ← 53×7 sel dari data placeholder
 │   ├── ProjectWheel.astro  ← coverflow /work (spring + busur + blur)
 │   ├── WheelCard.astro     ← mock terminal di kartu wheel

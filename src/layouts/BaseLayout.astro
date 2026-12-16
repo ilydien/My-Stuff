@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import CmatrixIntro from "../components/CmatrixIntro.astro";
 import { site } from "../data/site";
 
 interface Props {
@@ -30,10 +31,21 @@ const fullTitle = `${title} — ${site.name}`;
     />
     <script is:inline>
       document.documentElement.classList.add("js");
+      (function () {
+        try {
+          var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var home = location.pathname === "/" || location.pathname === "/index.html";
+          if (home && !reduce && !sessionStorage.getItem("cmatrix-intro")) {
+            sessionStorage.setItem("cmatrix-intro", "1");
+            document.documentElement.classList.add("cmatrix-on");
+          }
+        } catch (e) {}
+      })();
     </script>
     <title>{fullTitle}</title>
   </head>
   <body>
+    <CmatrixIntro />
     <a class="skip-link" href="#main">Lompat ke konten</a>
     <Header path={path} />
     <main id="main">
@@ -41,60 +53,82 @@ const fullTitle = `${title} — ${site.name}`;
     </main>
 
     <script>
-      // typewriter: judul + deskripsi hero
+      // typewriter: judul + deskripsi hero (ditunda sampai intro CMatrix selesai di home)
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      document.querySelectorAll<HTMLElement>("[data-typewriter]").forEach((el) => {
-        const words = (el.dataset.words || el.textContent || "").split("|");
-        const speed = Number(el.dataset.speed || 14);
-        const eraseSpeed = Math.max(18, Math.round(speed * 0.8));
-        const hold = Number(el.dataset.hold || 0);
-        const loop = el.dataset.loop !== "false";
+      const setupTypewriters = (fromReveal: boolean) => {
+        document.querySelectorAll<HTMLElement>("[data-typewriter]").forEach((el) => {
+          const words = (el.dataset.words || el.textContent || "").split("|");
+          const speed = Number(el.dataset.speed || 14);
+          const eraseSpeed = Math.max(18, Math.round(speed * 0.8));
+          const hold = Number(el.dataset.hold || 0);
+          const loop = el.dataset.loop !== "false";
 
-        el.style.visibility = "visible";
+          el.style.visibility = "visible";
 
-        if (reduce) {
-          el.textContent = words[0];
-          return;
-        }
+          if (reduce) {
+            el.textContent = words[0];
+            return;
+          }
 
-        // kunci tinggi supaya konten di bawah tidak melompat saat mengetik
-        const height = el.offsetHeight;
-        if (height) el.style.minHeight = `${height}px`;
+          // kunci tinggi supaya konten di bawah tidak melompat saat mengetik
+          const height = el.offsetHeight;
+          if (height) el.style.minHeight = `${height}px`;
 
-        let wi = 0;
-        let i = 0;
-        let erasing = false;
+          let wi = 0;
+          let i = 0;
+          let erasing = false;
 
-        const tick = () => {
-          const word = words[wi];
-          if (!erasing) {
-            i++;
-            el.textContent = word.slice(0, i);
-            if (i < word.length) {
-              window.setTimeout(tick, speed);
-            } else if (loop || wi < words.length - 1) {
+          const tick = () => {
+            const word = words[wi];
+            if (!erasing) {
+              i++;
+              el.textContent = word.slice(0, i);
+              if (i < word.length) {
+                window.setTimeout(tick, speed);
+              } else if (loop || wi < words.length - 1) {
+                window.setTimeout(() => {
+                  erasing = true;
+                  tick();
+                }, hold);
+              }
+            } else {
+              i--;
+              el.textContent = word.slice(0, i);
+              if (i > 0) {
+                window.setTimeout(tick, eraseSpeed);
+              } else {
+                erasing = false;
+                wi = (wi + 1) % words.length;
+                window.setTimeout(tick, speed * 3);
+              }
+            }
+          };
+
+          if (fromReveal) {
+            el.textContent = words[0];
+            i = words[0].length;
+            if (loop || words.length > 1) {
               window.setTimeout(() => {
                 erasing = true;
                 tick();
               }, hold);
             }
-          } else {
-            i--;
-            el.textContent = word.slice(0, i);
-            if (i > 0) {
-              window.setTimeout(tick, eraseSpeed);
-            } else {
-              erasing = false;
-              wi = (wi + 1) % words.length;
-              window.setTimeout(tick, speed * 3);
-            }
+            return;
           }
-        };
 
-        el.textContent = "";
-        tick();
-      });
+          el.textContent = "";
+          tick();
+        });
+      };
+
+      if (document.documentElement.classList.contains("cmatrix-on")) {
+        window.addEventListener("cmatrix:revealed", () => setupTypewriters(true), {
+          once: true,
+        });
+      } else {
+        setupTypewriters(false);
+      }
 
       // filter tab proyek
       const tabRoot = document.querySelector<HTMLElement>("[data-tabs]");

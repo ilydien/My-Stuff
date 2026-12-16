@@ -67,6 +67,7 @@ Kontras: `#d4be98` / `#0d0e0f` ≈ 11:1; `#928374` ≈ 5,4:1.
 | typewriter judul | `dien` ⇄ `ilydien`, 90 ms/char, hapus 72 ms, tahan 2,6 s, loop — dipakai di judul hero dan brand header |
 | typewriter deskripsi | tagline, 12 ms/char, sekali (tidak loop) |
 | typewriter judul halaman | `project` / `diary` / `contact`: 65 ms/char, sekali (tidak loop) + kursor `.cursor` berkedip; reduced-motion → teks penuh langsung |
+| Intro CMatrix | hanya di homepage `/` saat pertama dibuka per sesi (`sessionStorage["cmatrix-intro"]`): hujan karakter hijau di **DOM** (bukan canvas) berupa kolom `.cm-col` (grup 2 glyph) dengan latar dense statis + 1–2 aliran per glyph (ekor acak 2–26 sel, kecepatan 10–32 sel/dtk); saat reveal tiap kolom **mundur ke bawah** (`translate3d`) dengan `at` acak 0–0,22 dan `dur` acak 0,35–0,78 → tepi wipe bergerigi/ekor panjang-pendek, total 1600 ms; DOM aset di belakangnya juga karakter acak hijau (`.cm-random`), mulai resolve `0,5×posisi + 0,22` selama jendela 0,28; prepare/apply scramble 60/450 ms saat hujan menutup layar; typewriter via `cmatrix:revealed`; tidak bisa di-skip; reduced-motion/JS mati/storage diblokir → lewati |
 | Hover | 150 ms; stamp 300 ms |
 | Scroll reveal | tidak ada |
 | Reduced motion | semua animasi dimatikan |
