@@ -129,9 +129,9 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Navigasi | klik kartu, `←` `→`, scroll roda mouse/trackpad (tanpa batas, dua arah); counter `01 / 05` di kanan atas |
 | Detail | di bawah wheel: judul, baris stack + ikon GitHub di sampingnya (link repo proyek bila `repo` diisi; fallback profil GitHub), kotak deskripsi + metrik |
 | Jumlah kartu | 8 proyek; 5 tampil sekaligus (1 tengah + 2 kiri + 2 kanan), kartu lain di luar slot tepi (fade keluar/masuk 0,5 slot, `opacity 0` & `pointer-events: none`) |
-| Mode tampilan | toggle wheel/grid di kanan atas, tersimpan di `localStorage` (`work-view`) |
+| Mode tampilan | toggle wheel/grid di kanan atas, tersimpan di `localStorage` (`work-view`); shortcut halaman project: `g` = grid, `f` = wheel/film (diabaikan saat mengetik atau dengan modifier) |
 | Mobile | < 860 px → grid satu kolom, toggle & counter disembunyikan |
-| Vim motions | `h` / `l` = proyek sebelumnya / berikutnya; **ditahan = bergulir terus** (langkah pertama langsung, lalu tiap 260 ms setelah jeda 250 ms, berhenti saat keyup/blur/tab tersembunyi); `←` / `→` tetap jalan; `j` / `k` = scroll halaman turun / naik 90 px (halus; `instant` saat reduced-motion). Diabaikan saat fokus di input/textarea/contenteditable |
+| Vim motions | `h` / `l` = proyek sebelumnya / berikutnya; **ditahan = bergulir terus** (langkah pertama langsung, lalu tiap 260 ms setelah jeda 250 ms, berhenti saat keyup/blur/tab tersembunyi); `←` / `→` tetap jalan; `j` / `k` = scroll halaman turun / naik 90 px (halus; `instant` saat reduced-motion); `gg` (dua kali `g` dalam 300 ms) = smooth scroll ke paling atas, `Shift+G` = smooth scroll ke paling bawah (`instant` saat reduced-motion), global; di `/work` single `g` ditunda 350 ms agar `gg` tidak ikut mengganti mode ke grid. Diabaikan saat fokus di input/textarea/contenteditable |
 
 ### Catatan penyelarasan dengan referensi
 
@@ -170,7 +170,7 @@ Perbedaan penting dari versi sebelumnya:
 
 - Page head bergaya diary: `$ ls projects/` + judul `project` (tanpa deskripsi).
 - Toggle wheel/grid dan counter `01 / 05` diletakkan sejajar judul di sisi kanan.
-- Tombol ganti tampilan: ikon grid (mode wheel) / ikon wheel (mode grid), persist di `localStorage`.
+- Tombol ganti tampilan: ikon grid (mode wheel) / ikon wheel (mode grid), persist di `localStorage`; shortcut `g` → grid, `f` → wheel/film.
 - Mode grid: 2 kolom (desktop), kartu berisi slot media kosong 220px (calon gambar proyek, tanpa judul singkat), judul lengkap, deskripsi, stack, metrik; `.work-view` mode grid memakai `padding: 48px clamp(32px, 6vw, 88px) 64px` sehingga jarak judul→kartu ±80px dan padding kiri/kanan simetris.
 
 ### Dev server

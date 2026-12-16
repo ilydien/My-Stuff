@@ -78,10 +78,7 @@ const total = String(projects.length).padStart(2, "0");
       toggle.setAttribute("aria-label", grid ? "Tampilkan mode wheel" : "Tampilkan mode grid");
     };
 
-    sync();
-
-    toggle.addEventListener("click", () => {
-      const next = view.dataset.workView === "grid" ? "wheel" : "grid";
+    const setView = (next: "wheel" | "grid") => {
       view.dataset.workView = next;
       try {
         localStorage.setItem(KEY, next);
@@ -89,6 +86,46 @@ const total = String(projects.length).padStart(2, "0");
         /* abaikan */
       }
       sync();
+    };
+
+    sync();
+
+    toggle.addEventListener("click", () => {
+      setView(view.dataset.workView === "grid" ? "wheel" : "grid");
+    });
+
+    // Shortcut di halaman project: g = grid, f = film/wheel (Shift+G milik scroll bawah).
+    // Single g ditunda sebentar agar gg (scroll ke atas) tidak ikut mengubah mode.
+    let gTimer: number | null = null;
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat) return;
+      const key = e.key.toLowerCase();
+      if (key !== "g" && key !== "f") return;
+      const el = e.target as HTMLElement | null;
+      if (
+        el &&
+        el.tagName &&
+        (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+      )
+        return;
+      e.preventDefault();
+      if (key === "g") {
+        if (gTimer !== null) {
+          window.clearTimeout(gTimer);
+          gTimer = null;
+          return;
+        }
+        gTimer = window.setTimeout(() => {
+          gTimer = null;
+          setView("grid");
+        }, 350);
+        return;
+      }
+      if (gTimer !== null) {
+        window.clearTimeout(gTimer);
+        gTimer = null;
+      }
+      setView("wheel");
     });
   }
 </script>

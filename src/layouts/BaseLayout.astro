@@ -214,6 +214,51 @@ const fullTitle = `${title} / ${site.name}`;
           behavior: reduce ? "instant" : "smooth",
         });
       });
+
+      // gg = scroll ke paling atas, Shift+G = scroll ke paling bawah (halus).
+      const scrollToEdge = (top: number) => {
+        if (!reduce) {
+          window.scrollTo({ top, behavior: "smooth" });
+          return;
+        }
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        void root.offsetHeight;
+        window.scrollTo(0, top);
+        window.requestAnimationFrame(() => {
+          root.style.scrollBehavior = prev;
+        });
+      };
+      let lastG = -Infinity;
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+        const el = e.target as HTMLElement | null;
+        if (
+          el &&
+          el.tagName &&
+          (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+        )
+          return;
+        if (e.key === "G") {
+          e.preventDefault();
+          lastG = -Infinity;
+          scrollToEdge(document.documentElement.scrollHeight);
+          return;
+        }
+        if (e.shiftKey || e.key.toLowerCase() !== "g") {
+          lastG = -Infinity;
+          return;
+        }
+        const now = performance.now();
+        if (now - lastG < 300) {
+          e.preventDefault();
+          lastG = -Infinity;
+          scrollToEdge(0);
+        } else {
+          lastG = now;
+        }
+      });
     </script>
   </body>
 </html>
