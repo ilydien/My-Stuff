@@ -1,6 +1,11 @@
 ---
 import WheelCard from "./WheelCard.astro";
-import { projects } from "../data/site";
+import SocialIcon from "./SocialIcon.astro";
+import { projects, site } from "../data/site";
+
+const fallbackRepo =
+  site.socials.find((s) => s.icon === "github")?.href ??
+  "https://github.com/ilydien";
 ---
 
 <div class="wheel-wrap" data-wheel>
@@ -35,7 +40,18 @@ import { projects } from "../data/site";
       projects.map((p, i) => (
         <article class="wheel-detail" data-panel hidden={i !== 0}>
           <h2 class="wheel-title">{p.title}</h2>
-          <p class="wheel-stack">{p.stack.join(" · ").toLowerCase()}</p>
+          <div class="wheel-meta">
+            <p class="wheel-stack">{p.stack.join(" · ").toLowerCase()}</p>
+            <a
+              class="wheel-repo"
+              href={p.repo ?? fallbackRepo}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={`GitHub — ${p.title}`}
+            >
+              <SocialIcon name="github" />
+            </a>
+          </div>
 
           <div class="wheel-box">
             <p class="wheel-desc">{p.summary}</p>

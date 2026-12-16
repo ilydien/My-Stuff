@@ -161,6 +161,16 @@ button {
 .brand:hover {
   opacity: 0.8;
 }
+.brand-word {
+  display: inline-flex;
+  align-items: center;
+}
+.brand .cursor {
+  width: 7px;
+  height: 12px;
+  margin-left: 2px;
+  vertical-align: 0;
+}
 .header-nav {
   display: flex;
   align-items: center;
@@ -603,9 +613,6 @@ button {
 .wheel-stage:not(.is-ready) .wheel-card {
   transition: none;
 }
-.wheel-card[aria-selected="true"] {
-  border-color: color-mix(in srgb, var(--fg) 45%, transparent);
-}
 /* halo di pseudo-element sendiri: hanya opacity yang bertransisi (compositor),
    teks kartu tidak di-raster ulang saat halo muncul/hilang */
 .wheel-card::before {
@@ -621,6 +628,21 @@ button {
 }
 /* kartu terpilih: halo fade-in bersamaan dengan zoom (kurva & durasi sama) */
 .wheel-card[aria-selected="true"]::before {
+  opacity: 1;
+  transition: opacity 380ms var(--wheel-ease);
+}
+/* outline kartu tengah: lapisan terpisah, fade opacity seirama zoom */
+.wheel-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.wheel-card[aria-selected="true"]::after {
   opacity: 1;
   transition: opacity 380ms var(--wheel-ease);
 }
@@ -644,29 +666,6 @@ button {
   color: var(--dim);
   opacity: 0.6;
 }
-.term-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-bottom: var(--line);
-  background: var(--card);
-}
-.term-bar span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2a2d2f;
-}
-.term-bar span:nth-child(1) { background: var(--red); }
-.term-bar span:nth-child(2) { background: var(--yellow); }
-.term-bar span:nth-child(3) { background: var(--term); }
-.term-bar em {
-  margin-left: 8px;
-  font-style: normal;
-  font-size: var(--fs-xs);
-  color: var(--dim);
-}
 .term-body {
   flex: 1;
   display: flex;
@@ -689,11 +688,18 @@ button {
 }
 .term-metric {
   margin-top: auto;
-  font-size: 44px;
+  font-size: 28px;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--fg);
+}
+/* judul besar di kartu: memudar saat kartu jadi kartu tengah */
+.wheel-card .term-metric {
+  transition: opacity 380ms var(--wheel-ease);
+}
+.wheel-card[aria-selected="true"] .term-metric {
+  opacity: 0;
 }
 
 /* ============================================================
@@ -774,10 +780,26 @@ button {
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.wheel-stack {
+.wheel-meta {
   margin-top: var(--s-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.wheel-stack {
   font-size: var(--fs-xs);
   color: var(--dim);
+}
+.wheel-repo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--dim);
+  transition: color var(--t-fast) var(--ease);
+}
+.wheel-repo:hover,
+.wheel-repo:focus-visible {
+  color: var(--fg);
 }
 .wheel-box {
   max-width: none;
@@ -837,7 +859,7 @@ button {
   overflow: hidden;
 }
 .work-tile-media .term-metric {
-  font-size: 30px;
+  font-size: 24px;
 }
 .work-tile-body {
   padding: var(--s-4) var(--s-5) var(--s-5);
@@ -1051,7 +1073,7 @@ button {
     margin-top: -142px;
   }
   .term-metric {
-    font-size: 34px;
+    font-size: 22px;
   }
 }
 

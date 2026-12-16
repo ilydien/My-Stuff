@@ -85,6 +85,8 @@ export type Project = {
   client: string;
   status: "deployed" | "archived";
   metric: string;
+  /** URL repo GitHub proyek; kosong → fallback ke profil GitHub di kontak. */
+  repo?: string;
   stack: string[];
   summary: string;
   metrics: { value: string; label: string }[];
