@@ -163,11 +163,6 @@ button {
 .brand:hover {
   opacity: 0.8;
 }
-.brand-icon {
-  color: var(--yellow);
-  font-size: var(--fs-sm);
-}
-
 .header-nav {
   display: flex;
   align-items: center;
