@@ -13,9 +13,9 @@
     } else {
       const RAIN_MS = 600;
       const REVEAL_MS = 1600;
-      const WIPE_END = 0.5;
-      const DECODE_LAG = 0.22;
-      const DECODE_WINDOW = 0.28;
+      const COL_DUR_AVG = 0.5; // rata-rata colDur wipe (0,42–0,58)
+      const DECODE_LAG = -0.04; // DOM decode mulai ±64 ms sebelum garis wipe lewat
+      const DECODE_WINDOW = 0.48;
       const PREPARE_MS = 60;
       const APPLY_MS = 450;
       const LINE_H = 16;
@@ -179,6 +179,7 @@
         outChars: string[];
         steps: { at: number; idxs: number[] }[];
         ptr: number;
+        start: number;
         maxAt: number;
         last: string;
         done: boolean;
@@ -189,14 +190,32 @@
 
       let textRecs: TextRec[] = [];
       let activeText: TextRec[] = [];
+      let flickerCursor = 0;
       let cellRecs: CellRec[] = [];
       let assetRecs: AssetRec[] = [];
       let gridEl: HTMLElement | null = null;
       let scrambleApplied = false;
       const greenRefs = new Map<HTMLElement, number>();
 
+      // inverse smoothstep(q) = q^2(3-2q), kurva yang sama dengan clip wipe
+      const invSmoothstep = (x: number) => {
+        let lo = 0;
+        let hi = 1;
+        for (let i = 0; i < 11; i++) {
+          const mid = (lo + hi) / 2;
+          const s = mid * mid * (3 - 2 * mid);
+          if (s < x) lo = mid;
+          else hi = mid;
+        }
+        return (lo + hi) / 2;
+      };
+
       const decodeStartFor = (top: number) =>
-        clamp01(top / window.innerHeight) * WIPE_END + DECODE_LAG;
+        Math.max(
+          0,
+          invSmoothstep(clamp01(top / window.innerHeight)) * COL_DUR_AVG +
+            DECODE_LAG
+        );
 
       const prepareScramble = () => {
         if (scrambleApplied || finished) return;
@@ -246,10 +265,16 @@
           for (const idx of idxs) {
             buckets[Math.floor(Math.random() * chunkCount)].push(idx);
           }
-          const steps = buckets
-            .filter((b) => b.length > 0)
-            .map((b) => ({ at: start + Math.random() * DECODE_WINDOW, idxs: b }));
-          steps.sort((a, b) => a.at - b.at);
+          const nonEmpty = buckets.filter((b) => b.length > 0);
+          const K = nonEmpty.length;
+          const stepSize = DECODE_WINDOW / K;
+          const steps = nonEmpty.map((b, i) => ({
+            at:
+              start +
+              (i + 0.5) * stepSize +
+              (Math.random() - 0.5) * stepSize * 0.6,
+            idxs: b,
+          }));
           const initial = outChars.join("");
           textRecs.push({
             node: text,
@@ -259,6 +284,7 @@
             outChars,
             steps,
             ptr: 0,
+            start,
             maxAt: steps.length ? steps[steps.length - 1].at : start,
             last: "",
             done: false,
@@ -278,7 +304,7 @@
             cellRecs.push({
               cell,
               glyph: randGlyph(),
-              at: clamp01(gridStart + local * 0.1 + Math.random() * 0.18),
+              at: clamp01(gridStart + local * 0.4 + Math.random() * 0.08),
               done: false,
             });
           });
@@ -289,7 +315,7 @@
           const top = parent.getBoundingClientRect().top;
           assetRecs.push({
             svg,
-            at: clamp01(decodeStartFor(top) + Math.random() * DECODE_WINDOW),
+            at: clamp01(decodeStartFor(top) + Math.random() * 0.15),
             done: false,
           });
         });
@@ -414,6 +440,35 @@
             r.done = true;
           } else if (r.glyphEl) {
             r.glyphEl.textContent = randGlyph();
+          }
+        }
+
+        // glyph unresolved tetap "berjalan": sebagian kecil node di-refresh
+        // bergiliran tiap tick (±8 node), jadi tidak diam menunggu resolve
+        if (p < 0.98 && activeText.length) {
+          let picks = 0;
+          let tries = 0;
+          const total = activeText.length;
+          while (picks < 8 && tries < total) {
+            const r = activeText[flickerCursor % total];
+            flickerCursor++;
+            tries++;
+            if (p + 0.03 < r.start || r.ptr >= r.steps.length) continue;
+            let changed = false;
+            for (let st = r.ptr; st < r.steps.length; st++) {
+              for (const idx of r.steps[st].idxs) {
+                r.outChars[idx] = randGlyph();
+                changed = true;
+              }
+            }
+            if (changed) {
+              const out = r.outChars.join("");
+              if (out !== r.last) {
+                r.node.nodeValue = out;
+                r.last = out;
+              }
+            }
+            picks++;
           }
         }
       };
