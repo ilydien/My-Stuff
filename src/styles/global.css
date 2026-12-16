@@ -519,15 +519,15 @@ html.cmatrix-revealing [data-typewriter] {
 .heatmap-grid {
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(7, 1fr);
-  grid-auto-columns: 1fr;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-columns: minmax(0, 1fr);
   gap: 3px;
   width: 100%;
-  height: 90px;
 }
 .cell {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border-radius: 2px;
   background: #1d2021;
 }
