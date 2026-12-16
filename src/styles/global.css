@@ -522,15 +522,29 @@ button {
   position: relative;
   width: 100%;
   height: 430px;
-  /* kurva hasil rekaman animasi referensi (33% @10%, 69% @28%, 89% @42%, 95% @55%) */
+  /* sampling spring kritis (ω = 2π/0,34) selama 380 ms, dinormalisasi ke 1 —
+     agar zoom & halo selesai seirama dengan gerak posisi rAF */
   --wheel-ease: linear(
     0,
-    0.24 14%,
-    0.55 28%,
-    0.74 42%,
-    0.88 56%,
-    0.95 69%,
-    0.98 83%,
+    0.049 5%,
+    0.158 10%,
+    0.286 15%,
+    0.413 20%,
+    0.528 25%,
+    0.627 30%,
+    0.709 35%,
+    0.776 40%,
+    0.829 45%,
+    0.872 50%,
+    0.904 55%,
+    0.930 60%,
+    0.949 65%,
+    0.964 70%,
+    0.975 75%,
+    0.983 80%,
+    0.989 85%,
+    0.994 90%,
+    0.997 95%,
     1
   );
 
@@ -551,6 +565,7 @@ button {
   opacity: 0;
   pointer-events: none;
   will-change: opacity;
+  transition: opacity 160ms linear;
 }
 .wheel-fade {
   position: absolute;
@@ -574,29 +589,42 @@ button {
   padding: 0;
   border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
   background: var(--card);
-  overflow: hidden;
   transform-origin: center;
   backface-visibility: hidden;
-  will-change: transform, opacity;
-  transition: border-color 150ms var(--ease), box-shadow 140ms var(--ease);
+  will-change: transform;
+  /* skala saja yang ditransisikan (compositor / OMTA); posisi via translate */
+  transition: transform 380ms var(--wheel-ease);
 }
-/*
- * Blur bertingkat: nilai statis per posisi (bukan per frame).
- * Blur diterapkan ke isi kartu, bukan elemen yang di-transform.
- */
+.wheel-stage:not(.is-ready) .wheel-card {
+  transition: none;
+}
 .wheel-card[aria-selected="true"] {
   border-color: color-mix(in srgb, var(--fg) 45%, transparent);
 }
-/* halo hanya setelah kartu berhenti, agar tidak ikut melompat saat animasi */
-.wheel-card[aria-selected="true"]:not(.is-moving) {
+/* halo di pseudo-element sendiri: hanya opacity yang bertransisi (compositor),
+   teks kartu tidak di-raster ulang saat halo muncul/hilang */
+.wheel-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
   box-shadow: 0 0 40px 22px var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  /* halo lama memudar cepat saat kartu mulai bergerak */
+  transition: opacity 240ms ease;
+}
+/* kartu terpilih: halo fade-in bersamaan dengan zoom (kurva & durasi sama) */
+.wheel-card[aria-selected="true"]::before {
+  opacity: 1;
+  transition: opacity 380ms var(--wheel-ease);
 }
 
 
 .term {
   position: relative;
-  transition: filter 140ms linear;
   height: 100%;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: linear-gradient(180deg, #15181a 0%, #0c0e0f 70%);

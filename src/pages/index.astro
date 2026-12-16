@@ -25,6 +25,14 @@ const relTime = (iso: string) => {
   }
   return "just now";
 };
+
+const CONTRIB_INITIAL = 5;
+const commitUrl = (c: { repo: string; sha: string }) =>
+  `https://github.com/${c.repo}/commit/${c.sha}`;
+const contribGroups = [
+  { key: "personal", items: activity.personal },
+  { key: "contribute", items: activity.contribute },
+].filter((g) => g.items.length > 0);
 ---
 
 <BaseLayout title="data scientist & ml engineer">
@@ -109,7 +117,7 @@ const relTime = (iso: string) => {
 
   <!-- ============ CONTRIBUTION ============ -->
   {
-    activity.items.length > 0 && (
+    contribGroups.length > 0 && (
       <section class="section">
         <div class="wrap">
           <div class="section-head">
@@ -117,31 +125,49 @@ const relTime = (iso: string) => {
               <span class="dollar">$</span><span class="cmd">cat</span>
               <span class="file">contribution.md</span>
             </p>
+            <div class="tabs" data-contrib-tabs>
+              {contribGroups.map((g, gi) => (
+                <>
+                  {gi > 0 && <span class="tab-sep">/</span>}
+                  <button
+                    class="tab"
+                    type="button"
+                    data-contrib-tab={g.key}
+                    aria-pressed={gi === 0 ? "true" : "false"}
+                  >
+                    {g.key}
+                  </button>
+                </>
+              ))}
+            </div>
           </div>
 
-          <div class="rows">
-            {activity.items.map((item) => (
-              <a
-                class="row"
-                href={item.url}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                <span class="row-main">
-                  <span class="row-title">{item.repo}</span>
-                  <span class="row-sub">
-                    {item.branch}
-                    {item.message ? ` · ${item.message}` : ""}
-                  </span>
-                </span>
-                <span class="row-value">
-                  <time datetime={item.pushedAt} data-rel={item.pushedAt}>
-                    {relTime(item.pushedAt)}
-                  </time>
-                </span>
-              </a>
-            ))}
-          </div>
+          {contribGroups.map((g, gi) => (
+            <div data-contrib-panel={g.key} hidden={gi !== 0}>
+              <div class="rows" data-contrib-rows>
+                {g.items.slice(0, CONTRIB_INITIAL).map((item) => (
+                  <a
+                    class="row"
+                    href={commitUrl(item)}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    <span class="row-main">
+                      <span class="row-title">{item.repo}</span>
+                      <span class="row-sub">
+                        {item.sha} · {item.message}
+                      </span>
+                    </span>
+                    <span class="row-value">
+                      <time datetime={item.date} data-rel={item.date}>
+                        {relTime(item.date)}
+                      </time>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
     )
@@ -159,16 +185,38 @@ const relTime = (iso: string) => {
     ["hour", 3600],
     ["minute", 60],
   ];
-  document.querySelectorAll<HTMLTimeElement>("time[data-rel]").forEach((el) => {
-    const iso = el.dataset.rel;
-    if (!iso) return;
+  const formatRel = (iso: string) => {
     const diff = (Date.now() - new Date(iso).getTime()) / 1000;
     for (const [unit, sec] of units) {
-      if (diff >= sec) {
-        el.textContent = rtf.format(-Math.round(diff / sec), unit);
-        return;
-      }
+      if (diff >= sec) return rtf.format(-Math.round(diff / sec), unit);
     }
-    el.textContent = "just now";
+    return "just now";
+  };
+  document.querySelectorAll<HTMLTimeElement>("time[data-rel]").forEach((el) => {
+    const iso = el.dataset.rel;
+    if (iso) el.textContent = formatRel(iso);
   });
+
+  // contribution.md: tab personal / contribute + tombol "more"
+  const contribTabs = document.querySelector<HTMLElement>("[data-contrib-tabs]");
+  if (contribTabs) {
+    const tabs = [
+      ...contribTabs.querySelectorAll<HTMLButtonElement>("[data-contrib-tab]"),
+    ];
+    const panels = [
+      ...document.querySelectorAll<HTMLElement>("[data-contrib-panel]"),
+    ];
+    const show = (key: string) => {
+      tabs.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.contribTab === key))
+      );
+      panels.forEach((p) => {
+        p.hidden = p.dataset.contribPanel !== key;
+      });
+    };
+    tabs.forEach((b) =>
+      b.addEventListener("click", () => show(b.dataset.contribTab || ""))
+    );
+
+  }
 </script>

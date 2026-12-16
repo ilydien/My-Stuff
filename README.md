@@ -71,9 +71,11 @@ dipakai (default: data placeholder, ditandai `· demo` di UI).
 
 ## Aktivitas GitHub (`contribution.md`)
 
-Blok `$ cat contribution.md` di homepage menampilkan 5 push terbaru dari repo
-publik (fork dikecualikan): nama repo, branch, pesan commit terakhir, dan waktu
-relatif (dihitung ulang di browser).
+Blok `$ cat contribution.md` di homepage melacak seluruh commit publik lewat
+Search Commits API (`author:{login}`), dibagi dua tab `personal / contribute`:
+repo milik sendiri vs repo orang lain. Tiap tab menampilkan 5 baris terbaru
+(repo · sha pendek · pesan commit · waktu relatif). Hanya default branch &
+repo publik, maksimal 1000 commit.
 
 1. Pakai kredensial `.env` yang sama dengan heatmap.
 2. Jalankan:

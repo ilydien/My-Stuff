@@ -5,7 +5,7 @@ import { projects } from "../data/site";
 
 <div class="wheel-wrap" data-wheel>
   <div
-    class="wheel-stage no-anim"
+    class="wheel-stage"
     data-stage
     role="listbox"
     aria-label="Daftar proyek"
@@ -70,18 +70,19 @@ import { projects } from "../data/site";
     let stageW = stage.clientWidth;
 
     // Posisi slot pada loop (u = 0 depan, 1 kanan-1, 2 kanan-2, 3 kiri-2, 4 kiri-1).
+    // Skala kartu dianimasikan CSS transition (transform → compositor/OMTA),
+    // bukan ditulis tiap frame; posisi tetap rAF translate.
     const SLOTS = [
-      { x: 0, y: 0, s: 1.12 },
-      { x: 335, y: 46, s: 0.64 },
-      { x: 637, y: 110, s: 0.56 },
-      { x: -637, y: 110, s: 0.56 },
-      { x: -335, y: 46, s: 0.64 },
+      { x: 0, y: 0 },
+      { x: 335, y: 46 },
+      { x: 637, y: 110 },
+      { x: -637, y: 110 },
+      { x: -335, y: 46 },
     ];
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
     const lerpSlot = (a: (typeof SLOTS)[number], b: (typeof SLOTS)[number], t: number) => ({
       x: lerp(a.x, b.x, t),
       y: lerp(a.y, b.y, t),
-      s: lerp(a.s, b.s, t),
       op: 1,
     });
 
@@ -91,13 +92,32 @@ import { projects } from "../data/site";
       if (u < 1) return lerpSlot(SLOTS[0], SLOTS[1], u);
       if (u < 2) return lerpSlot(SLOTS[1], SLOTS[2], u - 1);
       if (u < 3) {
+        // Segmen belakang. 22% awal/akhir = lanjutan garis slot terluar dengan
+        // kecepatan sama seperti segmen depan (302 px/u) sambil memudar, lalu
+        // menyapu di bawah stage saat opacity 0 — ritme kartu terluar ikut roda.
         const t = u - 2; // 0 = kanan-terluar, 1 = kiri-terluar
-        const dip = Math.sin(Math.PI * t);
+        const EDGE = 0.22;
+        const X0 = 637;
+        const Y0 = 110;
+        const DX = 302 * EDGE;
+        const DY = 64 * EDGE;
+        const fade = (k: number) => {
+          const s = 1 - k; // 1 = di slot, 0 = di ujung luar
+          return s * s * (3 - 2 * s);
+        };
+        if (t < EDGE) {
+          const k = t / EDGE;
+          return { x: X0 + DX * k, y: Y0 + DY * k, op: fade(k) };
+        }
+        if (t > 1 - EDGE) {
+          const k = (1 - t) / EDGE;
+          return { x: -X0 - DX * k, y: Y0 + DY * k, op: fade(k) };
+        }
+        const s = (t - EDGE) / (1 - 2 * EDGE);
         return {
-          x: 637 - 1274 * t,
-          y: 110 + 540 * dip,
-          s: 0.56 * (1 - 0.45 * dip),
-          op: Math.max(0, 1 - dip * 5),
+          x: X0 + DX - 2 * (X0 + DX) * s,
+          y: Y0 + DY + 520 * Math.sin(Math.PI * s),
+          op: 0,
         };
       }
       if (u < 4) return lerpSlot(SLOTS[3], SLOTS[4], u - 3);
@@ -105,7 +125,6 @@ import { projects } from "../data/site";
     };
 
     const dimmers = cards.map((c) => c.querySelector<HTMLElement>(".wheel-dimmer"));
-    const terms = cards.map((c) => c.querySelector<HTMLElement>(".term"));
     const written = cards.map(() => ({
       tr: "",
       op: "",
@@ -114,10 +133,23 @@ import { projects } from "../data/site";
       dim: "",
       q: NaN,
       border: "",
-      blur: "",
     }));
 
-    // Border (dibulatkan 0,5 slot; transisi CSS 150 ms menhaluskan).
+    // Skala target per kartu berdasarkan jarak terpendek ke proyek aktif.
+    const scaleFor = (d: number) =>
+      d <= 1 ? lerp(1.06, 0.8, d) : lerp(0.8, 0.72, d - 1);
+    const targetScale = (i: number, index: number) => {
+      const u = (((i - index) % n) + n) % n;
+      return scaleFor(Math.min(u, n - u));
+    };
+    const setScales = (index: number) => {
+      for (let i = 0; i < n; i++) {
+        cards[i].style.transform = `scale(${targetScale(i, index).toFixed(4)})`;
+      }
+    };
+
+    // Border hanya diterapkan saat wheel diam (settle) — tanpa transisi,
+    // jadi tidak ada repaint kartu selama berputar.
     const applyBorder = (i: number, card: HTMLButtonElement, d: number) => {
       const st = written[i];
       const dim = Math.min(0.52, 0.24 * d);
@@ -131,18 +163,6 @@ import { projects } from "../data/site";
       }
     };
 
-    // Blur kedalaman hanya diterapkan saat kartu diam (transisi filter 140 ms).
-    const applyBlur = (i: number, d: number) => {
-      const st = written[i];
-      const blur = 0.35 * d * d;
-      const f = blur > 0.02 ? `blur(${blur.toFixed(2)}px)` : "";
-      const term = terms[i];
-      if (term && f !== st.blur) {
-        term.style.filter = f;
-        st.blur = f;
-      }
-    };
-
     // Hot path saat berputar: transform + opacity + dimmer (compositor).
     const render = () => {
       const unit = Math.min(1, stageW / 1440);
@@ -153,11 +173,11 @@ import { projects } from "../data/site";
         const g = geom(u);
         const d = Math.min(u, n - u);
 
-        const tr = `translate3d(${(g.x * unit).toFixed(2)}px, ${(
+        const tr = `${(g.x * unit).toFixed(2)}px ${(
           g.y * unit
-        ).toFixed(2)}px, 0) scale(${g.s.toFixed(4)})`;
+        ).toFixed(2)}px`;
         if (tr !== st.tr) {
-          card.style.transform = tr;
+          card.style.translate = tr;
           st.tr = tr;
         }
 
@@ -179,26 +199,25 @@ import { projects } from "../data/site";
           st.z = z;
         }
 
-        // dimmer: kontinu tiap frame (own layer lewat will-change: opacity)
-        const dimmer = dimmers[i];
-        const dimStr = Math.min(0.52, 0.24 * d).toFixed(3);
-        if (dimmer && dimStr !== st.dim) {
-          dimmer.style.opacity = dimStr;
-          st.dim = dimStr;
-        }
-
+        // dimmer: hanya ditulis saat bucket 0,5 slot berubah; perubahan
+        // opacity dianimasikan CSS transition (layer sendiri, compositor).
         const q = Math.round(d * 2) / 2;
         if (q !== st.q) {
           st.q = q;
-          applyBorder(i, card, q);
+          const dimmer = dimmers[i];
+          const dimStr = Math.min(0.52, 0.24 * q).toFixed(3);
+          if (dimmer && dimStr !== st.dim) {
+            dimmer.style.opacity = dimStr;
+            st.dim = dimStr;
+          }
         }
       }
     };
 
-    const settleBlur = () => {
+    const applyBorders = () => {
       for (let i = 0; i < n; i++) {
         const u = (((i - pos) % n) + n) % n;
-        applyBlur(i, Math.min(u, n - u));
+        applyBorder(i, cards[i], Math.min(u, n - u));
       }
     };
 
@@ -223,7 +242,7 @@ import { projects } from "../data/site";
         vel = 0;
         lastT = 0;
         render();
-        settleBlur();
+        applyBorders();
         setMoving(false);
         return;
       }
@@ -261,6 +280,7 @@ import { projects } from "../data/site";
       if (d === -n / 2) d = n / 2;
       target += d;
       active = index;
+      setScales(index);
       setUI(index);
       kick();
     };
@@ -331,9 +351,13 @@ import { projects } from "../data/site";
     });
 
     // Tanpa animasi masuk: halaman langsung menampilkan proyek 01.
+    // Skala awal dipasang sebelum transisi diaktifkan (class is-ready).
+    setScales(0);
     render();
-    settleBlur();
+    applyBorders();
     setMoving(false);
     setUI(0);
+    void stage.offsetWidth;
+    stage.classList.add("is-ready");
   }
 </script>

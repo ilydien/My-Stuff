@@ -14,21 +14,23 @@ export const contributions = contributionsJson as unknown as {
 };
 
 /**
- * Aktivitas push terbaru dari GitHub — hasil scripts/fetch-activity.mjs.
+ * Commit publik dari GitHub — hasil scripts/fetch-activity.mjs (Search Commits API).
+ * `personal` = repo milik login sendiri; `contribute` = repo orang lain.
  */
+export type ActivityCommit = {
+  repo: string;
+  sha: string;
+  message: string;
+  date: string;
+};
+
 export const activity = activityJson as unknown as {
   source: "github" | "placeholder";
   login: string;
   updatedAt: string;
-  items: {
-    repo: string;
-    url: string;
-    branch: string;
-    pushedAt: string;
-    language: string | null;
-    message: string;
-    sha: string;
-  }[];
+  total: number;
+  personal: ActivityCommit[];
+  contribute: ActivityCommit[];
 };
 
 /**

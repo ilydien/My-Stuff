@@ -91,10 +91,15 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 - Heatmap: diambil dari GitHub GraphQL saat build (`scripts/fetch-contributions.mjs`),
   disimpan di `src/data/contributions.json`, cache 12 jam. Tanpa token → data
   terakhir/placeholder dengan penanda `· demo`.
-- Aktivitas GitHub: `$ cat contribution.md` di homepage menampilkan 5 push terbaru
-  repo publik (non-fork) dari `scripts/fetch-activity.mjs` →
-  `src/data/activity.json`, cache 12 jam. Isi baris: repo, branch, pesan commit
-  terakhir, waktu relatif (dihitung di browser). Tanpa data → blok disembunyikan.
+- Aktivitas GitHub: `$ cat contribution.md` di homepage melacak **seluruh commit
+  publik** lewat GitHub Search Commits API (`author:{login}`) di
+  `scripts/fetch-activity.mjs` → `src/data/activity.json`, cache 12 jam. Dua
+  tab di kanan header: `personal / contribute` — `personal` = repo milik login
+  sendiri, `contribute` = repo orang lain. Tiap tab menampilkan 5 baris terbaru
+  (tanpa tombol more). Baris: repo · sha pendek ·
+  pesan commit · waktu relatif; klik membuka halaman commit di GitHub. Batasan
+  API: hanya default branch, repo publik, maksimal 1000 commit. Tanpa data →
+  blok disembunyikan.
 - Stats: `3h 42m` / `21h 08m` — angka contoh.
 - ASCII: dihitung saat build dari definisi segmen, deterministik.
 
@@ -104,21 +109,21 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 |---|---|
 | Stage | full-bleed selebar viewport, tinggi 430 px (detail panel di bawah) |
 | Kartu dasar | 520 × 293 px (tanpa `border-radius`) |
-| Skala | `1,12 − 0,685·\|f\| + 0,205·f²` → 1,12 tengah · 0,64 mid · 0,56 jauh (kartu tengah sengaja lebih besar agar menumpuk seperti referensi) |
+| Skala | `1,06 / 0,80 / 0,72` (tengah / samping / luar) — dianimasikan lewat CSS transition `transform` **380 ms** `var(--wheel-ease)` (kurva sampling spring) sehingga berjalan di compositor (OMTA), seirama dengan gerak posisi |
 | Rotasi | **0°** — kartu selalu horizontal (kemiringan ala coverflow dihapus) |
 | Posisi x | `unit = min(1, stageW/1440)`; `x = sign·(340,5·\|f\| − 5,5·\|f\|³)·unit` → 0 · ±335 · ±637 (tidak melar di layar lebar) |
 | Posisi y | `y = (37·\|f\| + 9·f²)·unit` → 0 · 46 · 110 |
 | Kedalaman | `.wheel-dimmer` (solid `--bg`) → opacity 0 · 0,24 · 0,48, transisi 360 ms mengikuti gerak; kartu tetap `opacity: 1` (tidak transparan); border ikut diredupkan karena overlay tidak menutup border |
 | Blur | kedalaman statis pada isi `.term`: 0 · 0,30 · 1,20 px, ditambah **motion blur 0,6 px** selama kartu bergerak (transisi `filter` 90 ms) |
 | z-index | `100 − 10·\|f\|` |
-| Animasi | CSS transition `transform 360 ms` dengan `--wheel-ease: linear(0, 0.24 14%, 0.55 28%, 0.74 42%, 0.88 56%, 0.95 69%, 0.98 83%, 1)` — bentuk kurva pegas referensi (`ω = 2π/0,34 ≈ 18,5 rad/s`), dipadatkan ke 360 ms |
+| Animasi | Posisi: rAF spring teredam kritis (`ω = 2π/0,34 ≈ 18,5 rad/s`, sub-step 1/120 s) menulis `translate` tiap frame. Skala & halo: CSS transition 380 ms dengan `--wheel-ease` = sampling `1 − (1 + ωt)·e^(−ωt)` ternormalisasi (0, 0.049 5%, …, 1) agar zoom selesai seirama dengan geser |
 | Intro | **Tidak ada animasi masuk** — halaman langsung menampilkan proyek 01 di posisi final (tanpa fade, slide, ketik, maupun gulir) |
 | Inisialisasi | `no-anim` dipasang di **stage** dan berlaku ke kartu (`.wheel-stage.no-anim .wheel-card`), dilepas 20 ms setelah layout pertama — tanpa animasi "meledak dari tengah" saat halaman dibuka |
-| Loop kontinu | 5 slot pada satu loop: `0` depan · `1` kanan-1 · `2` kanan-2 · `3` kiri-2 · `4` kiri-1. Segmen `2→3` ("belakang"): kartu turun ke bawah stage (`y + 540·sin(πt)`) sambil memudar (`opacity = max(0, 1 − 5·sin(πt))`) lalu naik ke sisi lain — infinite tanpa memindahkan kartu |
+| Loop kontinu | 5 slot pada satu loop: `0` depan · `1` kanan-1 · `2` kanan-2 · `3` kiri-2 · `4` kiri-1. Segmen `2→3` ("belakang"): 22% awal/akhir (`t < 0,22` / `t > 0,78`) kartu melanjutkan garis slot terluar dengan kecepatan sama seperti segmen depan (302 px/u) sambil fade smoothstep ke arah luar (sampai x ±703, y 124); bagian tengah `t 0,22–0,78` opacity 0 dan menyapu di bawah stage (`y` maks ≈ 644, ter-clip) — kecepatan kartu terluar sinkron dengan roda |
 | Langkah scroll | ambang 24 px, jeda 90 ms; tiap langkah `target ± 1` — akumulasi cepat membuat roda terus berputar tanpa henti |
 | Langkah jauh | klik/kartu berjarak > 1 memakai `d` terpendek (−2..+2): `target += d` dan panel langsung berganti ke proyek yang diklik; loop meng-ease posisi ke target |
 | Feather | hanya overlay bawah 10%; tepi kiri/kanan mengandalkan clipping viewport (sama seperti referensi) |
-| Halo | `box-shadow: 0 0 40px 22px var(--bg)` pada kartu aktif, **hanya saat kartu diam** (`:not(.is-moving)`) agar tidak ikut melompat saat animasi |
+| Halo | `box-shadow: 0 0 40px 22px var(--bg)` di pseudo-element `.wheel-card::before` (layer sendiri); kartu terpilih **fade-in bersamaan dengan zoom** (`opacity 380 ms var(--wheel-ease)`, sama dengan transisi skala), halo lama fade-out 240 ms saat mulai bergerak — hanya `opacity` yang dianimasikan (compositor) |
 | Navigasi | klik kartu, `←` `→`, scroll roda mouse/trackpad (tanpa batas, dua arah); counter `01 / 05` di kanan atas |
 | Detail | di bawah wheel: judul, stack, kotak deskripsi + metrik |
 | Jumlah kartu | 5 proyek (1 tengah + 2 kiri + 2 kanan, kartu terluar terpotong tepi viewport) |
@@ -147,13 +152,13 @@ Perbedaan penting dari versi sebelumnya:
 
 ### Performa
 
-- Saat wheel berputar (rAF): hanya `transform` dan `opacity` yang ditulis per kartu
-  (properti compositor). Kedalaman — `filter` blur, dimmer, border, `z-index` —
-  ditulis hanya saat berubah dan dibulatkan per 0,5 slot (terukur: 3 frame dari
-  117 saat satu langkah scroll, vs tiap frame sebelumnya).
-- Kartu depan `filter: none` (tanpa blur 0); blur kedalaman hanya untuk kartu samping/belakang.
-- Tidak ada `backdrop-filter` di mana pun (header memakai latar `--bg` 92% solid);
-  tidak ada `text-shadow` glow.
+- Saat wheel berputar (rAF): hanya properti `translate` (posisi kontinu; tidak memicu raster ulang) + `opacity` saat kartu menyeberang belakang; **skala** diatur sekali per langkah dan dianimasikan CSS transition `transform` di compositor; dimmer per bucket 0,5 slot dengan transisi opacity 160 ms.
+  belakang). Dimmer ditulis hanya saat bucket 0,5 slot berubah, dianimasikan
+  `transition: opacity 160 ms linear` di layer sendiri (`will-change: opacity`).
+- Border kartu & halo `box-shadow` hanya diterapkan saat wheel diam (settle), tanpa
+  transisi — tidak ada repaint kartu selama berputar.
+- Tidak ada `filter: blur` sama sekali — kedalaman dari skala, posisi, border, dimmer.
+- Tidak ada `backdrop-filter` di mana pun; tidak ada `text-shadow` glow.
 - `will-change: transform, opacity` hanya pada kartu.
 - Loop rAF berhenti sendiri saat `pos` mencapai `target` (tidak ada animasi idle).
 - Lebar stage di-cache; saat resize transisi dimatikan sementara (`.no-anim`).

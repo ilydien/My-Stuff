@@ -1,52 +1,2446 @@
 {
   "source": "github",
   "login": "ilydien",
-  "updatedAt": "2026-12-16T04:16:08.834Z",
-  "items": [
+  "updatedAt": "2026-12-16T06:47:10.320Z",
+  "total": 406,
+  "personal": [
     {
-      "repo": "ilydien/neovim",
-      "url": "https://github.com/ilydien/neovim",
-      "branch": "main",
-      "pushedAt": "2026-12-14T10:20:48Z",
-      "language": "Lua",
-      "message": "fix(title): fix lag on title while in animation",
-      "sha": "bbd6401"
+      "repo": "ilydien/My-Stuff",
+      "sha": "8b77da8",
+      "message": "feat(home): real brand social icons and personal links",
+      "date": "2026-12-16T13:38:32.000+07:00"
     },
     {
       "repo": "ilydien/My-Stuff",
-      "url": "https://github.com/ilydien/My-Stuff",
-      "branch": "master",
-      "pushedAt": "2026-12-13T09:49:28Z",
-      "language": "Astro",
+      "sha": "2eace0e",
+      "message": "perf(work): spring-based wheel motion and smoother depth cues",
+      "date": "2026-12-16T13:14:07.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "9de8159",
+      "message": "perf: lighten animations; drop stats modal and case-study pages",
+      "date": "2026-12-16T13:00:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "e99f9ca",
+      "message": "feat(site): add vim motions for projects and scrolling",
+      "date": "2026-12-16T12:02:38.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "2987064",
+      "message": "style(header): drop the diamond icon from the brand",
+      "date": "2026-12-16T12:02:38.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "e841610",
+      "message": "feat(pages): type page titles on entry",
+      "date": "2026-12-16T11:54:48.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "19ddf30",
+      "message": "feat(work): drop the wheel entrance animation",
+      "date": "2026-12-16T11:46:46.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "789f256",
+      "message": "feat(work): continuous wheel loop and remove slide-up/fade transitions",
+      "date": "2026-12-16T11:17:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "bbd6401",
+      "message": "fix(title): fix lag on title while in animation",
+      "date": "2026-12-14T17:20:43.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "285ad60",
+      "message": "feat: add title beam",
+      "date": "2026-12-14T15:43:59.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "fa148d8",
+      "message": "feat(work): rotate the wheel with scroll; tidy diary rows and contact spacing",
+      "date": "2026-12-13T18:03:07.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "707e007",
+      "message": "feat(home): add live GitHub activity feed and drop projects list",
+      "date": "2026-12-13T17:06:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "d69ba33",
       "message": "style(work): kartu wheel dibuat horizontal tanpa kemiringan",
-      "sha": "d69ba33"
+      "date": "2026-12-13T16:16:39.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "37ac68e",
+      "message": "perf(work): percepat animasi wheel dan panel langsung ke proyek terpilih",
+      "date": "2026-12-13T16:05:44.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "58df22a",
+      "message": "feat(ui): tambah halaman diary, heatmap kontribusi asli, dan rombak wheel proyek",
+      "date": "2026-12-13T13:25:50.000+07:00"
     },
     {
       "repo": "ilydien/runeterrag",
-      "url": "https://github.com/ilydien/runeterrag",
-      "branch": "master",
-      "pushedAt": "2026-12-11T06:31:34Z",
-      "language": "Jupyter Notebook",
+      "sha": "d616fc9",
       "message": "Merge pull request #6 from ilydien/feat/v05-ragas-v2",
-      "sha": "d616fc9"
+      "date": "2026-12-11T10:57:20.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "9c2d2f9",
+      "message": "fix: inject keyword definitions into evaluated retrieval answer",
+      "date": "2026-12-11T00:51:13.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "903ac6e",
+      "message": "perf: parallelize graph and vector retrieval for hybrid",
+      "date": "2026-12-11T00:37:34.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "7b01cc3",
+      "message": "docs: remove split columns from v2 notebook views",
+      "date": "2026-12-10T23:24:20.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "03990f7",
+      "message": "docs: remove split breakdown from v2 metric table",
+      "date": "2026-12-10T23:22:06.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "1940fd6",
+      "message": "feat: route UI query through evaluated v0.5 pipeline",
+      "date": "2026-12-10T21:15:40.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "ab5330e",
+      "message": "feat: add non-abstain RAGAS metrics table",
+      "date": "2026-12-10T20:57:54.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "58b354e",
+      "message": "feat: point v2 generation and RAGAS at v0.5",
+      "date": "2026-12-10T18:21:55.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "6b4cdda",
+      "message": "feat: add full query and answer details to special cases",
+      "date": "2026-12-10T17:33:49.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "612ed62",
+      "message": "feat: add special-case diagnosis table to v2 notebook",
+      "date": "2026-12-10T17:31:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "04b3f5c",
+      "message": "feat: add error vs non-error analysis charts",
+      "date": "2026-12-10T17:25:30.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "dc243f5",
+      "message": "fix: restore RAGAS chart in v2 notebook",
+      "date": "2026-12-10T17:04:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "6e36405",
+      "message": "feat: add per-category RAGAS chart to v2 notebook",
+      "date": "2026-12-10T17:02:54.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "85a75fd",
+      "message": "docs: clarify isolated v2 generation command",
+      "date": "2026-12-10T16:07:03.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "b7ab747",
+      "message": "feat: harden generation context and RAGAS v2 evaluation",
+      "date": "2026-12-10T16:06:38.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "376c054",
+      "message": "feat: add HTML report for low RAGAS scores",
+      "date": "2026-12-10T15:01:20.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "ed79f10",
+      "message": "feat: use GPU E5 embeddings for RAGAS",
+      "date": "2026-12-10T14:18:51.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "20903e0",
+      "message": "feat: add RAGAS generation evaluation",
+      "date": "2026-12-10T13:04:01.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "671856f",
+      "message": "feat: add v0.4 hybrid generation runner",
+      "date": "2026-12-10T12:44:45.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "b74bde1",
+      "message": "docs: add terminal spec and refresh preview screenshots",
+      "date": "2026-12-09T22:26:33.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "8b28841",
+      "message": "chore(dev): bind dev server to all interfaces and disable dev toolbar",
+      "date": "2026-12-09T22:26:33.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "28660da",
+      "message": "feat(ui): redesign portfolio as terminal interface",
+      "date": "2026-12-09T22:26:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "8100520",
+      "message": "feat: route generation through universal API and remove G benchmark",
+      "date": "2026-12-09T22:03:25.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "14f4e60",
+      "message": "feat: add text-to-cypher retrieval and aggregate charts",
+      "date": "2026-12-09T18:03:33.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "976c736",
+      "message": "feat: change baground lualine to transparent",
+      "date": "2026-12-09T12:54:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "bb3da47",
+      "message": "feat: change tittle",
+      "date": "2026-12-09T12:54:05.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "5e9c6b2",
+      "message": "feat: disable minianimate, and transparent tree",
+      "date": "2026-12-09T11:43:56.000+07:00"
     },
     {
       "repo": "ilydien/fastfetch",
-      "url": "https://github.com/ilydien/fastfetch",
-      "branch": "master",
-      "pushedAt": "2026-12-09T04:31:08Z",
-      "language": "Python",
+      "sha": "ddc55ae",
       "message": "feat: add typing and fade animation",
-      "sha": "ddc55ae"
+      "date": "2026-12-09T11:31:02.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "f5d4f23",
+      "message": "feat(docs): add architecture and project team page",
+      "date": "2026-12-01T08:58:28.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "1755efa",
+      "message": "style(archive): clean graph footer and ask controls",
+      "date": "2026-12-01T08:49:04.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "a424196",
+      "message": "style(home): simplify copy and hero actions",
+      "date": "2026-12-01T08:38:05.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "0dfb0b9",
+      "message": "feat(atlas): redesign card catalog as gallery",
+      "date": "2026-12-01T08:29:49.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "716a3d9",
+      "message": "style(archive): flatten workspace and remove hero heading",
+      "date": "2026-12-01T08:00:01.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "7e84b4a",
+      "message": "fix(web): preserve host port on nginx redirects",
+      "date": "2026-12-01T07:52:56.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "97efcf2",
+      "message": "feat(ui): add archive workspace and card atlas",
+      "date": "2026-12-01T00:30:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "c9c9ef4",
+      "message": "feat(ui): add cinematic hero video",
+      "date": "2026-11-30T23:18:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "9527d61",
+      "message": "chore(data): ignore downloaded card images",
+      "date": "2026-11-30T23:18:20.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "276140a",
+      "message": "style(ui): convert feature and atlas cards to editorial columns",
+      "date": "2026-11-30T22:11:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "6c4098d",
+      "message": "perf(ui): reduce scroll jank",
+      "date": "2026-11-30T21:58:24.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "ad277da",
+      "message": "feat(ui): add frontend for ontorag",
+      "date": "2026-11-30T20:44:42.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "47dcfd6",
+      "message": "chore(data): track processed output directory",
+      "date": "2026-11-25T15:08:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "3443e69",
+      "message": "test(graph): add graph capability demo",
+      "date": "2026-11-25T15:08:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "11bb09c",
+      "message": "fix(graph): dedupe duplicate keywords and align validation",
+      "date": "2026-11-25T15:08:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "d21dc86",
+      "message": "fix(docker): correct Neo4j env and make API port configurable",
+      "date": "2026-11-25T15:08:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "363489e",
+      "message": "chore: restore 6-hour schedule and remove test workflow",
+      "date": "2026-11-24T21:25:23.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "e0484fa",
+      "message": "test: add minimal scheduled workflow",
+      "date": "2026-11-24T20:52:30.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "d2e3154",
+      "message": "test: temporary 10-minute schedule",
+      "date": "2026-11-24T20:29:53.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "198f9bc",
+      "message": "feat(init): initial architectiure",
+      "date": "2026-11-24T18:05:33.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "b5e27f2",
+      "message": "Merge pull request #3 from ilydien/feature/cd-thread",
+      "date": "2026-11-24T14:35:28.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "93b70d5",
+      "message": "cd: update threads error",
+      "date": "2026-11-24T14:34:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "6b8bf10",
+      "message": "Merge pull request #2 from ilydien/feature/cd-ingestion",
+      "date": "2026-11-24T14:24:00.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "228b291",
+      "message": "cd: add scheduled ingestion to Azure Blob Storage",
+      "date": "2026-11-24T14:23:05.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "770d769",
+      "message": "Merge pull request #1 from ilydien/feature/ci-setup",
+      "date": "2026-11-24T14:22:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "7615c7f",
+      "message": "ci: add lint and test workflow",
+      "date": "2026-11-24T14:21:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/ihsg-cicd-practice",
+      "sha": "0bbc721",
+      "message": "feat(init): initial push for this repo",
+      "date": "2026-11-24T13:15:35.000+07:00"
+    },
+    {
+      "repo": "ilydien/job-OntoRAG",
+      "sha": "1bcc647",
+      "message": "feat(ontorag): expand grounded interests and occupation profiles",
+      "date": "2026-11-24T10:50:53.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "d124b63",
+      "message": "feat(data): add set9 latest dataset",
+      "date": "2026-11-23T22:36:14.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "44f6d2d",
+      "message": "feat(data): add full latest and versioned data",
+      "date": "2026-11-23T22:07:34.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "f22a2de",
+      "message": "feat(data): initial commit for data (RIOT Data Dragon)",
+      "date": "2026-11-23T20:58:23.000+07:00"
+    },
+    {
+      "repo": "ilydien/job-OntoRAG",
+      "sha": "875c9bc",
+      "message": "feat(ui): show minimum education and expand layout",
+      "date": "2026-11-23T09:36:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/job-OntoRAG",
+      "sha": "e103ace",
+      "message": "feat(ontorag): expand domain lexicon and guard empty ontology retrieval",
+      "date": "2026-11-21T17:57:33.000+07:00"
+    },
+    {
+      "repo": "ilydien/job-OntoRAG",
+      "sha": "be57d2b",
+      "message": "feat(ontorag): add Jena Fuseki graph retrieval and make ontology default",
+      "date": "2026-11-21T17:10:55.000+07:00"
     },
     {
       "repo": "ilydien/CloudTech",
-      "url": "https://github.com/ilydien/CloudTech",
-      "branch": "master",
-      "pushedAt": "2026-12-08T05:18:40Z",
-      "language": "Jupyter Notebook",
-      "message": "ci: trigger cd after federated credential",
-      "sha": "ea655a2"
+      "sha": "0e48efe",
+      "message": "docs: perbarui ukuran image aktual (3,1 GB)",
+      "date": "2026-11-21T13:20:04.000+07:00"
+    },
+    {
+      "repo": "ilydien/CloudTech",
+      "sha": "069d9ec",
+      "message": "fix(integrity): track mlflow image, repair /runs, guard weekly log, dashboard model source, lint clean",
+      "date": "2026-11-21T13:19:12.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "f967b95",
+      "message": "Merge pull request #4 from ilydien/feat/batch-ml",
+      "date": "2026-11-20T20:22:16.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "58d4241",
+      "message": "docs(batch): add implementation and handoff guide",
+      "date": "2026-11-20T20:19:19.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "c36a86a",
+      "message": "merge: resolve main conflicts for batch-ml",
+      "date": "2026-11-20T20:19:12.000+07:00"
+    },
+    {
+      "repo": "ilydien/CloudTech",
+      "sha": "0f74ac8",
+      "message": "docs(prefect): UI evidence + fix static dir for non-root user",
+      "date": "2026-11-20T17:33:20.000+07:00"
+    },
+    {
+      "repo": "ilydien/CloudTech",
+      "sha": "ef12e86",
+      "message": "feat(schedule): prefect serve + panel/run_log upsert per key",
+      "date": "2026-11-20T16:56:44.000+07:00"
+    },
+    {
+      "repo": "ilydien/CloudTech",
+      "sha": "46757b3",
+      "message": "docs(arch): add architecture schema",
+      "date": "2026-11-20T11:29:45.000+07:00"
+    },
+    {
+      "repo": "ilydien/CloudTech",
+      "sha": "0074e0a",
+      "message": "feat(ml): retrain model and fixes bug on train pipeline",
+      "date": "2026-11-20T11:19:45.000+07:00"
+    },
+    {
+      "repo": "ilydien/CloudTech",
+      "sha": "c1f88a5",
+      "message": "feat(init): initial commit for onprem archi",
+      "date": "2026-11-20T10:54:10.000+07:00"
+    },
+    {
+      "repo": "ilydien/job-OntoRAG",
+      "sha": "bba06df",
+      "message": "feat(ontorag): externalize reasoning config and enrich recommendation output",
+      "date": "2026-11-20T10:33:15.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "3955a09",
+      "message": "feat(all): initial commit to first version",
+      "date": "2026-11-19T21:05:23.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "85c488c",
+      "message": "docs(batch): add runbook, test report, and generated-file ignores",
+      "date": "2026-11-18T18:56:33.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "1718b82",
+      "message": "feat(orchestration): schedule batch, Parquet, and quality jobs",
+      "date": "2026-11-18T18:56:25.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "fa76eb1",
+      "message": "feat(ml): add LightGBM model versioning and batch inference",
+      "date": "2026-11-18T18:56:15.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "215f3e7",
+      "message": "feat(serving): add read-only FastAPI over gold marts",
+      "date": "2026-11-18T18:56:00.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "afdd400",
+      "message": "feat(governance): add pipeline run lineage and batch contracts",
+      "date": "2026-11-18T18:55:44.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "8e58337",
+      "message": "feat(quality): add SQL and Great Expectations data quality gates",
+      "date": "2026-11-18T18:55:33.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "7ee5ecf",
+      "message": "feat(gold): add incremental gold pipeline and versioned Parquet snapshots",
+      "date": "2026-11-18T18:55:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "ea5a6d4",
+      "message": "feat(silver): automate NATS consumer with idempotent staging upsert",
+      "date": "2026-11-18T18:55:09.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "e8904f8",
+      "message": "feat(ingest): add automatic historical WMATA bronze ingestion",
+      "date": "2026-11-18T18:54:55.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "a71af23",
+      "message": "docs: update status for batch pipeline and retraining",
+      "date": "2026-11-16T19:34:09.000+07:00"
+    },
+    {
+      "repo": "ilydien/late-bus-prediction",
+      "sha": "1d2820d",
+      "message": "feat: add batch gold pipeline and weekly retraining scaffold",
+      "date": "2026-11-16T19:32:04.000+07:00"
+    },
+    {
+      "repo": "ilydien/job-OntoRAG",
+      "sha": "0a8e33e",
+      "message": "feat(RAG): init push RAG prototype",
+      "date": "2026-11-14T13:04:28.000+07:00"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "sha": "da86eea",
+      "message": "feat(style): change height logo",
+      "date": "2026-11-13T11:28:28.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "d991773",
+      "message": "feat: add barbeque.nvim",
+      "date": "2026-11-11T16:26:49.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "127b066",
+      "message": "feat: choose tokyonight as main scheme",
+      "date": "2026-11-11T16:26:29.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "dac7fb7",
+      "message": "fix: clear stacking scheme",
+      "date": "2026-11-11T16:26:06.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "a04e9e7",
+      "message": "feat: add lazygit to snacks",
+      "date": "2026-11-11T15:36:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "c9512b9",
+      "message": "feat: change lua line shape to rounded",
+      "date": "2026-11-11T10:17:13.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "a2bd8fa",
+      "message": "feat: add tokyonight scheme to nvim",
+      "date": "2026-11-11T10:16:34.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "0945426",
+      "message": "feat: update lua line after changing to neotree",
+      "date": "2026-11-11T09:00:03.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "f05fbce",
+      "message": "feat: change from snacks to neotree",
+      "date": "2026-11-11T08:59:30.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "0d0760a",
+      "message": "feat: push init",
+      "date": "2026-11-11T08:58:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "ea6ada8",
+      "message": "Update README to include 'Also skilled in' phrase",
+      "date": "2026-10-31T11:55:52.000+07:00"
+    },
+    {
+      "repo": "ilydien/ESP32-ClockStation",
+      "sha": "bda77b6",
+      "message": "feat: edit clock page",
+      "date": "2026-10-23T14:50:06.000+07:00"
+    },
+    {
+      "repo": "ilydien/ESP32-ClockStation",
+      "sha": "0ff79cc",
+      "message": "feat: add main configuration, and wifi",
+      "date": "2026-10-23T07:50:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/Postgre-HighAvailability",
+      "sha": "15df9f3",
+      "message": "feat: change the architecture",
+      "date": "2026-10-18T18:22:16.000+07:00"
+    },
+    {
+      "repo": "ilydien/Postgre-HighAvailability",
+      "sha": "0908aa8",
+      "message": "feat: add sharding, auto failover and HAproxy routing",
+      "date": "2026-10-18T16:20:35.000+07:00"
+    },
+    {
+      "repo": "ilydien/API-Benchmark-Kel-2",
+      "sha": "4c3d7e6",
+      "message": "docs: add env example",
+      "date": "2026-09-03T10:51:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/API-Benchmark-Kel-2",
+      "sha": "6a6813d",
+      "message": "feat: point loctus to file dir",
+      "date": "2026-09-03T10:47:43.000+07:00"
+    },
+    {
+      "repo": "ilydien/API-Benchmark-Kel-2",
+      "sha": "4cb5e19",
+      "message": "feat: add core API and file Generato",
+      "date": "2026-09-03T10:46:52.000+07:00"
+    },
+    {
+      "repo": "ilydien/API-Benchmark-Kel-2",
+      "sha": "7351a36",
+      "message": "feat: add ports to compose",
+      "date": "2026-09-03T10:46:19.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "5138090",
+      "message": "feat: adjust shadow",
+      "date": "2026-09-02T14:38:44.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "288da8f",
+      "message": "feat: turn off blur",
+      "date": "2026-09-02T14:37:57.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "425b74c",
+      "message": "Merge pull request #3 from ilydien/dev",
+      "date": "2026-07-03T18:56:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "370e2e2",
+      "message": "fix: add fallback ws to rest poll",
+      "date": "2026-07-03T18:54:15.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "8843c46",
+      "message": "Merge pull request #2 from ilydien/dev",
+      "date": "2026-07-03T15:43:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "0bbae61",
+      "message": "feat: add model matrix",
+      "date": "2026-07-03T15:39:45.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "6dc53fd",
+      "message": "Merge pull request #1 from ilydien/dev",
+      "date": "2026-06-29T18:29:05.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "194cbfb",
+      "message": "Merge branch 'master' into dev",
+      "date": "2026-06-29T18:28:55.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "6760abd",
+      "message": "docs: update readme",
+      "date": "2026-06-29T18:21:56.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "8dd64c1",
+      "message": "feat: add dashboard + alerting + fix sum problem and inconsistency",
+      "date": "2026-06-29T18:18:38.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "1d10650",
+      "message": "fix: fix volatility kpi and add scheduler for batch processing",
+      "date": "2026-06-19T12:44:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "09a66d2",
+      "message": "feat: add moduls & readme",
+      "date": "2026-06-19T10:39:24.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "c241f56",
+      "message": "feat: adjust font collor",
+      "date": "2026-06-12T06:14:59.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "1e21969",
+      "message": "fix: fix prefect ui problem",
+      "date": "2026-06-06T14:00:41.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "4c7c3b6",
+      "message": "fix: fix some error service",
+      "date": "2026-06-06T13:42:48.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "9a72ba1",
+      "message": "fix: fix arm problem",
+      "date": "2026-06-06T13:15:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "ce74954",
+      "message": "fix: fix dragonfly pull image proble",
+      "date": "2026-06-06T12:50:39.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "6dc8015",
+      "message": "fix: fix dragonfly pull image",
+      "date": "2026-06-06T12:48:45.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "55745ed",
+      "message": "fix: fix dragonfly pull image problem",
+      "date": "2026-06-06T12:42:30.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "47383e4",
+      "message": "feat: add batch model machine learning",
+      "date": "2026-06-06T12:30:07.000+07:00"
+    },
+    {
+      "repo": "ilydien/Gold-Prediction",
+      "sha": "2f54019",
+      "message": "feat: move garage to person 2",
+      "date": "2026-06-06T09:00:12.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "2ae317f",
+      "message": "feat: update deprecated feature after syu",
+      "date": "2026-06-03T14:06:29.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "086fa56",
+      "message": "Remove top languages stats from README",
+      "date": "2026-06-02T13:14:46.000+07:00"
+    },
+    {
+      "repo": "ilydien/Gold-Prediction",
+      "sha": "e930491",
+      "message": "Remove empty code block from README",
+      "date": "2026-06-01T17:11:23.000+07:00"
+    },
+    {
+      "repo": "ilydien/Gold-Prediction",
+      "sha": "cc49124",
+      "message": "feat: init project",
+      "date": "2026-06-01T17:10:40.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "c9a9abb",
+      "message": "feat: change colors and opacity inactive borders",
+      "date": "2026-05-31T19:00:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "4a398b9",
+      "message": "fix: inccrease touchpad dpi input",
+      "date": "2026-05-30T17:58:54.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "48e7c77",
+      "message": "feat: add prefect",
+      "date": "2026-05-30T16:42:12.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "f28b8ee",
+      "message": "feat: add grafana",
+      "date": "2026-05-30T16:32:22.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "7301cb2",
+      "message": "feat: add ml model",
+      "date": "2026-05-30T16:32:03.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "48d6bb2",
+      "message": "fead: add ingestor for tickers",
+      "date": "2026-05-30T16:31:43.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "6988013",
+      "message": "feat: add database",
+      "date": "2026-05-30T16:31:13.000+07:00"
+    },
+    {
+      "repo": "ilydien/DXY-Volatility-Predictor",
+      "sha": "73f2d5a",
+      "message": "feat: init prerequisite",
+      "date": "2026-05-30T16:30:52.000+07:00"
+    },
+    {
+      "repo": "ilydien/Grafana-Alerting-Implementation",
+      "sha": "fa47198",
+      "message": "docs: update docs",
+      "date": "2026-05-29T14:50:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/Grafana-Alerting-Implementation",
+      "sha": "fb0dab0",
+      "message": "docs: update docs",
+      "date": "2026-05-29T14:49:34.000+07:00"
+    },
+    {
+      "repo": "ilydien/Grafana-Alerting-Implementation",
+      "sha": "06171ea",
+      "message": "docs: update docs",
+      "date": "2026-05-29T14:47:58.000+07:00"
+    },
+    {
+      "repo": "ilydien/Grafana-Alerting-Implementation",
+      "sha": "a22434d",
+      "message": "docs: add readme",
+      "date": "2026-05-29T14:46:07.000+07:00"
+    },
+    {
+      "repo": "ilydien/Grafana-Alerting-Implementation",
+      "sha": "985d990",
+      "message": "feat: add trransaction endpoint",
+      "date": "2026-05-27T19:39:26.000+07:00"
+    },
+    {
+      "repo": "ilydien/Grafana-Alerting-Implementation",
+      "sha": "6c0de16",
+      "message": "feat: add data generator",
+      "date": "2026-05-27T19:38:51.000+07:00"
+    },
+    {
+      "repo": "ilydien/Grafana-Alerting-Implementation",
+      "sha": "8986173",
+      "message": "feat: init project",
+      "date": "2026-05-27T18:54:03.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "d425a84",
+      "message": "Update README.md",
+      "date": "2026-05-25T15:09:05.000+07:00"
+    },
+    {
+      "repo": "ilydien/Minio-Implementation",
+      "sha": "afba9fe",
+      "message": "docs: add readme",
+      "date": "2026-05-25T14:38:20.000+07:00"
+    },
+    {
+      "repo": "ilydien/CDC-Implementation",
+      "sha": "eae06e3",
+      "message": "feat: add readme",
+      "date": "2026-05-25T14:34:55.000+07:00"
+    },
+    {
+      "repo": "ilydien/CDC-Implementation",
+      "sha": "4898035",
+      "message": "feat: add connectors for 1st n 2nd devices",
+      "date": "2026-05-25T14:32:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/CDC-Implementation",
+      "sha": "fb18132",
+      "message": "feat: add jbdc connector for postgres",
+      "date": "2026-05-25T14:31:39.000+07:00"
+    },
+    {
+      "repo": "ilydien/CDC-Implementation",
+      "sha": "1f21b64",
+      "message": "feat: setup for debezium and kafka on 2nd device",
+      "date": "2026-05-25T14:31:12.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "dec90ce",
+      "message": "fix: adjust window border colors",
+      "date": "2026-05-25T11:19:15.000+07:00"
+    },
+    {
+      "repo": "ilydien/Minio-Implementation",
+      "sha": "14ce364",
+      "message": "feat: trying minio",
+      "date": "2026-05-25T08:17:56.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "a62305a",
+      "message": "fix: change lock screen to hyprlock",
+      "date": "2026-05-17T17:34:51.000+07:00"
+    },
+    {
+      "repo": "ilydien/Rofi",
+      "sha": "6b39ab3",
+      "message": "chore: dump all config",
+      "date": "2026-05-17T14:59:52.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "bd3cfed",
+      "message": "style: adjust lualine shape",
+      "date": "2026-05-17T00:37:08.000+07:00"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "sha": "6194cf9",
+      "message": "style: adjust height n padding logo",
+      "date": "2026-05-17T00:26:48.000+07:00"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "sha": "9c8f819",
+      "message": "style: adjust padding",
+      "date": "2026-05-16T21:02:42.000+07:00"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "sha": "e824952",
+      "message": "feat: change icon",
+      "date": "2026-05-16T21:00:39.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "6a4bf82",
+      "message": "fix: move monitor to the left",
+      "date": "2026-05-15T18:52:54.000+07:00"
+    },
+    {
+      "repo": "ilydien/Rust-Learn",
+      "sha": "2d8d335",
+      "message": "docs: add docs to fourth turn",
+      "date": "2026-05-14T12:47:04.000+07:00"
+    },
+    {
+      "repo": "ilydien/Rust-Learn",
+      "sha": "3a988ed",
+      "message": "feat: add fourth rust turn",
+      "date": "2026-05-14T12:38:03.000+07:00"
+    },
+    {
+      "repo": "ilydien/Rust-Learn",
+      "sha": "4e7010e",
+      "message": "feat: add mutable variable turn",
+      "date": "2026-05-14T12:20:46.000+07:00"
+    },
+    {
+      "repo": "ilydien/Rust-Learn",
+      "sha": "29d60ea",
+      "message": "feat: add third rust turn",
+      "date": "2026-05-14T08:59:45.000+07:00"
+    },
+    {
+      "repo": "ilydien/Rust-Learn",
+      "sha": "5d72bd8",
+      "message": "feat: add second rust turn",
+      "date": "2026-05-13T18:43:30.000+07:00"
+    },
+    {
+      "repo": "ilydien/Rust-Learn",
+      "sha": "6de7f49",
+      "message": "feat: add first rust turn",
+      "date": "2026-05-13T18:42:36.000+07:00"
+    },
+    {
+      "repo": "ilydien/Rust-Learn",
+      "sha": "4d5ec3b",
+      "message": "feat: add config to repo",
+      "date": "2026-05-13T18:42:01.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "98f0140",
+      "message": "fix: adjust wallpaper keybind",
+      "date": "2026-05-13T16:31:29.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "23ab247",
+      "message": "fix: remove 5 mins lockscreen",
+      "date": "2026-05-13T09:07:57.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "ae7e80a",
+      "message": "feat: add datetime to lualine plugin",
+      "date": "2026-05-12T20:02:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "f04a16a",
+      "message": "feat: adjust search tool to fuzzle",
+      "date": "2026-05-12T11:34:14.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "ff74f4e",
+      "message": "fix: disable neotree plugin",
+      "date": "2026-05-12T10:58:49.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "b955735",
+      "message": "Update headings and format in README.md",
+      "date": "2026-05-11T02:12:25.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "75c86c8",
+      "message": "Update README to include GitHub stats",
+      "date": "2026-05-11T02:09:22.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "c6c1650",
+      "message": "Update README.md",
+      "date": "2026-05-11T01:18:30.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "2b616bb",
+      "message": "Update README.md",
+      "date": "2026-05-11T01:17:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "fdd8676",
+      "message": "Update README.md formatting and add Neovim",
+      "date": "2026-05-11T01:14:48.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "5fa7c94",
+      "message": "Remove CachyOS logo from README",
+      "date": "2026-05-11T01:13:12.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "167a8dd",
+      "message": "Update Instagram link and image width in README",
+      "date": "2026-05-11T01:12:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "5f2db86",
+      "message": "Add 'About Me' section to README",
+      "date": "2026-05-11T01:11:20.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "a549326",
+      "message": "Remove unnecessary paragraph tag in README",
+      "date": "2026-05-11T01:10:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "96f6145",
+      "message": "Revamp language & tools section in README",
+      "date": "2026-05-11T01:09:53.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "17fd7c4",
+      "message": "Update README.md with additional sections",
+      "date": "2026-05-11T01:07:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "f863c26",
+      "message": "Update interests and skills in README.md",
+      "date": "2026-05-11T01:07:25.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "e80712b",
+      "message": "Update README.md",
+      "date": "2026-05-11T01:06:32.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "8e69177",
+      "message": "Revise README structure and add stats section",
+      "date": "2026-05-11T01:04:00.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "c5fa92a",
+      "message": "Add education information to README",
+      "date": "2026-05-11T01:00:56.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "c6be302",
+      "message": "Change streak stats theme and remove activity graph",
+      "date": "2026-05-11T00:59:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "daa4af4",
+      "message": "Update image widths and contact information in README",
+      "date": "2026-05-11T00:58:43.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "368cdba",
+      "message": "Reduce image width in README.md",
+      "date": "2026-05-11T00:56:52.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "0b0a2a9",
+      "message": "Clean up README stats section",
+      "date": "2026-05-11T00:56:16.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "9d4213c",
+      "message": "Enhance README with stats and skills sections",
+      "date": "2026-05-11T00:55:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "cacd06b",
+      "message": "Add GitHub Streak badge to README",
+      "date": "2026-05-11T00:53:41.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "a490f0d",
+      "message": "Remove duplicate stats image",
+      "date": "2026-05-11T00:51:46.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "2da3653",
+      "message": "Update GitHub stats image in README",
+      "date": "2026-05-11T00:51:00.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "08bb68a",
+      "message": "Update README.md",
+      "date": "2026-05-11T00:44:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "c5560c1",
+      "message": "Add Elysia.js badge to README",
+      "date": "2026-05-11T00:42:23.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "109b09b",
+      "message": "Delete 'Find Me' section from README",
+      "date": "2026-05-11T00:41:05.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "d6707d8",
+      "message": "Refactor README with updated stats and skills",
+      "date": "2026-05-11T00:39:22.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "64ebad5",
+      "message": "Update README.md",
+      "date": "2026-05-11T00:38:25.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "e0af4e1",
+      "message": "Update GitHub stats images in README",
+      "date": "2026-05-11T00:36:11.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "6b261b7",
+      "message": "fix: update username",
+      "date": "2026-05-11T00:34:57.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "ceba0ed",
+      "message": "Revise README with new sections and formatting",
+      "date": "2026-05-11T00:33:36.000+07:00"
+    },
+    {
+      "repo": "ilydien/ilydien",
+      "sha": "65a5f00",
+      "message": "Initial commit",
+      "date": "2026-05-11T00:25:23.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "65f527e",
+      "message": "fix: adjust keybinds for wallpaper",
+      "date": "2026-05-11T00:13:39.000+07:00"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "sha": "7b5d0f7",
+      "message": "chore: delete cpu & gpu info",
+      "date": "2026-05-10T15:51:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "7c13bcf",
+      "message": "feat: move workspaces 1 to the left",
+      "date": "2026-05-10T15:48:00.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "02aaa7e",
+      "message": "feat: add tokyonight colorscheme",
+      "date": "2026-05-09T22:17:29.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "511db90",
+      "message": "chore: adjust priority kanagawa colorscheme",
+      "date": "2026-05-09T22:16:54.000+07:00"
+    },
+    {
+      "repo": "ilydien/kitty",
+      "sha": "74674d6",
+      "message": "feat: adjust background opacity",
+      "date": "2026-05-09T12:07:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "sha": "91bfdf5",
+      "message": "feat: add gpu profile and adjust logo possition",
+      "date": "2026-05-08T11:35:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "sha": "043aa82",
+      "message": "fix: add me and adjust module possition",
+      "date": "2026-05-08T11:31:04.000+07:00"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "sha": "af7d27d",
+      "message": "chore: delete gpu, swap, disp, and dtime",
+      "date": "2026-05-08T11:12:05.000+07:00"
+    },
+    {
+      "repo": "ilydien/fastfetch",
+      "sha": "032bcd6",
+      "message": "feat: dump the config",
+      "date": "2026-05-08T11:10:14.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "40671b4",
+      "message": "chore: remove misc",
+      "date": "2026-05-07T22:00:21.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "41eb61e",
+      "message": "feat: add kanagawa colorscheme",
+      "date": "2026-05-07T21:08:49.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "42ad226",
+      "message": "feat: add move focused window to another workspaces",
+      "date": "2026-05-07T11:15:23.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "058d21f",
+      "message": "fix: fixed focused window moved to another workspace",
+      "date": "2026-05-07T11:05:54.000+07:00"
+    },
+    {
+      "repo": "ilydien/hyprland",
+      "sha": "18e830f",
+      "message": "chore: dump all config",
+      "date": "2026-05-07T08:51:58.000+07:00"
+    },
+    {
+      "repo": "ilydien/kitty",
+      "sha": "1d22f93",
+      "message": "fix: adjust font size",
+      "date": "2026-05-07T08:38:04.000+07:00"
+    },
+    {
+      "repo": "ilydien/kitty",
+      "sha": "4e9366e",
+      "message": "fix: adjust font",
+      "date": "2026-05-07T08:32:40.000+07:00"
+    },
+    {
+      "repo": "ilydien/kitty",
+      "sha": "f70fda3",
+      "message": "feat: add all config",
+      "date": "2026-05-07T08:14:07.000+07:00"
+    },
+    {
+      "repo": "ilydien/kitty",
+      "sha": "cc91c1c",
+      "message": "chore: dump all",
+      "date": "2026-05-07T00:59:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/kitty",
+      "sha": "e6c0de9",
+      "message": "",
+      "date": "2026-05-07T00:18:55.000+07:00"
+    },
+    {
+      "repo": "ilydien/neovim",
+      "sha": "c7a146d",
+      "message": "chore: push all config",
+      "date": "2026-05-06T03:15:35.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Teori-Proj-1-",
+      "sha": "abf2b6c",
+      "message": "docs: edit readme",
+      "date": "2026-05-01T17:16:52.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Teori-Proj-1-",
+      "sha": "453115b",
+      "message": "docs: add readme",
+      "date": "2026-05-01T17:12:26.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Teori-Proj-1-",
+      "sha": "bc8337d",
+      "message": "docs: add docs to main pipeline step",
+      "date": "2026-04-30T20:22:14.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Teori-Proj-1-",
+      "sha": "b7d148e",
+      "message": "feat: add api fetch check for available data",
+      "date": "2026-04-30T14:45:04.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Teori-Proj-1-",
+      "sha": "64b8488",
+      "message": "feat: add all location state of america",
+      "date": "2026-04-30T14:31:15.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Teori-Proj-1-",
+      "sha": "4764724",
+      "message": "feat: add weather flow request",
+      "date": "2026-04-30T14:30:40.000+07:00"
+    },
+    {
+      "repo": "ilydien/Responsi-IPBD-1",
+      "sha": "5366a1a",
+      "message": "chore: dump all",
+      "date": "2026-04-24T00:24:42.000+07:00"
+    },
+    {
+      "repo": "ilydien/Responsi-IPBD-1",
+      "sha": "af5ffab",
+      "message": "chore: delete unused file",
+      "date": "2026-04-23T13:44:52.000+07:00"
+    },
+    {
+      "repo": "ilydien/Responsi-IPBD-1",
+      "sha": "7eb1565",
+      "message": "fix: fixed prefect docker setup n config",
+      "date": "2026-04-23T13:30:24.000+07:00"
+    },
+    {
+      "repo": "ilydien/Responsi-IPBD-1",
+      "sha": "e0ec722",
+      "message": "feat: add all",
+      "date": "2026-04-23T12:05:35.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Teori-Proj-1-",
+      "sha": "44ff3ac",
+      "message": "first commit",
+      "date": "2026-04-21T12:13:22.000+07:00"
+    },
+    {
+      "repo": "ilydien/praktikum-kda-1",
+      "sha": "5d4f4b8",
+      "message": "first commit",
+      "date": "2026-04-20T12:33:24.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Praktikum1",
+      "sha": "bada502",
+      "message": "Update README.md",
+      "date": "2026-04-07T20:02:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Praktikum1",
+      "sha": "93616d9",
+      "message": "Update README.md",
+      "date": "2026-04-07T19:55:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Praktikum1",
+      "sha": "85cba27",
+      "message": "feat: add upgrade depedencies",
+      "date": "2026-04-07T19:47:58.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Praktikum1",
+      "sha": "15c34d4",
+      "message": "fix: typing on routes blog",
+      "date": "2026-04-07T09:47:02.000+07:00"
+    },
+    {
+      "repo": "ilydien/IPBD-Praktikum1",
+      "sha": "e73f6e2",
+      "message": "first commit",
+      "date": "2026-04-06T23:19:24.000+07:00"
+    },
+    {
+      "repo": "ilydien/RSI-Praktikum_Kelompok4",
+      "sha": "5ab07ea",
+      "message": "feat: add feature get and post for product (#5)",
+      "date": "2026-03-18T12:31:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/RSI-Praktikum_Kelompok4",
+      "sha": "5e11663",
+      "message": "Merge pull request #3 from DienAkbar25/Backend",
+      "date": "2026-03-16T12:10:29.000+07:00"
+    },
+    {
+      "repo": "ilydien/RSI-Praktikum_Kelompok4",
+      "sha": "d9b33d6",
+      "message": "Add Products Schema",
+      "date": "2026-03-16T10:31:06.000+07:00"
+    },
+    {
+      "repo": "ilydien/RSI-Praktikum_Kelompok4",
+      "sha": "8838793",
+      "message": "New Project",
+      "date": "2026-03-16T09:45:05.000+07:00"
+    },
+    {
+      "repo": "ilydien/Librarians",
+      "sha": "2c0d724",
+      "message": "finishing books categories feature",
+      "date": "2026-03-09T20:02:14.000+07:00"
+    },
+    {
+      "repo": "ilydien/Librarians",
+      "sha": "3485397",
+      "message": "working on categories feature pt 2",
+      "date": "2026-03-09T19:42:00.000+07:00"
+    },
+    {
+      "repo": "ilydien/Librarians",
+      "sha": "88afaa7",
+      "message": "working on category feature",
+      "date": "2026-03-07T02:33:14.000+07:00"
+    },
+    {
+      "repo": "ilydien/Librarians",
+      "sha": "a368c2d",
+      "message": "working on promotions feature",
+      "date": "2026-03-05T12:27:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/Librarians",
+      "sha": "092016d",
+      "message": "working on search by genre",
+      "date": "2026-03-05T08:11:57.000+07:00"
+    },
+    {
+      "repo": "ilydien/Librarians",
+      "sha": "b59b9b1",
+      "message": "add genre feature",
+      "date": "2026-03-03T21:53:48.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "48753f2",
+      "message": "Created using Colab",
+      "date": "2025-12-13T19:03:28.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "93aa3fe",
+      "message": "Update README.md",
+      "date": "2025-12-13T13:40:08.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "01fb7c8",
+      "message": "Created using Colab",
+      "date": "2025-12-13T13:04:12.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "34e44a3",
+      "message": "Delete DAA(TRIP_PLANNER).ipynb",
+      "date": "2025-12-13T11:02:34.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "7101125",
+      "message": "Created using Colab",
+      "date": "2025-12-13T11:02:09.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "1bf6227",
+      "message": "Created using Colab",
+      "date": "2025-12-13T11:01:36.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "b79bf1c",
+      "message": "Create LICENSE",
+      "date": "2025-12-13T10:55:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "51a5f8c",
+      "message": "Update README.md",
+      "date": "2025-12-13T10:54:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "9257604",
+      "message": "Update README.md",
+      "date": "2025-12-13T10:53:57.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "231693e",
+      "message": "Update README.md",
+      "date": "2025-12-13T10:53:37.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "c7e7af3",
+      "message": "Update README.md",
+      "date": "2025-12-13T10:50:34.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "ae5ab67",
+      "message": "Update README.md",
+      "date": "2025-12-13T10:49:18.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "2a7a00b",
+      "message": "Update README.md",
+      "date": "2025-12-13T10:48:26.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "627156f",
+      "message": "Update README.md",
+      "date": "2025-12-13T10:47:17.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "8e0ef05",
+      "message": "Update README.md",
+      "date": "2025-12-13T10:46:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "29ed00f",
+      "message": "Add files via upload",
+      "date": "2025-12-13T10:36:25.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "d376347",
+      "message": "Delete DAA(TRIP_PLANNER).ipynb",
+      "date": "2025-12-13T10:35:44.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "7860e9d",
+      "message": "Created using Colab",
+      "date": "2025-12-13T10:33:49.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "4bbb9a2",
+      "message": "Created using Colab",
+      "date": "2025-12-05T09:06:06.000+07:00"
+    },
+    {
+      "repo": "ilydien/DAA_Kelompok1_KelasA",
+      "sha": "8aa4361",
+      "message": "Create README.md",
+      "date": "2025-12-05T09:05:38.000+07:00"
+    }
+  ],
+  "contribute": [
+    {
+      "repo": "yoekesekti/wedlink",
+      "sha": "d434141",
+      "message": "Buat layout responsif di seluruh halaman",
+      "date": "2026-12-16T12:20:01.000+07:00"
+    },
+    {
+      "repo": "yoekesekti/wedlink",
+      "sha": "3ab8145",
+      "message": "Sinkronkan alur prototype dan perbaiki bug state serta validasi",
+      "date": "2026-12-16T12:06:24.000+07:00"
+    },
+    {
+      "repo": "yoekesekti/wedlink",
+      "sha": "059cb38",
+      "message": "Rapikan alur akun, registrasi, dan booking vendor",
+      "date": "2026-12-16T11:49:48.000+07:00"
+    },
+    {
+      "repo": "savitar393/siram",
+      "sha": "4003720",
+      "message": "feat(retrieval,generation): indexing Qdrant + harness B0/B1/B2",
+      "date": "2026-11-30T17:54:36.000+07:00"
+    },
+    {
+      "repo": "savitar393/wadidaw-studio",
+      "sha": "6bfef88",
+      "message": "feat(m4): add m4 output",
+      "date": "2026-11-26T22:13:27.000+07:00"
+    },
+    {
+      "repo": "savitar393/wadidaw-studio",
+      "sha": "401e14f",
+      "message": "feat(ofat): add member 1 run ofat",
+      "date": "2026-11-26T20:57:19.000+07:00"
+    },
+    {
+      "repo": "savitar393/wadidaw-studio",
+      "sha": "99734db",
+      "message": "feat(notebook):add new notebook OFAT",
+      "date": "2026-11-26T17:08:49.000+07:00"
+    },
+    {
+      "repo": "savitar393/wadidaw-studio",
+      "sha": "b884465",
+      "message": "feat(trial): minimize trial due to kaggle contract",
+      "date": "2026-11-24T18:15:54.000+07:00"
+    },
+    {
+      "repo": "savitar393/wadidaw-studio",
+      "sha": "956c533",
+      "message": "feat(notebook): add ablation",
+      "date": "2026-11-24T09:23:43.000+07:00"
+    },
+    {
+      "repo": "savitar393/wadidaw-studio",
+      "sha": "3fc6a61",
+      "message": "feat(notebook): add optune hypertune and 5fold CV",
+      "date": "2026-11-24T08:45:15.000+07:00"
+    },
+    {
+      "repo": "savitar393/wadidaw-studio",
+      "sha": "4a4a3c3",
+      "message": "feat(features): change M1 features from logmel to waveform",
+      "date": "2026-11-22T16:15:02.000+07:00"
+    },
+    {
+      "repo": "savitar393/wadidaw-studio",
+      "sha": "90f82aa",
+      "message": "feat(m4): init push for m4 pretrained w crossattention",
+      "date": "2026-11-14T11:15:56.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "c86f5e4",
+      "message": "feat: migrate FE from REST to GraphQL",
+      "date": "2026-09-27T21:51:32.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "562e738",
+      "message": "fix: depedency slip on return response",
+      "date": "2026-09-27T21:51:01.000+07:00"
+    },
+    {
+      "repo": "stringptr/nlp-rag-kel2",
+      "sha": "f96f381",
+      "message": "feat: change terminal background to follow user background",
+      "date": "2026-09-15T18:16:07.000+07:00"
+    },
+    {
+      "repo": "stringptr/nlp-rag-kel2",
+      "sha": "d7d847d",
+      "message": "feat: change asccii art",
+      "date": "2026-09-15T18:06:08.000+07:00"
+    },
+    {
+      "repo": "stringptr/nlp-rag-kel2",
+      "sha": "540a474",
+      "message": "feat: ascii title",
+      "date": "2026-09-15T17:51:39.000+07:00"
+    },
+    {
+      "repo": "stringptr/nlp-rag-kel2",
+      "sha": "5080bd5",
+      "message": "feat: TUI chatbot",
+      "date": "2026-09-15T17:28:57.000+07:00"
+    },
+    {
+      "repo": "stringptr/nlp-rag-kel2",
+      "sha": "663c791",
+      "message": "fix: model reload at reranking",
+      "date": "2026-09-15T16:41:57.000+07:00"
+    },
+    {
+      "repo": "rrrambatsigma/apiagateway-kelompok1",
+      "sha": "1e04f95",
+      "message": "feat: add docker conf, API with API-Gateway from nginx for reverse proxy",
+      "date": "2026-09-15T12:57:06.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "cc50637",
+      "message": "fix: fix takedown product action on admin side",
+      "date": "2026-06-20T11:26:07.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "cc50637",
+      "message": "fix: fix takedown product action on admin side",
+      "date": "2026-06-20T11:26:07.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "ddff910",
+      "message": "fix: negotiation auto add to cart",
+      "date": "2026-06-18T17:47:59.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "ddff910",
+      "message": "fix: negotiation auto add to cart",
+      "date": "2026-06-18T17:47:59.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "e4f47ac",
+      "message": "fix: fix delivery acceptance n negotiations",
+      "date": "2026-06-18T11:46:40.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "e4f47ac",
+      "message": "fix: fix delivery acceptance n negotiations",
+      "date": "2026-06-18T11:46:40.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "22fd88a",
+      "message": "fix: fix negotiations price on cart",
+      "date": "2026-06-18T08:46:41.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "22fd88a",
+      "message": "fix: fix negotiations price on cart",
+      "date": "2026-06-18T08:46:41.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "dfad9a8",
+      "message": "fix: fix shop n other features on fe",
+      "date": "2026-06-17T21:56:18.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "dfad9a8",
+      "message": "fix: fix shop n other features on fe",
+      "date": "2026-06-17T21:56:18.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "9bbef42",
+      "message": "Merge pull request #25 from prayudahlah/feat/ui-checkouts",
+      "date": "2026-06-09T12:51:19.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "9bbef42",
+      "message": "Merge pull request #25 from prayudahlah/feat/ui-checkouts",
+      "date": "2026-06-09T12:51:19.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "e25e0fb",
+      "message": "feat: implement FSD 06.3",
+      "date": "2026-06-09T12:50:37.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "e25e0fb",
+      "message": "feat: implement FSD 06.3",
+      "date": "2026-06-09T12:50:37.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "51ec1f5",
+      "message": "feat: add checkout statuses on notification",
+      "date": "2026-06-08T16:35:15.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "51ec1f5",
+      "message": "feat: add checkout statuses on notification",
+      "date": "2026-06-08T16:35:15.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "ba543b3",
+      "message": "feat: add fsd 06.2",
+      "date": "2026-06-08T16:17:29.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "ba543b3",
+      "message": "feat: add fsd 06.2",
+      "date": "2026-06-08T16:17:29.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "2e3d2a3",
+      "message": "feat: add checkout page",
+      "date": "2026-06-08T15:39:48.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "2e3d2a3",
+      "message": "feat: add checkout page",
+      "date": "2026-06-08T15:39:48.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "06d23a8",
+      "message": "feat: add ui to item is unavailable",
+      "date": "2026-06-08T14:58:40.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "06d23a8",
+      "message": "feat: add ui to item is unavailable",
+      "date": "2026-06-08T14:58:40.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "e578d5d",
+      "message": "fix: follow up update",
+      "date": "2026-06-08T13:00:08.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "e578d5d",
+      "message": "fix: follow up update",
+      "date": "2026-06-08T13:00:08.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "13bc93c",
+      "message": "fix: update N+1 problem, isAvail",
+      "date": "2026-06-08T12:59:39.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "13bc93c",
+      "message": "fix: update N+1 problem, isAvail",
+      "date": "2026-06-08T12:59:39.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "14b3a6a",
+      "message": "feat: add cart page",
+      "date": "2026-06-08T12:04:32.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "14b3a6a",
+      "message": "feat: add cart page",
+      "date": "2026-06-08T12:04:32.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "3912d09",
+      "message": "fix: add reduce stock and restore stock to checkout",
+      "date": "2026-06-02T13:05:57.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "3912d09",
+      "message": "fix: add reduce stock and restore stock to checkout",
+      "date": "2026-06-02T13:05:57.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "469712c",
+      "message": "feat: add shippment confirmation",
+      "date": "2026-06-02T11:28:43.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "469712c",
+      "message": "feat: add shippment confirmation",
+      "date": "2026-06-02T11:28:43.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "1cb7f4c",
+      "message": "feat: add payment confirmation",
+      "date": "2026-06-02T10:45:04.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "1cb7f4c",
+      "message": "feat: add payment confirmation",
+      "date": "2026-06-02T10:45:04.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "272eb72",
+      "message": "feat: update retrive data for cart",
+      "date": "2026-06-02T10:36:33.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "272eb72",
+      "message": "feat: update retrive data for cart",
+      "date": "2026-06-02T10:36:33.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "b715db4",
+      "message": "feat: add checkout product endpoint",
+      "date": "2026-06-02T10:03:12.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "b715db4",
+      "message": "feat: add checkout product endpoint",
+      "date": "2026-06-02T10:03:12.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "fde3575",
+      "message": "fix: fix prefix API for carts",
+      "date": "2026-06-01T22:33:22.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "fde3575",
+      "message": "fix: fix prefix API for carts",
+      "date": "2026-06-01T22:33:22.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "c53291b",
+      "message": "feat: add view cart, update n delete items in users cart",
+      "date": "2026-06-01T22:19:26.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "c53291b",
+      "message": "feat: add view cart, update n delete items in users cart",
+      "date": "2026-06-01T22:19:26.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku",
+      "sha": "447571b",
+      "message": "feat: add user cart endpoint",
+      "date": "2026-06-01T21:52:24.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/panenku-graphql",
+      "sha": "447571b",
+      "message": "feat: add user cart endpoint",
+      "date": "2026-06-01T21:52:24.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "155c381",
+      "message": "feat: add new dim and fact table",
+      "date": "2026-05-24T14:42:36.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "5eabd9a",
+      "message": "feat: add rolap to warehouse",
+      "date": "2026-05-24T14:37:23.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "abbc4bd",
+      "message": "feat: add new dimention and fact table",
+      "date": "2026-05-24T14:36:05.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "ea8d605",
+      "message": "fix: update some incosistency constraint",
+      "date": "2026-05-19T11:15:39.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "c1c833a",
+      "message": "refactor: change to sqlserver",
+      "date": "2026-05-19T09:55:27.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "82a71a5",
+      "message": "fix: fix constrain on sum table",
+      "date": "2026-05-19T09:40:18.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "5791251",
+      "message": "fix: delete start n end date also duration hours on negotiation table",
+      "date": "2026-05-19T09:33:39.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "10cd297",
+      "message": "feat: add staging ddl schema",
+      "date": "2026-05-19T09:26:54.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "0fe4961",
+      "message": "feat: add dim table to warehouse",
+      "date": "2026-05-19T09:01:37.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "d3472fa",
+      "message": "feat: add users, products, date table dimension",
+      "date": "2026-05-17T11:00:02.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "cc006b9",
+      "message": "chore: move warehousee file directory",
+      "date": "2026-05-16T20:45:46.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "12f1cf1",
+      "message": "feat: add fact_sales to warehouse",
+      "date": "2026-05-16T20:41:00.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "e406736",
+      "message": "feat: add fact_negotiation for warehouse",
+      "date": "2026-05-16T20:39:58.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "de47add",
+      "message": "fix: refactor sum column category",
+      "date": "2026-05-08T15:03:51.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "f1d9d3f",
+      "message": "fix: refactor sum category of data",
+      "date": "2026-05-08T14:42:55.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "255ef89",
+      "message": "fix: fixed some table constrain",
+      "date": "2026-05-07T14:03:39.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "5d4a479",
+      "message": "fix: add auto increment to several transaction table",
+      "date": "2026-05-07T13:03:25.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/mandat-kelompok4",
+      "sha": "c997786",
+      "message": "feat: add transaction DDL and Schemas",
+      "date": "2026-05-07T12:08:44.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "16c5c44",
+      "message": "feat: add register page",
+      "date": "2026-05-07T10:25:49.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "c66f1fa",
+      "message": "feat: add payload to register page",
+      "date": "2026-05-07T10:22:16.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "97f2c25",
+      "message": "feat: add auth controller",
+      "date": "2026-04-12T11:11:20.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "1bb6852",
+      "message": "feat: add auth services:",
+      "date": "2026-04-12T10:57:56.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "4166dc0",
+      "message": "feat: add auth repositories",
+      "date": "2026-04-12T09:04:55.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "6dc1b15",
+      "message": "fix: fix typo validator",
+      "date": "2026-04-12T08:07:45.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "fa4ae9e",
+      "message": "feat: add auth validator",
+      "date": "2026-04-11T22:32:49.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "ea31796",
+      "message": "feat: add hash function",
+      "date": "2026-04-11T21:53:07.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "6787463",
+      "message": "feat: add depedency for security and token",
+      "date": "2026-04-11T21:17:11.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "e814546",
+      "message": "feat: fix event endpoint",
+      "date": "2026-04-05T23:00:36.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "4db0fbf",
+      "message": "feat: add event endpoint",
+      "date": "2026-04-05T22:04:40.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "cfc213b",
+      "message": "Merge pull request #22 from prayudahlah/feat/dto-event",
+      "date": "2026-04-05T17:40:08.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "1106f21",
+      "message": "feat: add update event validator",
+      "date": "2026-04-05T17:38:31.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "f934d4d",
+      "message": "Merge pull request #21 from prayudahlah/feat/dto-event",
+      "date": "2026-04-05T17:00:57.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "ee74791",
+      "message": "feat: add ended time validator for event",
+      "date": "2026-04-05T16:59:03.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "3d17618",
+      "message": "feat: add time validator",
+      "date": "2026-04-05T16:47:27.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "a1070fb",
+      "message": "fix: fix typo for raise value error",
+      "date": "2026-04-04T20:16:01.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "5b6443b",
+      "message": "feat: add create and update for event",
+      "date": "2026-04-04T20:13:50.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "7bbccce",
+      "message": "feat: add DDL for user table",
+      "date": "2026-04-04T17:49:47.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "cb46c22",
+      "message": "Merge pull request #13 from prayudahlah/refactor/fix-directory",
+      "date": "2026-04-04T14:05:23.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "f261a56",
+      "message": "refactor: deleting database",
+      "date": "2026-04-04T14:00:45.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "9509fae",
+      "message": "refactor: database directory",
+      "date": "2026-04-04T13:46:18.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "3bdc201",
+      "message": "refactor: database directory",
+      "date": "2026-04-04T13:46:18.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "95f1781",
+      "message": "Merge pull request #2 from prayudahlah/feat/ddl-account",
+      "date": "2026-04-04T11:42:52.000+07:00"
+    },
+    {
+      "repo": "prayudahlah/rsi2-kelompok4",
+      "sha": "bc586ca",
+      "message": "feat: ddl event & init alembic",
+      "date": "2026-04-04T11:12:44.000+07:00"
+    },
+    {
+      "repo": "najmasya/librarians-app",
+      "sha": "2c0d724",
+      "message": "finishing books categories feature",
+      "date": "2026-03-09T20:02:14.000+07:00"
+    },
+    {
+      "repo": "najmasya/librarians-app",
+      "sha": "3485397",
+      "message": "working on categories feature pt 2",
+      "date": "2026-03-09T19:42:00.000+07:00"
+    },
+    {
+      "repo": "najmasya/librarians-app",
+      "sha": "88afaa7",
+      "message": "working on category feature",
+      "date": "2026-03-07T02:33:14.000+07:00"
+    },
+    {
+      "repo": "najmasya/librarians-app",
+      "sha": "a368c2d",
+      "message": "working on promotions feature",
+      "date": "2026-03-05T12:27:18.000+07:00"
+    },
+    {
+      "repo": "najmasya/librarians-app",
+      "sha": "092016d",
+      "message": "working on search by genre",
+      "date": "2026-03-05T08:11:57.000+07:00"
+    },
+    {
+      "repo": "najmasya/librarians-app",
+      "sha": "b59b9b1",
+      "message": "add genre feature",
+      "date": "2026-03-03T21:53:48.000+07:00"
+    },
+    {
+      "repo": "fatihdzaki01/GelarRasa_ML",
+      "sha": "9ca1d56",
+      "message": "Merge pull request #3 from fatihdzaki01/Lolo-Enak-Banget-Crot-Banyak",
+      "date": "2025-11-10T14:14:33.000+07:00"
+    },
+    {
+      "repo": "fatihdzaki01/GelarRasa_ML",
+      "sha": "aeab394",
+      "message": "Created using Colab",
+      "date": "2025-11-10T14:13:58.000+07:00"
+    },
+    {
+      "repo": "fatihdzaki01/GelarRasa_ML",
+      "sha": "9f8fd1e",
+      "message": "Created using Colab",
+      "date": "2025-11-10T14:04:27.000+07:00"
+    },
+    {
+      "repo": "fatihdzaki01/GelarRasa_ML",
+      "sha": "550b851",
+      "message": "Created using Colab",
+      "date": "2025-11-08T14:21:17.000+07:00"
+    },
+    {
+      "repo": "fatihdzaki01/GelarRasa_ML",
+      "sha": "105ca8f",
+      "message": "Merge pull request #2 from fatihdzaki01/Lolo-Enak-Banget-Crot-Banyak",
+      "date": "2025-11-08T14:19:46.000+07:00"
+    },
+    {
+      "repo": "fatihdzaki01/GelarRasa_ML",
+      "sha": "c046c24",
+      "message": "Created using Colab",
+      "date": "2025-11-08T14:18:52.000+07:00"
     }
   ]
 }
