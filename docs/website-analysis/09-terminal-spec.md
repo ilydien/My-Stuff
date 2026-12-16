@@ -129,7 +129,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Jumlah kartu | 5 proyek (1 tengah + 2 kiri + 2 kanan, kartu terluar terpotong tepi viewport) |
 | Mode tampilan | toggle wheel/grid di kanan atas, tersimpan di `localStorage` (`work-view`) |
 | Mobile | < 860 px → grid satu kolom, toggle & counter disembunyikan |
-| Vim motions | `h` / `l` = proyek sebelumnya / berikutnya (`←` / `→` tetap jalan; hanya saat wheel terlihat, repeat diabaikan); `j` / `k` = scroll halaman turun / naik 90 px (halus; `instant` saat reduced-motion). Diabaikan saat fokus di input/textarea/contenteditable |
+| Vim motions | `h` / `l` = proyek sebelumnya / berikutnya; **ditahan = bergulir terus** (langkah pertama langsung, lalu tiap 260 ms setelah jeda 250 ms, berhenti saat keyup/blur/tab tersembunyi); `←` / `→` tetap jalan; `j` / `k` = scroll halaman turun / naik 90 px (halus; `instant` saat reduced-motion). Diabaikan saat fokus di input/textarea/contenteditable |
 
 ### Catatan penyelarasan dengan referensi
 

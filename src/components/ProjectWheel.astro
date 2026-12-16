@@ -287,6 +287,37 @@ import { projects } from "../data/site";
 
     cards.forEach((card, i) => card.addEventListener("click", () => goTo(i)));
 
+    // Tahan h / l: langkah pertama langsung, lalu berulang tiap HOLD_INTERVAL
+    // sampai tombol dilepas (keyup / window blur / tab disembunyikan).
+    const HOLD_DELAY = 250;
+    const HOLD_INTERVAL = 260;
+    let holdTimer = 0;
+    let holdDir = 0;
+    const held = new Set<string>();
+
+    const stopHold = () => {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        clearInterval(holdTimer);
+        holdTimer = 0;
+      }
+      holdDir = 0;
+    };
+
+    const stepDir = (dir: number) =>
+      goTo(dir > 0 ? (active + 1) % n : (active - 1 + n) % n);
+
+    const startHold = (dir: number) => {
+      stopHold();
+      holdDir = dir;
+      stepDir(dir);
+      holdTimer = window.setTimeout(() => {
+        const d = holdDir;
+        if (!d) return;
+        holdTimer = window.setInterval(() => stepDir(d), HOLD_INTERVAL);
+      }, HOLD_DELAY);
+    };
+
     const isTyping = (t: EventTarget | null) => {
       const el = t as HTMLElement | null;
       if (!el || !el.tagName) return false;
@@ -297,16 +328,22 @@ import { projects } from "../data/site";
 
     stage.addEventListener("keydown", (e) => {
       const k = e.key;
+      const isHoldKey = k === "h" || k === "l";
       const next = k === "ArrowRight" || k === "l";
       const prev = k === "ArrowLeft" || k === "h";
       if (!next && !prev) return;
       e.preventDefault();
-      // vim motion: tahan tombol tidak melesat
-      if (e.repeat && (k === "h" || k === "l")) return;
+      if (isHoldKey) {
+        if (e.repeat) return;
+        held.add(k);
+        startHold(k === "l" ? 1 : -1);
+        return;
+      }
       goTo(next ? (active + 1) % n : (active - 1 + n) % n);
     });
 
-    // Vim motions h / l: pindah proyek tanpa perlu fokus ke stage.
+    // Vim motions h / l: pindah proyek tanpa perlu fokus ke stage;
+    // tahan = kartu bergulir terus sampai dilepas.
     document.addEventListener("keydown", (e) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key !== "h" && e.key !== "l") return;
@@ -314,7 +351,25 @@ import { projects } from "../data/site";
       if (!stage.offsetParent) return; // hanya saat wheel terlihat
       e.preventDefault();
       if (e.repeat) return;
-      goTo(e.key === "l" ? (active + 1) % n : (active - 1 + n) % n);
+      held.add(e.key);
+      startHold(e.key === "l" ? 1 : -1);
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.key !== "h" && e.key !== "l") return;
+      held.delete(e.key);
+      if (held.size === 0) stopHold();
+    });
+
+    window.addEventListener("blur", () => {
+      held.clear();
+      stopHold();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        held.clear();
+        stopHold();
+      }
     });
 
     // Scroll roda mouse / trackpad: satu langkah per nothc, tanpa batas.
