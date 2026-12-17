@@ -45,7 +45,17 @@ const total = String(projects.length).padStart(2, "0");
       {
         projects.map((p) => (
           <article class="work-tile">
-            <div class="work-tile-media" aria-hidden="true"></div>
+            <div class="work-tile-media" aria-hidden={p.image ? undefined : "true"}>
+              {p.image && (
+                <img
+                  class="work-tile-img"
+                  src={p.image}
+                  alt={`${p.title} screenshot`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+            </div>
             <div class="work-tile-body">
               <h2 class="work-tile-title">{p.title}</h2>
               <p class="work-tile-desc">{p.summary}</p>
@@ -99,7 +109,7 @@ const total = String(projects.length).padStart(2, "0");
     let gTimer: number | null = null;
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat) return;
-      if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog]")?.open)
+      if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog], [data-image-dialog]")?.open)
         return;
       const key = e.key.toLowerCase();
       if (key !== "g" && key !== "f") return;

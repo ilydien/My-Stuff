@@ -19,7 +19,7 @@ const fallbackRepo =
     {
       projects.map((p, i) => (
         <button
-          class="wheel-card"
+          class:list={["wheel-card", p.image && "wheel-card--image"]}
           type="button"
           role="option"
           data-card
@@ -67,6 +67,19 @@ const fallbackRepo =
       ))
     }
   </div>
+
+  <dialog
+    class="keyhelp-dialog image-dialog"
+    data-image-dialog
+    tabindex="-1"
+    aria-label="preview gambar"
+  >
+    <div class="keyhelp-box image-dialog-box">
+      <div class="image-dialog-body">
+        <img class="image-dialog-img" data-image-preview src="" alt="" />
+      </div>
+    </div>
+  </dialog>
 </div>
 
 <script>
@@ -76,6 +89,8 @@ const fallbackRepo =
     const cards = [...root.querySelectorAll<HTMLButtonElement>("[data-card]")];
     const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
     const current = document.querySelector<HTMLElement>("[data-current]");
+    const imageDialog = root.querySelector<HTMLDialogElement>("[data-image-dialog]");
+    const previewImg = imageDialog?.querySelector<HTMLImageElement>("[data-image-preview]");
     const n = cards.length;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -277,7 +292,41 @@ const fallbackRepo =
       kick();
     };
 
-    cards.forEach((card, i) => card.addEventListener("click", () => goTo(i)));
+    let lastImageFocus: HTMLElement | null = null;
+    const openImage = (card: HTMLButtonElement) => {
+      if (!imageDialog || !previewImg) return;
+      const thumb = card.querySelector<HTMLImageElement>(".term-img");
+      const src = thumb?.getAttribute("src");
+      if (!src) return;
+      const title = card.getAttribute("aria-label") || "preview";
+      lastImageFocus = document.activeElement as HTMLElement | null;
+      previewImg.src = src;
+      previewImg.alt = `${title} screenshot`;
+      imageDialog.setAttribute("aria-label", `${title} screenshot`);
+      imageDialog.showModal();
+      document.documentElement.classList.add("image-open");
+      imageDialog.focus();
+    };
+
+    if (imageDialog) {
+      imageDialog.addEventListener("click", (e) => {
+        if (e.target === imageDialog) imageDialog.close();
+      });
+      imageDialog.addEventListener("close", () => {
+        document.documentElement.classList.remove("image-open");
+        lastImageFocus?.focus?.();
+      });
+    }
+
+    cards.forEach((card, i) =>
+      card.addEventListener("click", () => {
+        if (i === active && card.classList.contains("wheel-card--image")) {
+          openImage(card);
+          return;
+        }
+        goTo(i);
+      })
+    );
 
     // Tahan h / l: langkah pertama langsung, lalu berulang tiap HOLD_INTERVAL
     // sampai tombol dilepas (keyup / window blur / tab disembunyikan).
@@ -331,7 +380,7 @@ const fallbackRepo =
     // tahan = kartu bergulir terus sampai dilepas.
     document.addEventListener("keydown", (e) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog]")?.open)
+      if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog], [data-image-dialog]")?.open)
         return;
       if (e.key !== "h" && e.key !== "l") return;
       if (isTyping(e.target)) return;

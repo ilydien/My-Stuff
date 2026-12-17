@@ -127,6 +127,7 @@ dipindah ke `/contact` (urutannya: `$ cd contact/`, `$ cat why-hire-me.md`,
 | Feather | hanya overlay bawah 10%; tepi kiri/kanan mengandalkan clipping viewport (sama seperti referensi) |
 | Halo & outline | Halo `box-shadow: 0 0 40px 22px var(--bg)` di `.wheel-card::before` dan outline 1 px (`--fg` 45%) hanya di `.wheel-card::after` kartu terpilih; kartu lain `border-color: transparent` (tanpa outline); outline fade-in bersamaan zoom (`opacity 380 ms var(--wheel-ease)`), fade-out 240 ms saat keluar tengah |
 | Teks metrik kartu | `.term-metric` (judul singkat di kartu wheel) 22 px (18 px di ≤1100 px) — `opacity: 0` saat kartu `aria-selected="true"`, transisi `opacity 380 ms var(--wheel-ease)`; **alignment mengikuti sisi**: `data-side="right"` → `text-align: right`, `data-side="left"` → `text-align: left` (dihitung dari `u < 2,5`) |
+| Gambar kartu wheel | bila proyek punya `image`: `.term--image` + `.term-img` full-bleed `object-fit: cover` `object-position: center top`; kartu samping memakai scrim gradasi gelap di bawah judul singkat, kartu tengah (`aria-selected="true"`) tanpa scrim/teks sehingga screenshot bersih dengan outline + halo; klik kartu terpilih yang punya gambar (`cursor: zoom-in`, `.wheel-card--image`) membuka dialog preview gambar (native `<dialog>` bergaya dialog keybind: border 2px, latar solid `--bg`, hanya gambar tanpa header/judul/prompt/tombol `esc`; tutup via `Esc`/klik backdrop; `aria-label` proyek + "screenshot"; fokus kembali ke kartu; scroll dikunci; shortcut lain diabaikan selama terbuka) |
 | Navigasi | klik kartu, scroll roda mouse/trackpad (tanpa batas, dua arah); counter `01 / 05` di kanan atas |
 | Detail | di bawah wheel: judul, baris stack + ikon GitHub di sampingnya (link repo proyek bila `repo` diisi; fallback profil GitHub), kotak deskripsi + metrik |
 | Jumlah kartu | 8 proyek; 5 tampil sekaligus (1 tengah + 2 kiri + 2 kanan), kartu lain di luar slot tepi (fade keluar/masuk 0,5 slot, `opacity 0` & `pointer-events: none`) |
@@ -172,7 +173,16 @@ Perbedaan penting dari versi sebelumnya:
 - Page head bergaya diary: `$ ls projects/` + judul `project` (tanpa deskripsi).
 - Toggle wheel/grid dan counter `01 / 05` diletakkan sejajar judul di sisi kanan.
 - Tombol ganti tampilan: ikon grid (mode wheel) / ikon wheel (mode grid), persist di `localStorage`; shortcut `g` → grid, `f` → wheel/film.
-- Mode grid: 2 kolom (desktop), kartu berisi slot media kosong 220px (calon gambar proyek, tanpa judul singkat), judul lengkap, deskripsi, stack, metrik; `.work-view` mode grid memakai `padding: 48px clamp(32px, 6vw, 88px) 64px` sehingga jarak judul→kartu ±80px dan padding kiri/kanan simetris.
+- Mode grid: 2 kolom (desktop), kartu berisi slot media 220px (gambar proyek bila field `image` diisi; `object-fit: cover`, `object-position: center top`; kosong bila tidak ada — OntoRAG memakai `/projects/ontorag-career.png`, RuneTerraG memakai `/projects/runeterrag.webp`, Panenku memakai `/projects/panenku.webp`), judul lengkap, deskripsi, stack, metrik; `.work-view` mode grid memakai `padding: 48px clamp(32px, 6vw, 88px) 64px` sehingga jarak judul→kartu ±80px dan padding kiri/kanan simetris.
+
+### Halaman diary
+
+- Detail diary memakai header `.diary-head`: prompt `$ cat diary/<file>.md`, lalu `<time class="diary-date">` 12 px di atas judul `.page-title` 30 px.
+- Isi artikel memakai `<article class="diary-article"><div class="prose">` **tanpa kotak card**, mengikuti ritme artikel referensi: paragraf 15 px / line-height 1,75 / margin 20 px; `h2` 24 px / 32 px weight 600 warna `--term` margin 40/16; `h3` 18 px / 28 px weight 600 warna `--term` margin 32/12; `h4` 15 px weight 600.
+- Dukungan konten: `figure` + `figcaption` (gambar lebar penuh, border 1 px, radius 4 px, caption 11 px centered), `.figure-placeholder` (kotak dashed `aspect-ratio: 16/9`, latar `--card`, label `tempat gambar` untuk template), `.figure-grid` 2 kolom (stack 1 kolom ≤640 px), `blockquote`/callout (padding 20/24 px, border kiri 2 px `--term`, latar `--term` 6%, teks 14 px italic), link `--term` underline, inline `code` ber-border.
+- `about-me` tidak lagi menampilkan blok `stack.log` / `experience.log`; isinya murni artikel editorial.
+- `DiaryTree` tetap di kanan luar kolom konten dan otomatis membaca `h2`/`h3`/`h4`/`[data-toc]`.
+- Template diary baru: `src/pages/diary/_template.astro` — prefix `_` diabaikan router Astro sehingga **tidak ikut build/tampil di web**; berisi header/tanggal, sub-bab `h2`/`h3`, figure dengan `.figure-placeholder` (1 gambar & grid 2 gambar), dua block `blockquote`, list, komentar langkah menyalin ke `<slug>.astro`, menambah entri di `diary/index.astro`, dan menyimpan gambar di `public/diary/`.
 
 ### Dev server
 

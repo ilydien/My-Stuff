@@ -80,6 +80,8 @@ export type Project = {
   shortTitle: string;
   metric: string;
   repo?: string;
+  /** Screenshot untuk slot media kartu grid. */
+  image?: string;
   stack: string[];
   summary: string;
   metrics: { value: string; label: string }[];
@@ -93,6 +95,7 @@ export const projects: Project[] = [
     shortTitle: "runeterrag",
     metric: "0.748 nDCG@10",
     repo: "https://github.com/ilydien/runeterrag",
+    image: "/projects/runeterrag.webp",
     stack: ["Python", "FastAPI", "Neo4j", "Qdrant", "Astro", "Docker"],
     summary:
       "Hybrid GraphRAG for Legends of Runeterra card knowledge: Neo4j stores entities and relations, Qdrant stores multilingual-e5-large embeddings, and vector retrieval is fused with text-to-Cypher via RRF to produce answers cited with cardCode.",
@@ -133,6 +136,7 @@ export const projects: Project[] = [
     shortTitle: "ontorag",
     metric: "O*NET + SWRL",
     repo: "https://github.com/ilydien/job-OntoRAG",
+    image: "/projects/ontorag-career.png",
     stack: [
       "Python",
       "OWLready2",
@@ -249,6 +253,7 @@ export const projects: Project[] = [
     shortTitle: "panenku",
     metric: "B2B · ElysiaJS",
     repo: "https://github.com/prayudahlah/panenku",
+    image: "/projects/panenku.webp",
     stack: [
       "JavaScript",
       "React",

@@ -133,6 +133,8 @@ const groups = [
 
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (document.querySelector<HTMLDialogElement>("[data-image-dialog]")?.open)
+        return;
       if (e.key !== "?") return;
       const el = e.target as HTMLElement | null;
       if (

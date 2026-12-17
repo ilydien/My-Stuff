@@ -184,7 +184,7 @@ const fullTitle = `${title} / ${site.name}`;
       document.addEventListener("keydown", (e) => {
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.repeat)
           return;
-        if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog]")?.open)
+        if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog], [data-image-dialog]")?.open)
           return;
         const path = NAV_KEYS[e.key.toLowerCase()];
         if (!path) return;
@@ -204,7 +204,7 @@ const fullTitle = `${title} / ${site.name}`;
       // Vim motions j / k: scroll halaman turun / naik.
       document.addEventListener("keydown", (e) => {
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-        if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog]")?.open)
+        if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog], [data-image-dialog]")?.open)
           return;
         if (e.key !== "j" && e.key !== "k") return;
         const el = e.target as HTMLElement | null;
@@ -239,7 +239,7 @@ const fullTitle = `${title} / ${site.name}`;
       let lastG = -Infinity;
       document.addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-        if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog]")?.open)
+        if (document.querySelector<HTMLDialogElement>("[data-keyhelp-dialog], [data-image-dialog]")?.open)
           return;
         const el = e.target as HTMLElement | null;
         if (

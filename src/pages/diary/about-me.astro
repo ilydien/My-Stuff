@@ -1,25 +1,24 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import DiaryTree from "../../components/DiaryTree.astro";
-import { experience, capabilities } from "../../data/site";
 ---
 
 <BaseLayout title="about me" description="Catatan tentang siapa saya dan bagaimana saya bekerja.">
-  <section class="page-head">
+  <section class="page-head diary-head">
     <div class="wrap">
       <p class="prompt">
         <span class="dollar">$</span><span class="cmd">cat</span>
         <span class="file">diary/about-me.md</span>
       </p>
+      <time class="diary-date" datetime="2026-12-10">2026-12-10</time>
       <h1 class="page-title">about me</h1>
-      <p class="page-lede">2026-12-10 · placeholder</p>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
     <div class="wrap diary-layout">
       <div class="diary-content">
-        <div class="card">
+        <article class="diary-article">
           <div class="prose">
             <p>
               Saya mulai dari pertanyaan, bukan dari model. Sebelum menulis satu
@@ -38,52 +37,7 @@ import { experience, capabilities } from "../../data/site";
               jauh.
             </p>
           </div>
-        </div>
-
-        <div class="diary-block">
-          <div class="section-head">
-            <p class="prompt" data-toc="stack.log" data-toc-level="2">
-              <span class="dollar">$</span><span class="cmd">cat</span>
-              <span class="file">stack.log</span>
-            </p>
-          </div>
-          <div class="log">
-            {
-              capabilities.map((c) => (
-                <article class="log-entry" data-toc={c.title} data-toc-level="3">
-                  <span class="log-dot" aria-hidden="true" />
-                  <div>
-                    <div class="log-title">{c.title}</div>
-                    <div class="log-meta">{c.items.join(" · ")}</div>
-                  </div>
-                </article>
-              ))
-            }
-          </div>
-        </div>
-
-        <div class="diary-block">
-          <div class="section-head">
-            <p class="prompt" data-toc="experience.log" data-toc-level="2">
-              <span class="dollar">$</span><span class="cmd">cat</span>
-              <span class="file">experience.log</span>
-            </p>
-          </div>
-          <div class="log">
-            {
-              experience.map((e) => (
-                <article class="log-entry" data-toc={e.role} data-toc-level="3">
-                  <span class="log-dot" aria-hidden="true" />
-                  <div>
-                    <div class="log-title">{e.role}</div>
-                    <div class="log-meta">{e.org} · {e.period} · {e.place}</div>
-                    <p class="log-body">{e.body}</p>
-                  </div>
-                </article>
-              ))
-            }
-          </div>
-        </div>
+        </article>
       </div>
 
       <DiaryTree />

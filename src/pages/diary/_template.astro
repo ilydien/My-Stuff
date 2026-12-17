@@ -1,0 +1,122 @@
+---
+/**
+ * TEMPLATE DIARY — TIDAK TAMPIL DI WEB.
+ * File berawalan "_" diabaikan router Astro, jadi tidak ikut build/routing.
+ *
+ * Cara membuat diary baru:
+ * 1. Salin file ini ke src/pages/diary/<slug>.astro
+ * 2. Ganti title, description, nama file pada prompt, tanggal, dan judul.
+ * 3. Tulis cerita di dalam <article class="diary-article"> -> <div class="prose">.
+ * 4. Simpan gambar di public/diary/ (disarankan .webp), lalu panggil
+ *    src="/diary/nama-file.webp" dan isi alt + figcaption.
+ * 5. Tambahkan entri baru ke array `entries` di src/pages/diary/index.astro:
+ *    { slug: "<slug>", title: "...", date: "YYYY-MM-DD", excerpt: "..." }
+ * 6. Heading <h2>/<h3>/<h4> otomatis masuk ke "on this page" (DiaryTree) di kanan.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DiaryTree from "../../components/DiaryTree.astro";
+---
+
+<BaseLayout
+  title="judul diary"
+  description="Ringkasan satu kalimat untuk meta description."
+>
+  <section class="page-head diary-head">
+    <div class="wrap">
+      <p class="prompt">
+        <span class="dollar">$</span><span class="cmd">cat</span>
+        <span class="file">diary/slug-diary.md</span>
+      </p>
+      <time class="diary-date" datetime="2026-12-17">2026-12-17</time>
+      <h1 class="page-title">judul diary</h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap diary-layout">
+      <div class="diary-content">
+        <article class="diary-article">
+          <div class="prose">
+            <p>
+              Paragraf pembuka. Tulis dengan santai dan jujur — ceritakan saja
+              tanpa harus terdengar seperti resume.
+            </p>
+
+            <h2>the early days</h2>
+            <p>
+              Cerita awal: kapan mulai tertarik, apa yang pertama kali bikin
+              penasaran, dan hal-hal kecil yang bikin betah mengutak-atik.
+            </p>
+
+            <!--
+              Tempat gambar placeholder. Saat sudah punya gambar asli, ganti
+              <div class="figure-placeholder"> ... </div> dengan:
+              <img src="/diary/nama-file.webp" alt="Deskripsi isi gambar"
+                   loading="lazy" decoding="async" />
+              (tetap di dalam <figure> yang sama).
+            -->
+            <figure>
+              <div class="figure-placeholder">
+                <strong>tempat gambar</strong>
+                <span>ganti dengan file di public/diary/</span>
+                <code>&lt;img src="/diary/nama-file.webp" alt="..." /&gt;</code>
+              </div>
+              <figcaption>Caption singkat untuk gambar di atas.</figcaption>
+            </figure>
+
+            <h3>side quest</h3>
+            <p>
+              Cerita sampingan: hobi, eksperimen, pekerjaan kecil, atau kejadian
+              menarik yang tidak masuk bagian utama.
+            </p>
+
+            <!-- Contoh dua tempat gambar berdampingan (mobile otomatis stack). -->
+            <div class="figure-grid">
+              <figure>
+                <div class="figure-placeholder">
+                  <strong>tempat gambar 02</strong>
+                  <span>ganti dengan gambar asli</span>
+                </div>
+                <figcaption>Caption gambar kedua.</figcaption>
+              </figure>
+              <figure>
+                <div class="figure-placeholder">
+                  <strong>tempat gambar 03</strong>
+                  <span>ganti dengan gambar asli</span>
+                </div>
+                <figcaption>Caption gambar ketiga.</figcaption>
+              </figure>
+            </div>
+
+            <!-- Contoh block/callout: dua blok seperti ini boleh dipakai. -->
+            <blockquote>
+              <p>
+                tl;dr: tulis ringkasan singkat di sini — satu atau dua kalimat
+                yang langsung menjelaskan inti bagian ini.
+              </p>
+            </blockquote>
+            <blockquote>
+              <p>
+                kalau bagian ini terasa terlalu panjang, cukup baca blok ini
+                dulu; detailnya bisa menyusul.
+              </p>
+            </blockquote>
+
+            <h2>where i am now</h2>
+            <p>
+              Kondisi sekarang: apa yang sedang dikerjakan, apa yang sedang
+              dipelajari, dan ke mana arah yang ingin dituju.
+            </p>
+            <ul>
+              <li>Poin yang ingin ditonjolkan.</li>
+              <li>Poin kedua.</li>
+              <li>Poin ketiga.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <DiaryTree />
+    </div>
+  </section>
+</BaseLayout>

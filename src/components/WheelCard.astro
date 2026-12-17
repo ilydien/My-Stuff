@@ -6,9 +6,21 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const hasImage = Boolean(project.image);
 ---
 
-<div class="term">
+<div class:list={["term", hasImage && "term--image"]}>
+  {
+    project.image && (
+      <img
+        class="term-img"
+        src={project.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
   <div class="term-body">
     <div class="term-metric">{project.shortTitle}</div>
   </div>
