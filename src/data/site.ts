@@ -112,6 +112,7 @@ export const projects: Project[] = [
     shortTitle: "late bus prediction",
     metric: "34 containers",
     repo: "https://github.com/ilydien/late-bus-prediction",
+    image: "/projects/late-bus.webp",
     stack: [
       "Python",
       "Apache Spark",

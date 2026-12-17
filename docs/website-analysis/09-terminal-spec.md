@@ -173,7 +173,7 @@ Perbedaan penting dari versi sebelumnya:
 - Page head bergaya diary: `$ ls projects/` + judul `project` (tanpa deskripsi).
 - Toggle wheel/grid dan counter `01 / 05` diletakkan sejajar judul di sisi kanan.
 - Tombol ganti tampilan: ikon grid (mode wheel) / ikon wheel (mode grid), persist di `localStorage`; shortcut `g` → grid, `f` → wheel/film.
-- Mode grid: 2 kolom (desktop), kartu berisi slot media 220px (gambar proyek bila field `image` diisi; `object-fit: cover`, `object-position: center top`; kosong bila tidak ada — OntoRAG memakai `/projects/ontorag-career.png`, RuneTerraG memakai `/projects/runeterrag.webp`, Panenku memakai `/projects/panenku.webp`), judul lengkap, deskripsi, stack, metrik; `.work-view` mode grid memakai `padding: 48px clamp(32px, 6vw, 88px) 64px` sehingga jarak judul→kartu ±80px dan padding kiri/kanan simetris.
+- Mode grid: 2 kolom (desktop), kartu berisi slot media 220px (gambar proyek bila field `image` diisi; `object-fit: cover`, `object-position: center top`; kosong bila tidak ada — OntoRAG memakai `/projects/ontorag-career.png`, RuneTerraG memakai `/projects/runeterrag.webp`, Panenku memakai `/projects/panenku.webp`, WMATA Late Bus memakai `/projects/late-bus.webp`), judul lengkap, deskripsi, stack, metrik; `.work-view` mode grid memakai `padding: 48px clamp(32px, 6vw, 88px) 64px` sehingga jarak judul→kartu ±80px dan padding kiri/kanan simetris.
 
 ### Halaman diary
 
