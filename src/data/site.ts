@@ -82,6 +82,8 @@ export type Project = {
   repo?: string;
   /** Screenshot untuk slot media kartu grid. */
   image?: string;
+  /** Sembunyikan sementara dari daftar project tanpa menghapus datanya. */
+  hidden?: boolean;
   stack: string[];
   summary: string;
   metrics: { value: string; label: string }[];
@@ -157,6 +159,7 @@ export const projects: Project[] = [
   {
     slug: "esp32-clockstation",
     index: "004",
+    hidden: true,
     title: "ESP32 ClockStation",
     shortTitle: "esp32 clockstation",
     metric: "ESP32 · TFT",
@@ -173,6 +176,7 @@ export const projects: Project[] = [
   {
     slug: "dxy-volatility-predictor",
     index: "005",
+    hidden: true,
     title: "DXY Volatility & Price Predictor",
     shortTitle: "dxy volatility predictor",
     metric: "37 features · Ridge",
@@ -198,6 +202,7 @@ export const projects: Project[] = [
   {
     slug: "gold-prediction",
     index: "006",
+    hidden: true,
     title: "Real-Time Gold Price Prediction",
     shortTitle: "gold prediction",
     metric: "Kafka + Spark",
@@ -228,6 +233,7 @@ export const projects: Project[] = [
     shortTitle: "wadidaw studio",
     metric: "0.244 dB MAE",
     repo: "https://github.com/savitar393/wadidaw-studio",
+    image: "/projects/wadidaw-studio.webp",
     stack: [
       "Python",
       "PyTorch",
@@ -274,7 +280,7 @@ export const projects: Project[] = [
       { value: "4-node", label: "distributed dev via Tailscale" },
     ],
   },
-];
+].filter((p) => !p.hidden);
 
 export const capabilities = [
   {

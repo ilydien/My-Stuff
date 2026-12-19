@@ -881,8 +881,23 @@ html.cmatrix-revealing [data-typewriter] {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #15181a 0%, #0c0e0f 70%);
+  background: var(--bg);
   text-align: left;
+}
+/* layer latar sendiri: yang diblur hanya gambar/gradasi, teks kartu tetap tajam */
+.term-bg {
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #15181a 0%, #0c0e0f 70%);
+  transition: filter 380ms var(--wheel-ease);
+}
+.wheel-card[aria-selected="true"] .term-bg {
+  filter: none;
+}
+.wheel-card:not([aria-selected="true"]) .term-bg {
+  filter: blur(2px);
 }
 .term-body {
   flex: 1;
@@ -913,7 +928,7 @@ html.cmatrix-revealing [data-typewriter] {
   color: var(--fg);
 }
 /* kartu dengan screenshot proyek: gambar full-bleed, judul singkat di atas scrim */
-.term--image {
+.term--image .term-bg {
   background: var(--bg);
 }
 .term-img {

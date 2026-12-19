@@ -10,17 +10,19 @@ const hasImage = Boolean(project.image);
 ---
 
 <div class:list={["term", hasImage && "term--image"]}>
-  {
-    project.image && (
-      <img
-        class="term-img"
-        src={project.image}
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
-    )
-  }
+  <div class="term-bg" aria-hidden="true">
+    {
+      project.image && (
+        <img
+          class="term-img"
+          src={project.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      )
+    }
+  </div>
   <div class="term-body">
     <div class="term-metric">{project.shortTitle}</div>
   </div>
