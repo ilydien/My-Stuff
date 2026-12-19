@@ -1,9 +1,69 @@
 {
   "source": "github",
   "login": "ilydien",
-  "updatedAt": "2026-12-16T17:18:02.112Z",
-  "total": 433,
+  "updatedAt": "2026-12-19T16:31:55.724Z",
+  "total": 443,
   "personal": [
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "839f51c",
+      "message": "feat: change grid keybind to 180 ms",
+      "date": "2026-12-18T14:53:43.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "7329dc9",
+      "message": "feat(work): add late bus project screenshot",
+      "date": "2026-12-17T09:24:41.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "28b6fba",
+      "message": "feat(diary): add article template and project screenshot previews",
+      "date": "2026-12-17T08:41:27.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "1ca3154",
+      "message": "style(hero): remove keybind trigger border",
+      "date": "2026-12-17T01:58:05.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "53d235a",
+      "message": "style(keyhelp): refine dialog content and styling",
+      "date": "2026-12-17T01:56:55.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "2f61b5c",
+      "message": "feat(ui): add keybind help dialog and hero trigger",
+      "date": "2026-12-17T01:47:39.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "ec83c2c",
+      "message": "feat(keys): add view shortcuts and smooth gg/G scrolling",
+      "date": "2026-12-17T01:40:45.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "ad28f88",
+      "message": "fix(work): keep grid media slot with full titles",
+      "date": "2026-12-17T01:28:50.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "afbc41f",
+      "message": "chore(data): refresh contribution and activity snapshots",
+      "date": "2026-12-17T01:25:16.000+07:00"
+    },
+    {
+      "repo": "ilydien/My-Stuff",
+      "sha": "07a9964",
+      "message": "feat(work): simplify grid card titles and spacing",
+      "date": "2026-12-17T01:25:16.000+07:00"
+    },
     {
       "repo": "ilydien/My-Stuff",
       "sha": "2a6e56e",
@@ -419,12 +479,6 @@
       "date": "2026-12-09T11:43:56.000+07:00"
     },
     {
-      "repo": "ilydien/fastfetch",
-      "sha": "ddc55ae",
-      "message": "feat: add typing and fade animation",
-      "date": "2026-12-09T11:31:02.000+07:00"
-    },
-    {
       "repo": "ilydien/runeterrag",
       "sha": "f5d4f23",
       "message": "feat(docs): add architecture and project team page",
@@ -500,6 +554,12 @@
       "repo": "ilydien/runeterrag",
       "sha": "47dcfd6",
       "message": "chore(data): track processed output directory",
+      "date": "2026-11-25T15:08:31.000+07:00"
+    },
+    {
+      "repo": "ilydien/runeterrag",
+      "sha": "3443e69",
+      "message": "test(graph): add graph capability demo",
       "date": "2026-11-25T15:08:31.000+07:00"
     },
     {
