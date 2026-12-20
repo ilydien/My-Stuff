@@ -49,12 +49,12 @@ export const site = {
   timezone: "Asia/Jakarta",
   timezoneLabel: "WIB",
   timezoneUtc: "UTC+7",
-  email: "akbardian64@gmail.com",
+  email: "hittodienworks@gmail.com",
   availability: "open to work",
   socials: [
     { label: "GitHub", href: "https://github.com/ilydien", icon: "github" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/dienakmalin", icon: "linkedin" },
-    { label: "Email", href: "mailto:akbardian64@gmail.com", icon: "mail" },
+    { label: "Email", href: "hittodienworks@gmail.com", icon: "mail" },
   ],
   chips: [
     { label: "python", tone: "blue" },
